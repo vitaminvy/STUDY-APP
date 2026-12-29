@@ -6,13 +6,14 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ### Đã có
 
-| Màn                         | File                     | Ghi chú                                         |
-| --------------------------- | ------------------------ | ----------------------------------------------- |
-| Bản đồ 7 đảo                | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                     |
-| Bảng chọn kĩ năng và chế độ | `screens/MapScreen.jsx`  | Mở trên bản đồ                                  |
-| Màn chơi                    | `screens/PlayScreen.jsx` | 12 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
-| Rương thưởng và điểm        | `screens/WinScreen.jsx`  |                                                 |
-| Đảo Thú Cưng (cửa hàng)     | `screens/HomeScreen.jsx` | 4 phụ kiện                                      |
+| Màn                            | File                     | Ghi chú                                         |
+| ------------------------------ | ------------------------ | ----------------------------------------------- |
+| Bản đồ 6 đảo học kì 1          | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                     |
+| Bảng chọn kĩ năng và chế độ    | `screens/MapScreen.jsx`  | Mở trên bản đồ                                  |
+| Màn chơi                       | `screens/PlayScreen.jsx` | 12 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
+| Rương thưởng và điểm           | `screens/WinScreen.jsx`  |                                                 |
+| Đảo Thú Cưng (cửa hàng)        | `screens/HomeScreen.jsx` | 4 phụ kiện                                      |
+| Đấu Trường Boss học kì 1 (BO1) | `data/exams.json`        | 10 câu trộn 9 kĩ năng                           |
 
 ### Còn thiếu
 
@@ -32,10 +33,11 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 | TK5 | Tài khoản                      | Gói đang dùng, ngày hết hạn, lịch sử đơn, xóa dữ liệu                   | 3   |
 | TK6 | Điều khoản và quyền riêng tư   | Trang chữ                                                               | 3   |
 | TT1 | Kiểm tra đầu vào và kết quả    | 5 đến 7 câu, gợi ý bài nên học trước. Có trong bản thiết kế Stitch      | 3   |
-| BO1 | Đấu Trường Boss học kì 1       | Thi thử 10 câu trộn các dạng của học kì 1                               | 1   |
 | BO2 | Đấu Trường Boss học kì 2       | 10 câu trộn đủ 6 vùng                                                   | 4   |
 
 ## 2. Thứ tự làm
+
+**Kế hoạch chi tiết từng phần và câu lệnh cho Codex nằm ở [KE-HOACH.md](KE-HOACH.md).** Dưới đây là các đợt lớn.
 
 **Đợt 0. Chuyển giao diện sang React.** Đã xong ngày 29/12/2026. Cách code được chia ở mục 5.
 
@@ -179,17 +181,6 @@ Bật phân quyền từng dòng (RLS) cho mọi bảng: phụ huynh chỉ thấ
 
 **Dữ liệu trẻ em.** Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ 1/1/2026 và có quy định riêng cho trẻ em ([Điều 24](https://lsvn.vn/cong-bo-du-lieu-ca-nhan-cua-tre-tu-07-tuoi-phai-duoc-nguoi-dai-dien-dong-y-a167752.html)). Tài khoản do phụ huynh lập, chỉ hỏi tên gọi của bé, không hỏi trường, ảnh hay ngày sinh, có nút xóa dữ liệu. Nhờ người hiểu luật xem lại trước khi bán.
 
-## 6. Chủ dự án cần chốt
+## 6. Chủ dự án cần chốt, câu lệnh cho Codex
 
-1. Nhân vật chính: chỉ Nghé Con, hay cho bé chọn Sư Tử, Mèo Mướp, Sóc Nâu? Cần trước màn BE1.
-2. Giá 149.000đ (lấy từ bản Stitch) là mua một lần hay theo thời hạn? Cần trước màn TK3.
-3. Nhận tiền bằng tài khoản cá nhân, hộ kinh doanh hay công ty? Cần trước khi chọn dịch vụ thanh toán.
-4. Trò nào cho chơi thử miễn phí ở bản học kì 1? Đề xuất: đặt tính có nhớ, nhiều hơn ít hơn, xem lịch.
-
-## 7. Câu lệnh mẫu cho Codex
-
-Giao từng mục một, xong mục này mới sang mục sau. Ví dụ:
-
-> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm kĩ năng T2_LOI_VAN_THEM_BOT trong Nhóm B của game ôn học kì 1, chơi được cả 3 chế độ, bằng cách mở rộng khuôn SO_DO_DOAN_THANG. Thêm kiểm thử cho bộ sinh số, chạy npm test, npm run choi-thu và npm run build, rồi báo lại kèm ảnh.
-
-> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm màn PH1 và PH2 của Đợt 2. Chưa làm PH3, PH4. Có kiểm thử cho hàm tính đèn giao thông, chạy npm test và npm run build, chụp màn hình cỡ điện thoại và iPad rồi báo lại.
+Xem [KE-HOACH.md](KE-HOACH.md).

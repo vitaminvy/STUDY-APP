@@ -7,7 +7,8 @@ Web game Toán lớp 2 cho bé đọc chậm, ngại đọc chữ, sợ kiểm t
 Đọc trước khi làm:
 
 - `README.md`: cách chạy, cấu trúc thư mục, cách thêm bài.
-- `docs/BAN-GIAO.md`: màn hình nào đã có, còn thiếu, thứ tự làm, công nghệ.
+- `docs/BAN-GIAO.md`: màn hình nào đã có, còn thiếu, công nghệ, ghi chú kĩ thuật.
+- `docs/KE-HOACH.md`: việc chia thành từng phần. Chỉ làm đúng phần được giao, làm xong thì đổi trạng thái của phần đó.
 
 ## Quy tắc code
 
