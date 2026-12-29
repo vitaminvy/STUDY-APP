@@ -36,6 +36,8 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ## 2. Thứ tự làm
 
+**Đợt 0. Chuyển giao diện sang React.** Làm trước mọi màn mới, để không phải viết hai lần. Chỉ đổi cách viết, chưa đổi hình ảnh hay thêm tính năng. Chi tiết ở mục 4.
+
 **Đợt 1. Góc phụ huynh và hồ sơ bé, chưa cần máy chủ.** Lưu trên máy bằng `core/store.js`. Đây là phần để bán hàng, và làm trước thì biết rõ cần lưu gì trước khi dựng máy chủ.
 
 **Đợt 2. Đủ nội dung Bài 37 đến 54.** Còn 21 kĩ năng:
@@ -56,18 +58,47 @@ Kiểm tra lại một điểm đang có: bảng nhân khi Ôn chỉ tới 5 toa
 
 ## 3. Công nghệ (đề xuất)
 
-| Việc                            | Dùng                                           | Vì sao                                                                                                                                                                                                                                                                                        |
-| ------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Game                            | Giữ Vite, JavaScript thuần, SVG                | Đang chạy tốt và nhẹ. Viết lại bằng React không giúp game hay hơn mà mất công làm lại                                                                                                                                                                                                         |
-| Cài lên iPad, chơi khi mất mạng | `vite-plugin-pwa`                              | Vẫn một bộ code, chưa cần làm app riêng                                                                                                                                                                                                                                                       |
-| Đăng nhập, cơ sở dữ liệu        | Supabase (Postgres)                            | Có sẵn đăng nhập email và phân quyền từng dòng. Gói miễn phí 50.000 người dùng mỗi tháng, 500 MB, nhưng tự tạm dừng sau 1 tuần không dùng và không sao lưu. Khi bán thật thì lên gói Pro từ 25 USD một tháng ([bảng giá](https://supabase.com/pricing))                                       |
-| Việc phải giữ bí mật            | Supabase Edge Functions                        | Tạo đơn, nhận báo có tiền, mở khóa tài khoản                                                                                                                                                                                                                                                  |
-| Thanh toán                      | Dịch vụ VietQR có webhook như payOS hoặc SePay | Cá nhân đăng ký được, tiền về thẳng tài khoản, nhưng hoàn tiền phải làm tay ([so sánh](https://viblo.asia/p/scan-to-paid-03-chon-duong-nao-de-tich-hop-so-sanh-cong-thanh-toan-api-ngan-hang-va-dich-vu-doc-bien-dong-so-du-PoL7ev764vk)). Phí từng bên chưa kiểm tra, xem lại trước khi chọn |
-| Đưa lên mạng                    | Cloudflare Pages                               | File tĩnh miễn phí, không giới hạn lượt tải ([bảng giá](https://developers.cloudflare.com/pages/functions/pricing))                                                                                                                                                                           |
-| Giọng đọc                       | Giữ Web Speech, sau này thêm file MP3 thu sẵn  | Nhiều máy không có giọng tiếng Việt. Câu tự sinh số thì ghép từ các đoạn ngắn                                                                                                                                                                                                                 |
-| Kiểm thử                        | `npm test` và `npm run choi-thu` đang có       |                                                                                                                                                                                                                                                                                               |
+| Việc                            | Dùng                                                                  | Vì sao                                                                                                                                                                                                                                                                                        |
+| ------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Game                            | React trên Vite, SVG (chủ dự án đã chọn React)                        | Hợp với các màn nhiều ô nhập và trạng thái như Góc Phụ Huynh, tài khoản. Dữ liệu JSON, bộ sinh câu và luật chơi giữ nguyên                                                                                                                                                                    |
+| Chuyển trang                    | React Router                                                          | Có địa chỉ riêng cho trang giới thiệu, đăng nhập, Góc Phụ Huynh. Trong lượt chơi thì không cần                                                                                                                                                                                                |
+| Trạng thái chung                | `core/store.js` thêm hàm `subscribe`, đọc bằng `useSyncExternalStore` | Tiến độ còn nhỏ, chưa cần thư viện quản lí trạng thái                                                                                                                                                                                                                                         |
+| Cài lên iPad, chơi khi mất mạng | `vite-plugin-pwa`                                                     | Vẫn một bộ code, chưa cần làm app riêng                                                                                                                                                                                                                                                       |
+| Đăng nhập, cơ sở dữ liệu        | Supabase (Postgres)                                                   | Có sẵn đăng nhập email và phân quyền từng dòng. Gói miễn phí 50.000 người dùng mỗi tháng, 500 MB, nhưng tự tạm dừng sau 1 tuần không dùng và không sao lưu. Khi bán thật thì lên gói Pro từ 25 USD một tháng ([bảng giá](https://supabase.com/pricing))                                       |
+| Việc phải giữ bí mật            | Supabase Edge Functions                                               | Tạo đơn, nhận báo có tiền, mở khóa tài khoản                                                                                                                                                                                                                                                  |
+| Thanh toán                      | Dịch vụ VietQR có webhook như payOS hoặc SePay                        | Cá nhân đăng ký được, tiền về thẳng tài khoản, nhưng hoàn tiền phải làm tay ([so sánh](https://viblo.asia/p/scan-to-paid-03-chon-duong-nao-de-tich-hop-so-sanh-cong-thanh-toan-api-ngan-hang-va-dich-vu-doc-bien-dong-so-du-PoL7ev764vk)). Phí từng bên chưa kiểm tra, xem lại trước khi chọn |
+| Đưa lên mạng                    | Cloudflare Pages                                                      | File tĩnh miễn phí, không giới hạn lượt tải ([bảng giá](https://developers.cloudflare.com/pages/functions/pricing))                                                                                                                                                                           |
+| Giọng đọc                       | Giữ Web Speech, sau này thêm file MP3 thu sẵn                         | Nhiều máy không có giọng tiếng Việt. Câu tự sinh số thì ghép từ các đoạn ngắn                                                                                                                                                                                                                 |
+| Kiểm thử                        | `npm test` và `npm run choi-thu` đang có                              |                                                                                                                                                                                                                                                                                               |
 
 ## 4. Ghi chú kĩ thuật
+
+### Đợt 0: chuyển sang React
+
+| Phần                                        | Làm gì                                                                                              |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `data/`, `engine/`, `generators/`, `tests/` | Giữ nguyên                                                                                          |
+| `core/speech.js`, `sound.js`, `store.js`    | Giữ, chỉ thêm `subscribe` cho store                                                                 |
+| `art/`                                      | Giữ các hàm trả về chuỗi SVG, bọc trong một component `<Art svg={...} />`. Chưa cần vẽ lại bằng JSX |
+| `styles.css`                                | Giữ tên class và hình thức                                                                          |
+| `screens/`                                  | Viết lại thành component                                                                            |
+| `templates/`                                | Viết lại thành component. Đây là phần nhiều việc nhất, vì khuôn đang sửa thẳng vào trang            |
+| `core/nav.js`, `core/ui.js`                 | Thay bằng React Router và component                                                                 |
+
+Khuôn game trong React nhận câu hỏi và báo kết quả, không tự chuyển câu:
+
+```jsx
+<DatTinhDoc q={q} mode={mode} tipOn={tipOn} revealed={revealed} onRight={(text) => {}} onWrong={() => {}} />
+```
+
+- Mỗi câu là một component mới (`key` theo số thứ tự câu) để trạng thái câu trước tự mất.
+- Hẹn giờ, đọc đề, đồng hồ phải được dọn trong hàm dọn dẹp của `useEffect`. React StrictMode chạy effect hai lần khi `npm run dev`, nên cộng xu và `saveResult` phải nằm trong hàm xử lí sự kiện, không nằm trong effect.
+- Giữ khóa `toan-2:v1` để bé không mất tiến độ.
+- Giữ các `id`, class, thuộc tính `data-do`, `data-arg`, `data-tap`, `data-value` và hàm `window.__game()` khi chạy dev, vì `npm run choi-thu` dựa vào chúng.
+
+**Xong khi:** `npm test` và toàn bộ `npm run choi-thu` đạt mà không phải nới lỏng bài kiểm thử, ảnh trước và sau giống nhau trên điện thoại và iPad.
+
+### Các đợt sau
 
 **Đèn giao thông (đề xuất).** Chưa đủ 5 câu: xám "chưa đủ dữ liệu". Từ 85% đúng ngay lần đầu: Xanh. Từ 60% đến dưới 85%: Vàng. Dưới 60%: Đỏ. `saveResult` hiện chỉ cộng dồn, nên cần lưu thêm vài lượt gần nhất và tính theo các lượt đó; nếu không, bé tiến bộ mà đèn vẫn đỏ. Viết phép tính này thành hàm thuần trong `engine/` và có kiểm thử.
 
@@ -100,6 +131,10 @@ Bật phân quyền từng dòng (RLS) cho mọi bảng: phụ huynh chỉ thấ
 ## 6. Câu lệnh mẫu cho Codex
 
 Giao từng mục một, xong mục này mới sang mục sau. Ví dụ:
+
+> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm Đợt 0: chuyển giao diện sang React, giữ nguyên hình ảnh, dữ liệu và luật chơi. Trước khi sửa, chụp lại các màn để so sánh. Bắt đầu bằng khung ứng dụng, bản đồ và khuôn DOAN_TAU, rồi mới tới 5 khuôn còn lại. Xong thì chạy npm test, npm run choi-thu và npm run build, rồi báo lại kết quả kèm ảnh trước và sau.
+
+Xong Đợt 0 thì tới:
 
 > Đọc AGENTS.md và docs/BAN-GIAO.md. Làm màn PH1 và PH2 của Đợt 1. Chưa làm PH3, PH4. Có kiểm thử cho hàm tính đèn giao thông, chạy npm test và npm run build, chụp màn hình cỡ điện thoại và iPad rồi báo lại.
 
