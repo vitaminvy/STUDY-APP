@@ -6,14 +6,14 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ### Đã có
 
-| Màn                            | File                     | Ghi chú                                         |
-| ------------------------------ | ------------------------ | ----------------------------------------------- |
-| Bản đồ 6 đảo học kì 1          | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                     |
-| Bảng chọn kĩ năng và chế độ    | `screens/MapScreen.jsx`  | Mở trên bản đồ                                  |
-| Màn chơi                       | `screens/PlayScreen.jsx` | 12 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
-| Rương thưởng và điểm           | `screens/WinScreen.jsx`  |                                                 |
-| Đảo Thú Cưng (cửa hàng)        | `screens/HomeScreen.jsx` | 4 phụ kiện                                      |
-| Đấu Trường Boss học kì 1 (BO1) | `data/exams.json`        | 10 câu trộn 9 kĩ năng                           |
+| Màn                             | File                     | Ghi chú                                         |
+| ------------------------------- | ------------------------ | ----------------------------------------------- |
+| Bản đồ 6 đảo học kì 1           | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                     |
+| Bảng chọn kĩ năng, đề và chế độ | `screens/MapScreen.jsx`  | Mở trên bản đồ                                  |
+| Màn chơi                        | `screens/PlayScreen.jsx` | 12 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
+| Rương thưởng và điểm            | `screens/WinScreen.jsx`  |                                                 |
+| Đảo Thú Cưng (cửa hàng)         | `screens/HomeScreen.jsx` | 4 phụ kiện                                      |
+| Đấu Trường Boss học kì 1 (BO1)  | `data/exams.json`        | 10 câu trộn 9 kĩ năng                           |
 
 ### Còn thiếu
 
@@ -58,6 +58,10 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 Khuôn cần thêm: `NOI_CAP`, `DIEN_DAU`, `TO_MAU`. Bảng nhân khi Ôn đang chỉ tới 5 toa tàu, còn Kiểm tra hỏi tới × 10, nên cho Ôn hỏi đủ tới × 10. Sau đó tới Bài 55 đến 75, Boss học kì 2, rồi mới tới phần cho giáo viên, trung tâm.
 
 ## 3. Game ôn học kì 1
+
+**Phần 1 đã xong.** Bộ sinh của 11 kĩ năng học kì 1 đã qua kiểm thử ở các mốc 10, 20, 30, 40 câu cho Ôn và Kiểm tra. Đổi dm và cm dùng thêm tranh thước trong `TRAC_NGHIEM`. Đếm hình có 20 mẫu cơ bản và 5 mẫu bổ sung khi Kiểm tra.
+
+**Phần 2 đã xong.** Ôn và Kiểm tra dùng chung 4 đề cố định mỗi trò, lưu trong `src/data/sets`. Khi thêm trò học kì 1, chạy `npm run tao-bo-de` để tạo đề còn thiếu. `core/store.js` giữ nguyên khóa lưu cũ, thêm `sets[skill_id][số đề][mode]` cho trạng thái hoàn thành và điểm cao nhất, cùng `bossPlays` cho số trận đã tính khi có giới hạn. Bản chơi thử vẫn mở hết (`free: null`). Xem [kế hoạch](KE-HOACH.md).
 
 Xếp theo số đề có dạng đó, đếm trong 22 đề học kì 1 của 19 trường (21 đề cuối kì, 1 đề giữa kì). Đề lấy trên mạng, chưa chắc đề nào cũng đã thi thật, nên con số chỉ để xếp thứ tự.
 

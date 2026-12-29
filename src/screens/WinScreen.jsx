@@ -7,25 +7,24 @@ import { centerOf, confetti } from '../core/fx.js';
 import { sfx } from '../core/sound.js';
 import { speak } from '../core/speech.js';
 import { state, update } from '../core/store.js';
-import { exams, rulesOf, skills } from '../data/index.js';
+import { exams, skills } from '../data/index.js';
 import { useHero } from '../ui/Controls.jsx';
 
 const chestArt = chest();
 
-const noteFor = ({ playedSkill, mode, weak, weakSkills }) => {
+const noteFor = ({ playedSkill, mode, score, weak, weakSkills }) => {
   const skill = skills[playedSkill];
   if (mode === 'hoc') return `Mẹo nhớ: ${skill.quick_tip}`;
   if (mode !== 'thi') return '';
-  if (!weak.length) return 'Báo cho bố mẹ: con làm đúng hết rồi';
+  if (!weak.length) return score === 10 ? 'Báo cho bố mẹ: con làm đúng hết rồi' : 'Hết giờ rồi, mình thử lại nhé!';
   if (exams[playedSkill])
     return `Báo cho bố mẹ: cần ôn thêm ${weakSkills.map((id) => skills[id].short.toLowerCase()).join(', ')}`;
   return `Báo cho bố mẹ: cần ôn thêm ${skill.short.toLowerCase()} (${weak.join('; ')})`;
 };
 
-export const WinScreen = ({ go, playedSkill, mode, score, weak, weakSkills }) => {
+export const WinScreen = ({ go, playedSkill, mode, coin, score, weak, weakSkills }) => {
   const skill = skills[playedSkill];
-  const { coin } = rulesOf(playedSkill, mode);
-  const note = noteFor({ playedSkill, mode, weak, weakSkills });
+  const note = noteFor({ playedSkill, mode, score, weak, weakSkills });
   const [open, setOpen] = useState(false);
   const chestRef = useRef(null);
   const paid = useRef(false); // chạm hai lần thật nhanh cũng chỉ được thưởng một lần

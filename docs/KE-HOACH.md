@@ -2,12 +2,14 @@
 
 Cập nhật 29/12/2026. Chỗ ghi **(đề xuất)** là chủ dự án chưa chốt, đổi được.
 
+**Khi lập lại kế hoạch sau Phần 2**, xem [ghi chú dành cho Claude](GHI-CHU-PHAN-2.md) về cách chia dạng bài, bộ đề và báo cáo lỗi sai cho phụ huynh.
+
 **Cách dùng:** làm lần lượt từ Phần 1. Mỗi lần dán đúng một câu lệnh trong khung cho Codex, chơi thử thấy ổn rồi mới dán câu tiếp theo.
 
 | Phần | Làm gì                                                          | Cần gì trước                       | Trạng thái |
 | ---- | --------------------------------------------------------------- | ---------------------------------- | ---------- |
-| 1    | Mọi trò đủ 40 câu khác nhau                                     |                                    | Chưa làm   |
-| 2    | Bộ đề: mỗi trò 4 đề, mỗi đề 10 câu cố định                      | Phần 1                             | Chưa làm   |
+| 1    | Mọi trò đủ 40 câu khác nhau                                     |                                    | Đã xong    |
+| 2    | Bộ đề: mỗi trò 4 đề, mỗi đề 10 câu cố định                      | Phần 1                             | Đã xong    |
 | 3    | Chơi liền đề tiếp theo, chơi dở chơi tiếp                       | Phần 2                             | Chưa làm   |
 | 4    | Hồ sơ bé (BE1)                                                  |                                    | Chưa làm   |
 | 5    | Cổng phụ huynh, báo cáo (PH1, PH2)                              | Phần 4                             | Chưa làm   |
@@ -24,18 +26,11 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 
 ## Phần 1. Mọi trò đủ 40 câu khác nhau
 
-Đã chạy thử bộ sinh câu ở 10, 20, 30, 40 câu cho cả Ôn và Kiểm tra (29/12/2026):
+**Đã xong.** Cả 11 kĩ năng trên bản đồ học kì 1 sinh đủ 10, 20, 30 và 40 câu khác nhau trong từng lượt Ôn và Kiểm tra. Kiểm thử tự động bao phủ 88 tổ hợp kĩ năng, chế độ và số câu. Phần 2 dùng bộ sinh này để tạo đề cố định.
 
-| Trò                         | Kết quả                                                                       | Phải làm                                         |
-| --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------ |
-| Đổi dm và cm                | **Chỉ có 10 câu. Chọn từ 20 câu là lỗi, không vào được màn chơi**             | Thêm kiểu câu mới, xem dưới                      |
-| Đếm hình                    | Đủ câu, nhưng Ôn chỉ có 5 hình ghép, Kiểm tra có 11, còn lại toàn là hình rời | Thêm hình vào `figures.json` cho đủ 20 hình ghép |
-| Bảng nhân 2, bảng nhân 5    | Lặp nhiều (đang ẩn, thuộc học kì 2)                                           | Chưa cần làm                                     |
-| 10 trò còn lại của học kì 1 | Đủ 40 câu, không lặp                                                          | Không phải sửa                                   |
-
-**Đổi dm và cm, thêm các kiểu câu:** số có cả hai đơn vị (`1 dm 5 cm = ? cm`), so sánh (`2 dm` và `15 cm`, chọn cái dài hơn), cộng trừ kèm đơn vị (`3 dm + 4 dm = ? dm`). Cây cầu `CAU_THUOC` chỉ vẽ được tối đa 5 dm, nên kiểu mới dùng khuôn `TRAC_NGHIEM` và thêm tranh thước vào `art/pictures.js`.
-
-**Xong khi:** có kiểm thử chạy mọi kĩ năng học kì 1 ở cả 4 mốc, không lỗi và không lặp câu.
+- **Đổi dm và cm.** Giữ cầu tối đa 5 nhịp khi Học. Ôn và Kiểm tra có thêm ba dạng dùng tranh thước trong `TRAC_NGHIEM` gồm đổi số đo có hai đơn vị, so sánh độ dài và cộng trừ cùng đơn vị.
+- **Đếm hình.** Thêm 15 hình ghép và đối chiếu số tam giác, tứ giác với kết quả đếm tay. Lượt 40 câu có 20 câu hình rời và 20 hình ghép khác nhau. Lật hình hoặc đổi loại hình cần đếm vẫn tính là cùng một mẫu.
+- **Kiểm tra.** `npm test` đạt 28/28. `npm run choi-thu` đạt 12/12 lượt cho hai trò ở cả ba chế độ trên Chrome cỡ 390 × 780 và 1180 × 820. Build và định dạng mã đều đạt.
 
 ```
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 1 trong KE-HOACH.md: mọi trò học kì 1 sinh đủ 40 câu khác nhau. Sửa trò đổi dm và cm, thêm hình ghép cho trò đếm hình. Thêm kiểm thử cho 4 mốc 10, 20, 30, 40. Chạy npm test, npm run choi-thu cho hai trò vừa sửa, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh chụp cỡ điện thoại và iPad.
@@ -43,9 +38,11 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 
 ## Phần 2. Bộ đề
 
-Chủ dự án muốn chia câu thành bộ đề. Cách chia (đề xuất): mỗi trò 4 đề, mỗi đề 10 câu, thành các mốc 10, 20, 30, 40. Các đề không trùng câu. Chơi lại đề nào thì gặp đúng câu của đề đó, chỉ đổi thứ tự câu và thứ tự đáp án.
+**Đã xong.** Có 44 đề cố định cho 11 trò học kì 1. Mỗi trò có 40 câu khác nhau, gồm cả câu soạn sẵn. Chơi lại chỉ đảo thứ tự câu và các lựa chọn. Đề có sao khi đã xong ở ít nhất một chế độ. Điểm cao nhất và xu lần đầu tính riêng cho từng chế độ.
 
-**Quy tắc (đề xuất):**
+**Đang mở hết** với `free: null`. Đã thử cấu hình 3 đề và 3 trận Boss trong phiên Chrome riêng. Thoát giữa trận không mất lượt. Trận đã kết thúc hoặc hết giờ chỉ tính khi đang giới hạn.
+
+**Quy tắc**
 
 | Chế độ   | Chơi gì                           | Thời gian      | Xu                                    |
 | -------- | --------------------------------- | -------------- | ------------------------------------- |
@@ -61,7 +58,7 @@ Chủ dự án muốn chia câu thành bộ đề. Cách chia (đề xuất): m�
 **Cách làm:**
 
 - Đề nằm trong file, không sinh lúc chơi. Viết `npm run tao-bo-de`: gọi bộ sinh câu, tách 4 đề không trùng, ghi ra `src/data/sets/<skill_id>.json`. Nhờ vậy sau này sửa bộ sinh câu thì đề cũ không đổi.
-- Lệnh này không ghi đè file đã có, trừ khi thêm `--ghi-de <skill_id>`.
+- Lệnh này giữ nguyên file đã có. Để tạo lại riêng một trò, chạy `npm run tao-bo-de -- --ghi-de <skill_id>`.
 - Mỗi câu có mã riêng, ví dụ `T2_XEM_GIO-D2-07`, để sau này báo cáo được câu nào hay sai.
 - Câu soạn sẵn trong `static_bank.json` cũng được xếp vào đề.
 - Kết quả từng đề lưu qua `core/store.js`: đã xong chưa, điểm cao nhất, ở Ôn và ở Kiểm tra. Xu và kết quả cũ của bé phải còn nguyên.
@@ -74,7 +71,7 @@ Chủ dự án muốn chia câu thành bộ đề. Cách chia (đề xuất): m�
 - Hai hàm thuần `canPlaySet(number, access)` và `bossPlaysLeft(used, access)` trong `src/engine/access.js`, có kiểm thử. Mọi chỗ hỏi quyền đều gọi hai hàm này.
 - Đề bị khóa vẫn hiện, có hình ổ khóa. Boss còn mấy trận thì ghi trên thẻ. Chạm vào phần bị khóa thì Nghé nói "Nhờ bố mẹ mở nhé!", không vào chơi.
 
-`npm run choi-thu` chạy mọi trò ở Đề 1, và chỉ một trò chạy đủ 4 đề, để không quá lâu.
+`npm test` kiểm tra đáp án và nội dung khi chơi lại của cả 440 câu. `npm run choi-thu` chạy mọi trò ở Đề 1, riêng Xem giờ chạy đủ 4 đề. Chạy `npm run choi-thu -- bang-chon` để thử riêng bảng chọn và giới hạn Boss ở cả hai kích cỡ. Đặt `ANH_BANG_CHON` thành đường dẫn thư mục để lưu ảnh.
 
 ```
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 2 trong KE-HOACH.md: chia mỗi trò học kì 1 thành 4 đề cố định, mỗi đề 10 câu, và cho chọn đề ở chế độ Ôn và Kiểm tra. Kiểm thử: 40 câu của mỗi trò không trùng nhau, chơi lại đề nào thì gặp đúng câu của đề đó, đáp án đúng. Để mở hết, nhưng làm sẵn phần khóa đề và giới hạn trận Boss, có kiểm thử cho cả lúc mở hết và lúc khóa. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh bảng chọn cỡ điện thoại và iPad, cả lúc mở hết và lúc có khóa.

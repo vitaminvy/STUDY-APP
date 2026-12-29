@@ -12,6 +12,7 @@
     "place": "Đảo Kho Báu",
     "count": 5,
     "coin": 20,
+    "replay_coin": 5,
     "color": "#f07b1d",
     "tip": true,
     "redo_wrong": true
@@ -21,6 +22,7 @@
     "place": "Đánh Quái Quên",
     "count": 10,
     "coin": 50,
+    "replay_coin": 10,
     "color": "#7b3fc4",
     "tip": false,
     "minutes": 15

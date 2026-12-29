@@ -1,5 +1,6 @@
 /* Tiến độ của bé, lưu ngay trên máy. Khi có máy chủ, chỉ cần thay load và persist. */
-import { config } from '../data/index.js';
+import { config, exams, rulesOf } from '../data/index.js';
+import { bossPlaysLeft } from '../engine/access.js';
 
 const KEY = 'toan-2:v1';
 const fresh = () => ({
@@ -8,6 +9,8 @@ const fresh = () => ({
   wear: '',
   sound: true,
   character: config.character,
+  sets: {}, // sets[skill_id][số đề][mode] = { done, best } (điểm thang 10)
+  bossPlays: 0, // chỉ tính trận kết thúc trong thời gian giới hạn
   results: {}, // results[skill_id][mode] = { plays, right, total, best, wrong, last }
 });
 
@@ -43,7 +46,7 @@ export const update = (change) => {
 };
 
 /** Ghi kết quả một lượt chơi. Đây là nguồn số liệu cho báo cáo trong Góc Phụ Huynh. */
-export const saveResult = (skillId, modeId, { right, total, wrong }) => {
+export const saveResult = (skillId, modeId, { right, total, wrong, set }, access = config.free) => {
   const bySkill = state.results[skillId] || {};
   const old = bySkill[modeId] || { plays: 0, right: 0, total: 0, best: 0 };
   const entry = {
@@ -54,5 +57,26 @@ export const saveResult = (skillId, modeId, { right, total, wrong }) => {
     wrong,
     last: new Date().toISOString(),
   };
-  update({ results: { ...state.results, [skillId]: { ...bySkill, [modeId]: entry } } });
+  const change = { results: { ...state.results, [skillId]: { ...bySkill, [modeId]: entry } } };
+  // Mục 'boss' là thống kê từng kĩ năng trong một trận, không phát thêm phần thưởng.
+  if (modeId === 'boss') return update(change);
+  const rules = rulesOf(skillId, modeId);
+  let coin = rules.coin;
+  if (set != null) {
+    const sets = state.sets[skillId] ?? {};
+    const progress = sets[set] ?? {};
+    const prev = progress[modeId];
+    if (prev?.done) coin = rules.replay_coin;
+    const best = Math.max(prev?.best ?? 0, Math.round((10 * right) / total));
+    change.sets = {
+      ...state.sets,
+      [skillId]: {
+        ...sets,
+        [set]: { ...progress, [modeId]: { done: true, best } },
+      },
+    };
+  }
+  if (exams[skillId] && Number.isFinite(bossPlaysLeft(state.bossPlays, access))) change.bossPlays = state.bossPlays + 1;
+  update(change);
+  return coin;
 };

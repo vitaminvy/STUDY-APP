@@ -1,14 +1,83 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dynamicRules, exams, modes } from '../src/data/index.js';
+import { dynamicRules, exams, figures, landOf, modes, skills } from '../src/data/index.js';
 import { buildQuestions } from '../src/engine/questions.js';
 import { generators } from '../src/generators/index.js';
 import { shapesIn } from '../src/engine/figures.js';
-import { figures } from '../src/data/index.js';
 import { makeRng } from '../src/engine/random.js';
 
 const rng = makeRng();
 const ROUNDS = 200;
+
+// Không tính việc xáo các đáp án hoặc lật hình ghép là câu mới.
+const questionKey = (q) => {
+  if (q.data.id) return q.data.id;
+  if (q.data.picture?.lengths) return [...q.options].sort().join();
+  if (q.data.items || q.data.points) return JSON.stringify(q.data);
+  return q.question_text + q.label;
+};
+
+for (const count of [10, 20, 30, 40]) {
+  test(`học kì 1: Ôn và Kiểm tra đủ ${count} câu khác nhau ở từng kĩ năng`, () => {
+    const semesterOne = dynamicRules.filter(({ skill_id }) => landOf(skill_id, 1));
+    for (const { skill_id: id } of semesterOne)
+      for (const mode of ['on', 'thi']) {
+        const questions = buildQuestions(id, mode, count);
+        const context = `${id} ${mode} ${count}`;
+        assert.equal(questions.length, count, context);
+        assert.equal(new Set(questions.map(questionKey)).size, count, context);
+        for (const q of questions) {
+          assert.ok(q.audio_text && q.label && skills[id].allowed_games.includes(q.game_template), context);
+          if (q.options) {
+            assert.equal(new Set(q.options).size, 4, context);
+            assert.ok(q.options.includes(q.answer), context);
+          }
+        }
+        if (id === 'T2_DEM_HINH_PHANG') {
+          const joined = questions.filter((q) => q.data.figure);
+          assert.equal(joined.length, count / 2, context);
+          assert.equal(new Set(joined.map((q) => q.data.id)).size, count / 2, context);
+          for (const q of joined) assert.ok(q.answer > 0 && q.answer === q.data.shapes.length);
+        }
+      }
+  });
+}
+
+test('đổi độ dài: Học qua cầu, Ôn và Kiểm tra có đủ các dạng và đơn vị đúng', () => {
+  const id = 'T2_DOI_DON_VI_DO_DAI';
+  assert.ok(buildQuestions(id, 'hoc', modes.hoc.count).every((q) => q.game_template === 'CAU_THUOC'));
+  for (const mode of ['on', 'thi']) {
+    const types = new Set();
+    for (const q of buildQuestions(id, mode, 40)) {
+      const { n, toDm, picture } = q.data;
+      assert.ok(q.options.every((o) => parseInt(o) > 0 && parseInt(o) <= 100));
+      if (q.game_template === 'CAU_THUOC') {
+        types.add('cầu');
+        assert.ok(n >= 1 && n <= 5);
+        assert.equal(q.answer, toDm ? n : n * 10);
+        continue;
+      }
+      assert.equal(q.game_template, 'TRAC_NGHIEM');
+      assert.ok(q.tip && picture.type === 'thuoc');
+      if (picture.lengths) {
+        types.add('so sánh');
+        const cm = q.options.map((s) => parseInt(s) * (s.endsWith('dm') ? 10 : 1));
+        assert.equal(new Set(cm).size, 4);
+        assert.deepEqual(picture.lengths, cm);
+        assert.equal(q.answer, q.options[cm.indexOf(Math.max(...cm))]);
+      } else if (picture.sign) {
+        const { a, b, sign, unit } = picture;
+        types.add(sign);
+        assert.equal(q.question_text, `${a} ${unit} ${sign} ${b} ${unit} = ? ${unit}`);
+        assert.equal(q.answer, sign === '+' ? a + b : a - b);
+      } else {
+        types.add('hai đơn vị');
+        assert.equal(q.answer, picture.dm * 10 + picture.cm);
+      }
+    }
+    assert.deepEqual(types, new Set(['cầu', 'so sánh', 'hai đơn vị', '+', '−']));
+  }
+});
 
 test('mọi kĩ năng, mọi chế độ: đủ số câu, không lặp câu, có chữ để đọc', () => {
   for (const { skill_id } of dynamicRules)
@@ -165,6 +234,21 @@ const COUNTED = {
   chu_nhat_4_o: [0, 9],
   hinh_thang_2: [1, 2],
   hinh_thang_3: [1, 5],
+  mai_nha: [3, 1],
+  canh_dieu: [4, 1],
+  thuyen_buom: [2, 1],
+  phong_bi: [3, 3],
+  tam_giac_ba_tang: [3, 3],
+  binh_hanh_cheo: [4, 2],
+  luc_giac_quat: [4, 3],
+  nha_hai_gian: [1, 3],
+  bac_thang: [0, 5],
+  bat_giac: [0, 3],
+  binh_hanh_hai_phan: [0, 3],
+  dong_ho_cat: [0, 2],
+  hinh_thang_xoe: [3, 3],
+  cay_cau: [2, 4],
+  cua_so: [0, 5],
 };
 test('đếm hình: số hình ghép đúng như đếm tay, hình rời đúng số lượng', () => {
   for (const [id, figure] of Object.entries(figures)) {

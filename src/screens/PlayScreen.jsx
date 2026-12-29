@@ -10,7 +10,7 @@ import { speak } from '../core/speech.js';
 import { saveResult } from '../core/store.js';
 import { toast } from '../core/toast.js';
 import { exams, landOf, rulesOf, skills } from '../data/index.js';
-import { buildQuestions } from '../engine/questions.js';
+import { questionsFor } from '../engine/sets.js';
 import { createSession } from '../engine/session.js';
 import { templates } from '../templates/index.js';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
@@ -42,10 +42,10 @@ const greeting = (mode, { list, index, redo }) => {
   return mode === 'thi' ? 'Ném sao vào Quái Quên!' : templates[question.game_template].hint;
 };
 
-export const PlayScreen = ({ go, skillId, mode }) => {
+export const PlayScreen = ({ go, skillId, mode, set }) => {
   const exam = mode === 'thi';
   const rules = rulesOf(skillId, mode);
-  const [session] = useState(() => createSession(rules, buildQuestions(skillId, mode, rules.count)));
+  const [session] = useState(() => createSession(rules, questionsFor(skillId, mode, set)));
   const [view, setView] = useState(() => ({ ...session.state })); // bản chụp của lượt chơi để vẽ
   const [turn, setTurn] = useState(0); // tăng mỗi câu, kể cả câu làm lại
   const [talk, setTalk] = useState(() => ({ mood: 'vui', text: greeting(mode, session.state) }));
@@ -68,14 +68,18 @@ export const PlayScreen = ({ go, skillId, mode }) => {
   const say = (text) => setTalk((old) => ({ ...old, text }));
 
   /* ---------- Sang câu và kết thúc ---------- */
+  const finished = useRef(false);
   const finish = () => {
+    // Có thể hết giờ đúng lúc hiệu ứng câu cuối kết thúc.
+    if (finished.current) return;
+    finished.current = true;
     const { right, total, wrong, bySkill } = session.state;
     const weak = [...new Set(wrong.map((x) => x.label))];
-    saveResult(skillId, mode, { right, total, wrong: weak });
+    const coin = saveResult(skillId, mode, { right, total, wrong: weak, set });
     // Trận Boss ghi thêm kết quả riêng cho từng kĩ năng, ở mục 'boss'.
     if (exams[skillId]) for (const [id, result] of Object.entries(bySkill)) saveResult(id, 'boss', result);
     const weakSkills = [...new Set(wrong.map((x) => x.skill_id))];
-    go('win', { playedSkill: skillId, mode, score: session.score, weak, weakSkills });
+    go('win', { playedSkill: skillId, mode, coin, score: session.score, weak, weakSkills });
   };
   const step = () =>
     wait(template.current.leave?.() || 0, () => {

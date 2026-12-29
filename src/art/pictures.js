@@ -93,4 +93,36 @@ const gio_ngay = ({ hour }) => {
 /** Cân đĩa đang thăng bằng để đọc cân nặng. */
 const can_dia = ({ weights }) => sheet + scale({ weights, tilt: 0 });
 
-export const pictures = { que_tinh, the_chu, do_vat, gio_ngay, can_dia };
+/** Các đoạn cùng gốc và cùng tỉ lệ. Mỗi vạch lớn cách nhau 10 đơn vị. */
+const thuoc = ({ dm, cm, lengths, labels, a, b, unit = 'cm', sign }) => {
+  const colors = ['#ff5a4e', '#1f9bf0', '#22b573', '#a457e8'];
+  const values = lengths || (sign ? [a, b] : [dm * 10, cm]);
+  const captions = labels || (sign ? [`${a} ${unit}`, `${b} ${unit}`] : [`${dm} dm`, `${cm} cm`]);
+  const limit = Math.ceil(Math.max(...values) / 10) * 10;
+  const step = 248 / limit;
+  const ticks = Array.from({ length: limit + 1 }, (_, i) => {
+    const x = 110 + i * step;
+    return (
+      L(`M${x} 207v${i % 10 === 0 ? 20 : i % 5 === 0 ? 14 : 8}`, '#704218', 2) + (i % 10 === 0 ? T(x, 251, 20, i) : '')
+    );
+  }).join('');
+  const bars = captions
+    .map((label, i) => {
+      const y = lengths ? 45 + 44 * i : 63 + 98 * i;
+      const width = values[i] * step;
+      return T(60, y + 9, 27, label) + R(110, y - 11, width, 24, 5, colors[i]) + R(110, y + 7, width, 6, 3, '#0002');
+    })
+    .join('');
+  return (
+    sheet +
+    L('M110 24V205', '#bdac87', 2, 'stroke-dasharray="5 5"') +
+    bars +
+    (lengths ? '' : T(60, 125, 36, sign || '+', 'style="fill:#c22f2c"')) +
+    R(24, 213, 352, 52, 12, '#d98c00') +
+    R(24, 205, 352, 54, 12, '#ffda55') +
+    T(60, 242, 26, unit) +
+    ticks
+  );
+};
+
+export const pictures = { que_tinh, the_chu, do_vat, gio_ngay, can_dia, thuoc };

@@ -13,7 +13,7 @@ export const TracNghiem = ({ ref }) => {
       <Board width={400} height={290}>
         <Strokes svg={pictures[picture.type](picture)} />
       </Board>
-      <Choices items={q.options} answer={q.answer} onRight={(el) => good(q.label, el)} />
+      <Choices kind={q.data.choiceLayout} items={q.options} answer={q.answer} onRight={(el) => good(q.label, el)} />
     </>
   );
 };

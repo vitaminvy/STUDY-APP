@@ -2,7 +2,10 @@
    Cố ý trả lời sai câu đầu để kiểm tra mẹo, vòng Phục thù và điểm. ANH=thư-mục để lưu ảnh chụp. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
-import { dynamicRules, exams, landOf, modes, rulesOf } from '../src/data/index.js';
+import { checkSheet } from './bang-chon.mjs';
+import { canPlaySet } from '../src/engine/access.js';
+import * as sets from '../src/data/sets/index.js';
+import { config, dynamicRules, exams, landOf, modes, rulesOf } from '../src/data/index.js';
 
 const URL = process.env.URL || 'http://localhost:5173';
 const shots = process.env.ANH;
@@ -72,10 +75,12 @@ const play = {
     const list = [];
     let left = q.answer;
     for (const kg of [10, 5, 2, 1]) while (kg <= left && list.push(kg)) left -= kg;
-    if (wrong) for (const kg of q.answer < 10 ? [10] : [10, 10]) await tapValue(page, 'weight', kg);
+    if (wrong)
+      for (const kg of q.answer < 10 ? [10] : q.answer === 10 ? [5, 10] : [10, 10]) await tapValue(page, 'weight', kg);
     else {
       left = await page.evaluate(() => window.__left ?? null);
-      if (left && q.answer >= 10) list.shift();
+      if (left && q.answer > 10) list.shift();
+      if (left && q.answer === 10) list.splice(0, 1, 5);
       for (const kg of list) await tapValue(page, 'weight', kg);
     }
     await page.evaluate((x) => (window.__left = x), wrong && mode !== 'thi');
@@ -88,8 +93,10 @@ const play = {
   },
 };
 
-const run = async (skillId, mode, sizeName) => {
-  const name = `${skillId} ${mode} ${sizeName}`;
+const run = async (skillId, mode, number, sizeName) => {
+  const name = `${skillId} ${mode} ${number ? 'Đề ' + number : ''} ${sizeName}`;
+  const expected = sets[skillId]?.[number - 1];
+  const seen = [];
   const context = await browser.newContext({ viewport: SIZES[sizeName], deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
@@ -101,6 +108,8 @@ const run = async (skillId, mode, sizeName) => {
   await page.goto(`${URL}/?hoc-ki=${semester}`);
   await page.locator(`[data-do=land][data-arg=${landOf(skillId, semester)}]`).click();
   if (!exams[skillId]) await page.locator(`[data-do=skill][data-arg=${skillId}]`).click();
+  assert.equal(await page.locator('[data-do=set]').count(), sets[skillId] ? 4 : 0, name);
+  if (number) await page.locator(`[data-do=set][data-arg="${number}"]`).click();
   await page.locator(`[data-do=start][data-arg=${mode}]`).click();
 
   const { count, coin } = rulesOf(skillId, mode);
@@ -112,17 +121,18 @@ const run = async (skillId, mode, sizeName) => {
     );
     await page.evaluate(() => (window.__last = { q: window.__game().q }));
     const game = await read(page);
+    if (expected && i < count) seen.push(game.q.id);
     const solve = play[game.q.game_template];
     if (i === 0) {
       if (shots) {
         await page.waitForTimeout(1100);
-        await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}.png` });
+        await page.screenshot({ path: `${shots}/${skillId}-${mode}${number ?? ''}-${sizeName}.png` });
       }
       const spill = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(spill <= 0, `${name}: trang bị tràn ngang ${spill}px`);
       await solve(page, game, true);
       if (mode === 'thi') continue;
-      if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}-sai.png` });
+      if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}${number ?? ''}-${sizeName}-sai.png` });
     }
     await solve(page, game, false);
   }
@@ -130,7 +140,12 @@ const run = async (skillId, mode, sizeName) => {
   const saved = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']));
   const result = saved.results[skillId][mode];
   assert.deepEqual([result.plays, result.right, result.total], [1, count - 1, count], name);
+  if (expected) {
+    assert.deepEqual(seen.sort(), expected.map((q) => q.id).sort(), name);
+    assert.deepEqual(saved.sets[skillId][number][mode], { done: true, best: 9 }, name);
+  } else assert.deepEqual(saved.sets, {}, name);
   if (exams[skillId]) {
+    assert.equal(saved.bossPlays, config.free === null ? 0 : 1);
     const parts = Object.entries(exams[skillId].parts).map(([id, n]) => [id, n, saved.results[id].boss]);
     for (const [id, n, result] of parts) assert.equal(result.total, n, id);
     assert.equal(
@@ -140,7 +155,7 @@ const run = async (skillId, mode, sizeName) => {
   }
   if (mode === 'thi') assert.match(await page.locator('#win h2').innerText(), /^9 điểm/, name);
   await page.locator('#loot [data-do=chest]').click();
-  if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}-ruong.png` });
+  if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}${number ?? ''}-${sizeName}-ruong.png` });
   const coins = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']).coins);
   assert.equal(coins, 15 + coin, name);
   await page.locator('#loot [data-do=home]').click();
@@ -154,8 +169,13 @@ const run = async (skillId, mode, sizeName) => {
 
 const only = process.argv[2];
 const plays = [
-  ...dynamicRules.flatMap(({ skill_id }) => Object.keys(modes).map((m) => [skill_id, m])),
-  ...Object.keys(exams).map((id) => [id, 'thi']),
+  ...dynamicRules.flatMap(({ skill_id: id }) =>
+    Object.keys(modes).flatMap((mode) => {
+      const numbers = !sets[id] || mode === 'hoc' ? [null] : id === 'T2_XEM_GIO' ? [1, 2, 3, 4] : [1];
+      return numbers.filter((n) => !n || canPlaySet(n, config.free)).map((n) => [id, mode, n]);
+    }),
+  ),
+  ...Object.keys(exams).map((id) => [id, 'thi', null]),
 ];
 const jobs = plays
   .flatMap((job) => Object.keys(SIZES).map((s) => [...job, s]))
@@ -169,5 +189,13 @@ const worker = async () => {
     });
 };
 await Promise.all(Array.from({ length: Number(process.env.LUONG) || 14 }, worker));
+if (!only || only === 'bang-chon') {
+  for (const [size, viewport] of Object.entries(SIZES))
+    for (const limited of [false, true])
+      await checkSheet(browser, URL, viewport, size, limited, process.env.ANH_BANG_CHON ?? shots).catch((e) => {
+        failed++;
+        console.log('✗ Bảng chọn', size, limited, e.message);
+      });
+}
 await browser.close();
 if (failed) process.exit(1);

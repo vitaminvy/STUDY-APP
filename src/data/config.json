@@ -1,6 +1,7 @@
 {
   "title": "Nghé Con phiêu lưu",
   "semester": 1,
+  "free": null,
   "book": "KNTT_TOAN_2",
   "character": "nghe",
   "first_skill": { "1": "T2_SO_DEN_100", "2": "T2_BANG_NHAN_2" }

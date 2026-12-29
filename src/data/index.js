@@ -54,5 +54,13 @@ export const playableOn = (landId, of = semester) => {
   return exam ? [exam] : Object.keys(skills).filter((id) => isPlayable(id) && landOf(id, of) === landId);
 };
 
+export const setNumbers = [1, 2, 3, 4];
+export const setSize = 10;
+export const hasSets = (id) => !exams[id] && isPlayable(id) && Boolean(landOf(id, 1));
+
 /** Luật của một lượt chơi. Trận Boss là chế độ Kiểm tra với số câu, giờ và xu riêng. */
-export const rulesOf = (id, modeId) => ({ ...modes[modeId], ...exams[id] });
+export const rulesOf = (id, modeId) => ({
+  ...modes[modeId],
+  ...(hasSets(id) && modeId !== 'hoc' ? { count: setSize } : {}),
+  ...exams[id],
+});

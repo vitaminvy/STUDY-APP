@@ -11,5 +11,41 @@
   {"skill_id": "T2_TINH_HAI_BUOC", "game_template": "MUI_TEN", "generator": "hai_buoc", "params": {"carry": {"hoc": [0, 0], "on": [0, 1], "thi": [1, 2]}}},
   {"skill_id": "T2_XEM_GIO", "game_template": "DONG_HO", "generator": "xem_gio", "params": {"minutes": [0, 15, 30]}},
   {"skill_id": "T2_KG_LIT", "game_template": "CAN_DIA", "generator": "kg_lit", "params": {"kg": {"hoc": [6, 9], "on": [6, 16], "thi": [11, 19]}}},
-  {"skill_id": "T2_DEM_HINH_PHANG", "game_template": "DEM_HINH", "generator": "dem_hinh", "params": {"easy": [{"figure": "tam_giac_chia_2", "ask": "tam_giac"}, {"figure": "chu_nhat_2", "ask": "tu_giac"}, {"figure": "tam_giac_cat_ngang", "ask": "tam_giac"}, {"figure": "hinh_thang_2", "ask": "tu_giac"}, {"figure": "chu_nhat_cheo", "ask": "tam_giac"}], "hard": [{"figure": "tam_giac_chia_3", "ask": "tam_giac"}, {"figure": "chu_nhat_3", "ask": "tu_giac"}, {"figure": "tam_giac_4_phan", "ask": "tam_giac"}, {"figure": "tam_giac_4_phan", "ask": "tu_giac"}, {"figure": "hinh_thang_3", "ask": "tu_giac"}, {"figure": "chu_nhat_4_o", "ask": "tu_giac"}]}}
+  {
+    "skill_id": "T2_DEM_HINH_PHANG",
+    "game_template": "DEM_HINH",
+    "generator": "dem_hinh",
+    "params": {
+      "easy": [
+        {"figure": "tam_giac_chia_2", "ask": "tam_giac"},
+        {"figure": "chu_nhat_2", "ask": "tu_giac"},
+        {"figure": "tam_giac_cat_ngang", "ask": "tam_giac"},
+        {"figure": "hinh_thang_2", "ask": "tu_giac"},
+        {"figure": "chu_nhat_cheo", "ask": "tam_giac"},
+        {"figure": "mai_nha", "ask": "tam_giac"},
+        {"figure": "canh_dieu", "ask": "tam_giac"},
+        {"figure": "thuyen_buom", "ask": "tam_giac"},
+        {"figure": "phong_bi", "ask": "tam_giac"},
+        {"figure": "tam_giac_ba_tang", "ask": "tam_giac"},
+        {"figure": "binh_hanh_cheo", "ask": "tam_giac"},
+        {"figure": "luc_giac_quat", "ask": "tam_giac"},
+        {"figure": "nha_hai_gian", "ask": "tu_giac"},
+        {"figure": "bac_thang", "ask": "tu_giac"},
+        {"figure": "bat_giac", "ask": "tu_giac"},
+        {"figure": "binh_hanh_hai_phan", "ask": "tu_giac"},
+        {"figure": "dong_ho_cat", "ask": "tu_giac"},
+        {"figure": "hinh_thang_xoe", "ask": "tu_giac"},
+        {"figure": "cay_cau", "ask": "tu_giac"},
+        {"figure": "cua_so", "ask": "tu_giac"}
+      ],
+      "hard": [
+        {"figure": "tam_giac_chia_3", "ask": "tam_giac"},
+        {"figure": "chu_nhat_3", "ask": "tu_giac"},
+        {"figure": "tam_giac_4_phan", "ask": "tam_giac"},
+        {"figure": "tam_giac_4_phan", "ask": "tu_giac"},
+        {"figure": "hinh_thang_3", "ask": "tu_giac"},
+        {"figure": "chu_nhat_4_o", "ask": "tu_giac"}
+      ]
+    }
+  }
 ]

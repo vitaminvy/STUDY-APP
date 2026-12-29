@@ -17,6 +17,7 @@ Mở địa chỉ hiện ra (thường là http://localhost:5173). Điện tho�
 | ------------------------ | --------------------------------------------------------------------------- |
 | `npm run build`          | Tạo thư mục `dist` để đưa lên hosting                                       |
 | `npm run build:mot-file` | Gói cả game vào một file HTML để gửi chơi thử                               |
+| `npm run tao-bo-de`      | Tạo 4 đề cố định cho từng trò học kì 1 chưa có file đề                      |
 | `npm test`               | Kiểm tra dữ liệu, bộ sinh số, luật chơi (vài giây)                          |
 | `npm run choi-thu`       | Máy tự chơi hết mọi trò trên Chrome (vài phút, cần `npm run dev` đang chạy) |
 
@@ -44,6 +45,7 @@ src/
     skills.json            tên, mẹo nhớ, lời dạy ở chế độ Học
     exercises/dynamic_rules.json   tham số để tự sinh số
     exercises/static_bank.json     câu soạn sẵn
+    sets/                         đề cố định của Ôn và Kiểm tra học kì 1
     lands, modes, exams, shop, config   bản đồ, trận Boss, 3 chế độ, cửa hàng, nhân vật
   templates/   LỚP 1: khuôn game (chỉ vẽ và nhận thao tác)
   generators/  bộ sinh câu hỏi (chỉ tính số và viết chữ)
@@ -59,7 +61,7 @@ src/
 
 **Đổi số, đổi độ khó:** sửa `params` trong `dynamic_rules.json`. Ví dụ `"n": [2, 5]` của bảng nhân là số toa tàu.
 
-**Thêm câu soạn sẵn:** thêm một mục vào `static_bank.json` theo mẫu các câu `NIH-...`. Ôn và Kiểm tra lấy tối đa một nửa số câu từ đây.
+**Thêm câu soạn sẵn:** thêm một mục vào `static_bank.json` theo mẫu các câu `NIH-...`. Sau khi thêm trò học kì 1, chạy `npm run tao-bo-de`. Lệnh giữ nguyên đề đã có. Chỉ dùng `npm run tao-bo-de -- --ghi-de <skill_id>` khi muốn thay cả 4 đề của riêng trò đó.
 
 **Thêm kĩ năng dùng khuôn có sẵn:**
 
@@ -88,6 +90,7 @@ Câu tự sinh và câu soạn sẵn đều ra cùng một dạng trước khi v
 
 ## Luật chung của game
 
+- Học tập thử 3 câu. Mỗi trò học kì 1 có 4 đề dùng chung cho Ôn và Kiểm tra, mỗi đề 10 câu cố định. Chơi lại sẽ xáo thứ tự câu và đáp án.
 - Đề nào cũng có nút 🔊. Có nút 💡, trừ khi Kiểm tra.
 - Sai không trừ điểm: rung nhẹ, hiện mẹo, cho chọn lại. Câu sai khi Ôn được làm lại ở vòng Phục thù.
 - Kiểm tra 10 câu, 15 phút, mỗi câu trả lời một lần, chấm thang 10.

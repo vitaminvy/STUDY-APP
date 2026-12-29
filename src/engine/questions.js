@@ -6,6 +6,7 @@ import { makeRng } from './random.js';
 const fromStatic = (item) => {
   const { answer, options, ...data } = item.answer_data;
   return {
+    source_id: item.id,
     game_template: item.game_template,
     question_text: item.question_text,
     audio_text: item.audio_text,

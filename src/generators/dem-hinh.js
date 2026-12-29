@@ -70,15 +70,15 @@ const joined = (rng, { figure: id, ask }) => {
 
 /** params.easy, params.hard: các hình ghép { figure, ask }; easy dùng khi Học và Ôn, hard thêm vào khi Kiểm tra. */
 export const dem_hinh = ({ easy, hard }, count, { mode, rng }) => {
+  // Một hình có thể hỏi cả tam giác lẫn tứ giác. Chỉ dùng một lần, kể cả khi lật hình.
   const pool = rng.mix(mode === 'thi' ? [...easy, ...hard] : easy);
-  return unique(
-    count,
-    (turn) => {
-      const target = turn % 4 < 2 ? 'tam_giac' : 'tu_giac';
-      if (mode === 'hoc') return turn % 3 < 2 ? loose(rng, turn % 3 ? 'tu_giac' : 'tam_giac', 6) : joined(rng, pool[0]);
-      if (turn % 2) return joined(rng, pool[((turn - 1) / 2) % pool.length]);
-      return loose(rng, target, 8);
-    },
-    (q) => (q.data.id ? q.data.id + q.question_text : JSON.stringify(q.data)),
+  const distinct = [...new Map(pool.map((item) => [item.figure, item])).values()];
+  const learning = mode === 'hoc';
+  const joinedCount = Math.min(distinct.length, Math.floor(count / (learning ? 3 : 2)));
+  const separate = unique(
+    count - joinedCount,
+    (i) => loose(rng, i % 2 ? 'tu_giac' : 'tam_giac', learning ? 6 : 8),
+    (q) => JSON.stringify(q.data),
   );
+  return [...separate, ...distinct.slice(0, joinedCount).map((item) => joined(rng, item))];
 };

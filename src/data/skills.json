@@ -293,7 +293,8 @@
     "quick_tip": "1 dm = 10 cm",
     "quick_tip_audio": "Một đề xi mét bằng mười xăng ti mét",
     "allowed_games": [
-      "CAU_THUOC"
+      "CAU_THUOC",
+      "TRAC_NGHIEM"
     ],
     "lesson_script": [
       "Mỗi nhịp cầu dài 1 dm.",

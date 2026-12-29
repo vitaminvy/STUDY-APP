@@ -1,17 +1,29 @@
 /* BẢN ĐỒ: các đảo và bảng chọn kĩ năng, chế độ. Đảo tự mở khi có kĩ năng chơi được. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Art } from '../art/Art.jsx';
-import { ico } from '../art/icons.js';
+import { ico, star } from '../art/icons.js';
 import { cloud, isle, palm } from '../art/islands.js';
 import { beast } from '../art/monster.js';
 import { chest } from '../art/props.js';
 import { C, E, G, L, P, S, nest } from '../art/svg.js';
 import { useStore } from '../core/hooks.js';
 import { sfx } from '../core/sound.js';
-import { hush } from '../core/speech.js';
+import { hush, speak } from '../core/speech.js';
 import { update } from '../core/store.js';
 import { toast } from '../core/toast.js';
-import { exams, landOf, lands, modes, playableOn, rulesOf, titleOf } from '../data/index.js';
+import {
+  config,
+  exams,
+  hasSets,
+  landOf,
+  lands,
+  modes,
+  playableOn,
+  setNumbers,
+  setSize,
+  titleOf,
+} from '../data/index.js';
+import { bossPlaysLeft, canPlaySet, firstOpenSet, isSetDone } from '../engine/access.js';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
 
 const isleArt = Object.fromEntries(lands.map(({ id }) => [id, S(240, 200, isle[id]())]));
@@ -91,11 +103,36 @@ const modeArt = {
   thi: () => S(260, 190, E(130, 184, 150, 42, '#c2417a') + G(38, 4, 0.72, nest(beast(), 260, 250))),
 };
 
+const doneStar = S(40, 40, star());
+const lockedMessage = 'Nhờ bố mẹ mở nhé!';
+
 const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
   const ref = useRef(null);
   const hero = useHero();
   const land = lands.find((l) => l.id === landOf(skillId));
   const exam = exams[skillId];
+  const { sets, bossPlays } = useStore();
+  const progress = sets[skillId] ?? {};
+  const numbered = hasSets(skillId);
+  const [selected, select] = useState(() => firstOpenSet(progress, config.free));
+  const [locked, showLock] = useState(false);
+  const left = bossPlaysLeft(bossPlays, config.free);
+  const askParents = () => {
+    showLock(true);
+    speak(lockedMessage);
+  };
+  const start = (mode) => {
+    const needsSet = numbered && mode !== 'hoc';
+    if ((exam && !left) || (needsSet && !canPlaySet(selected, config.free))) return askParents();
+    onStart(mode, needsSet ? selected : undefined);
+  };
+  const caption = (id, mode) => {
+    if (exam) return `${exam.count} câu trộn · ${exam.minutes} phút`;
+    if (id === 'hoc') return `${mode.count} câu tập thử`;
+    if (!numbered) return mode.place;
+    if (!selected) return 'Chưa mở đề';
+    return `Đề ${selected} · ${id === 'thi' ? mode.minutes + ' phút' : setSize + ' câu'}`;
+  };
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
@@ -127,6 +164,49 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
             ))}
           </div>
         )}
+        {(numbered || locked) && (
+          <div className="set-heading">
+            {numbered && <strong>Chọn đề</strong>}
+            {locked && (
+              <span className="lock-note" role="status">
+                <Art svg={hero.draw('nghi')} />
+                {lockedMessage}
+              </span>
+            )}
+          </div>
+        )}
+        {numbered && (
+          <div className="set-row" role="group" aria-label="Chọn đề cho Ôn và Kiểm tra">
+            {setNumbers.map((n) => {
+              const open = canPlaySet(n, config.free);
+              const done = isSetDone(progress[n]);
+              return (
+                <button
+                  key={n}
+                  data-do="set"
+                  data-arg={n}
+                  aria-pressed={n === selected}
+                  aria-label={`Đề ${n}${done ? ', đã xong' : ''}${open ? '' : ', đang khóa'}`}
+                  className={open ? '' : 'locked'}
+                  onClick={() => {
+                    sfx.tap();
+                    if (!open) return askParents();
+                    hush();
+                    showLock(false);
+                    select(n);
+                  }}
+                >
+                  <b>Đề {n}</b>
+                  {done && <Art svg={doneStar} />}
+                  {!open && <Art svg={ico.lock} />}
+                  <small>
+                    câu {(n - 1) * setSize + 1}-{n * setSize}
+                  </small>
+                </button>
+              );
+            })}
+          </div>
+        )}
         <div className={`modes ${exam ? 'one' : ''}`}>
           {Object.entries(modes)
             .filter(([id]) => !exam || id === 'thi')
@@ -139,14 +219,17 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
                 style={{ background: mode.color }}
                 onClick={() => {
                   sfx.tap();
-                  onStart(id);
+                  start(id);
                 }}
               >
                 <Art svg={modeArt[id](hero)} />
                 <b>{exam ? exam.short : mode.name}</b>
-                <span>
-                  {exam ? `${rulesOf(skillId, id).count} câu trộn, ${rulesOf(skillId, id).minutes} phút` : mode.place}
-                </span>
+                <span>{caption(id, mode)}</span>
+                {exam && Number.isFinite(left) && (
+                  <strong className="boss-left">
+                    {!left && <Art svg={ico.lock} />}Còn {left} trận
+                  </strong>
+                )}
               </button>
             ))}
         </div>
@@ -227,10 +310,11 @@ export const MapScreen = ({ go, skillId, setSkillId }) => {
       </section>
       {choosing && (
         <ModeSheet
+          key={skillId}
           skillId={skillId}
           setSkillId={setSkillId}
           onClose={() => setChoosing(false)}
-          onStart={(mode) => go('play', { mode })}
+          onStart={(mode, set) => go('play', { mode, set })}
         />
       )}
     </>

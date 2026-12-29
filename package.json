@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:mot-file": "vite build --mode mot-file",
     "preview": "vite preview",
+    "tao-bo-de": "node scripts/tao-bo-de.mjs",
     "test": "node --test tests/*.test.js",
     "choi-thu": "node tests/choi-thu.mjs",
     "format": "prettier --write ."
