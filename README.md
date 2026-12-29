@@ -88,6 +88,8 @@ Câu tự sinh và câu soạn sẵn đều ra cùng một dạng trước khi v
 - Kiểm tra 10 câu, 15 phút, mỗi câu trả lời một lần, chấm thang 10.
 - Không chép nguyên văn đề hay sách. Câu mới phải tự soạn.
 
-## Chưa làm
+## Làm tiếp
 
-Góc Phụ Huynh, chuỗi ngày học, trang giới thiệu, tạo hồ sơ, tài khoản và thanh toán. Kết quả từng lượt chơi đã được lưu theo kĩ năng (`saveResult` trong `core/store.js`) để làm báo cáo đèn giao thông. Tiến độ hiện chỉ lưu trên trình duyệt của máy đang chơi.
+Danh sách màn hình còn thiếu, thứ tự làm và công nghệ nằm ở [docs/BAN-GIAO.md](docs/BAN-GIAO.md). Quy tắc cho AI viết code nằm ở [AGENTS.md](AGENTS.md).
+
+Tiến độ hiện chỉ lưu trên trình duyệt của máy đang chơi.
