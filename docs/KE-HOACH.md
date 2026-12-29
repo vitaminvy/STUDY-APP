@@ -56,7 +56,7 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 
 **Trên màn hình:** trong bảng chọn chế độ (`ModeSheet` ở `MapScreen.jsx`), thêm một hàng 4 nút tròn to `10 20 30 40` có chữ "Mấy câu?", nằm giữa hàng chọn kĩ năng và 3 thẻ chế độ. Nút đang chọn thì đậm màu. Nhớ mốc bé chọn lần trước, lần đầu là 10. Đảo Boss không hiện hàng này.
 
-**Khóa mốc cho bản miễn phí, làm sẵn nhưng để mở hết:**
+**Khóa mốc cho bản miễn phí (chủ dự án đã chốt: miễn phí 10 và 20, khóa 30 và 40). Làm sẵn nhưng để mở hết:**
 
 - `modes.json`: thêm `counts`, số phút theo mốc, xu cho mỗi 10 câu.
 - `config.json`: thêm `"free_counts": null`. `null` là mở hết như bây giờ. Sau này đổi thành `[10, 20]` là khóa 30 và 40.
@@ -204,7 +204,8 @@ Danh sách ở mục 3 của `BAN-GIAO.md`. Mỗi lần giao một trò, đổi 
 
 ## Chủ dự án cần chốt
 
-1. **Bản miễn phí có gì?** Cần trước Phần 8. Chỉ khóa mốc 30 và 40 thì chưa đủ để bán: câu tự sinh nên bé chơi 10 câu ba lần là được 30 câu. Đề xuất: miễn phí mốc 10 và 20 ở mọi trò, kèm đèn báo cáo. Trả phí mở mốc 30 và 40, trận Boss, chi tiết câu hay sai, giao nhiệm vụ và nhiều hồ sơ bé.
+1. **Đã chốt 29/12/2026:** miễn phí mốc 10 và 20, mốc 30 và 40 cần mở khóa. Hiện vẫn mở hết.
+   **Còn phải chốt trước Phần 8: bản trả phí có thêm gì nữa?** Chỉ khóa mốc 30 và 40 thì chưa đủ để bán: câu tự sinh nên bé chơi mốc 10 ba lần là được 30 câu. Đề xuất trả phí mở thêm trận Boss, chi tiết câu hay sai, giao nhiệm vụ và nhiều hồ sơ bé. Đèn báo cáo thì để miễn phí.
 2. **Giá 149.000đ** (lấy từ bản Stitch) là mua một lần hay theo năm? Cần trước Phần 8.
 3. **Nhân vật:** chỉ Nghé Con, hay thêm Sư Tử, Mèo Mướp, Sóc Nâu? Cần trước Phần 4, chưa chốt thì làm Nghé Con trước.
 4. **Nhận tiền** bằng tài khoản cá nhân, hộ kinh doanh hay công ty? Cần trước Phần 10.
