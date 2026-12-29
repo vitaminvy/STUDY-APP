@@ -10,6 +10,7 @@ const fresh = () => ({
   sound: true,
   character: config.character,
   sets: {}, // sets[skill_id][số đề][mode] = { done, best } (điểm thang 10)
+  reviews: [], // Một lượt Ôn dở cho mỗi cặp kĩ năng và đề, mới nhất trước.
   bossPlays: 0, // chỉ tính trận kết thúc trong thời gian giới hạn
   results: {}, // results[skill_id][mode] = { plays, right, total, best, wrong, last }
 });
@@ -45,6 +46,11 @@ export const update = (change) => {
   listeners.forEach((listener) => listener());
 };
 
+const otherReviews = (skillId, set) => state.reviews.filter((r) => r.skillId !== skillId || r.set !== set);
+
+export const saveReview = (skillId, set, progress) =>
+  update({ reviews: [{ skillId, set, progress }, ...otherReviews(skillId, set)] });
+
 /** Ghi kết quả một lượt chơi. Đây là nguồn số liệu cho báo cáo trong Góc Phụ Huynh. */
 export const saveResult = (skillId, modeId, { right, total, wrong, set }, access = config.free) => {
   const bySkill = state.results[skillId] || {};
@@ -63,6 +69,8 @@ export const saveResult = (skillId, modeId, { right, total, wrong, set }, access
   const rules = rulesOf(skillId, modeId);
   let coin = rules.coin;
   if (set != null) {
+    // Xóa lượt dở cùng lần lưu kết quả, trước khi cho mở rương.
+    if (modeId === 'on') change.reviews = otherReviews(skillId, set);
     const sets = state.sets[skillId] ?? {};
     const progress = sets[set] ?? {};
     const prev = progress[modeId];

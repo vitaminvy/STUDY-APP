@@ -7,7 +7,8 @@ import { centerOf, confetti } from '../core/fx.js';
 import { sfx } from '../core/sound.js';
 import { speak } from '../core/speech.js';
 import { state, update } from '../core/store.js';
-import { exams, skills } from '../data/index.js';
+import { config, exams, skills } from '../data/index.js';
+import { nextPlay } from '../engine/access.js';
 import { useHero } from '../ui/Controls.jsx';
 
 const chestArt = chest();
@@ -22,13 +23,20 @@ const noteFor = ({ playedSkill, mode, score, weak, weakSkills }) => {
   return `Báo cho bố mẹ: cần ôn thêm ${skill.short.toLowerCase()} (${weak.join('; ')})`;
 };
 
-export const WinScreen = ({ go, playedSkill, mode, coin, score, weak, weakSkills }) => {
+export const WinScreen = ({ go, setSkillId, playedSkill, mode, set, coin, score, weak, weakSkills }) => {
   const skill = skills[playedSkill];
   const note = noteFor({ playedSkill, mode, score, weak, weakSkills });
   const [open, setOpen] = useState(false);
   const chestRef = useRef(null);
   const paid = useRef(false); // chạm hai lần thật nhanh cũng chỉ được thưởng một lần
   const hero = useHero();
+  const next = nextPlay(playedSkill, mode, set, state.bossPlays, config.free);
+  const playNext = () => {
+    const review = next.mode === 'on' && state.reviews.find((r) => r.skillId === next.skillId && r.set === next.set);
+    if (review) return go('map', { review });
+    setSkillId(next.skillId);
+    go('play', { mode: next.mode, set: next.set });
+  };
 
   useEffect(() => {
     sfx.win();
@@ -67,13 +75,18 @@ export const WinScreen = ({ go, playedSkill, mode, coin, score, weak, weakSkills
                 <Art svg={ico.coin} />+{coin} xu
               </p>
               <div className="row">
-                <button className="big" data-do="home" onClick={() => go('home')}>
-                  Mua đồ cho {hero.name}
-                </button>
+                {next && (
+                  <button className="big" data-do="next" data-arg={next.set ?? next.skillId} onClick={playNext}>
+                    {next.set ? 'Đề tiếp theo' : 'Đánh Boss'}
+                  </button>
+                )}
                 <button className="big alt" data-do="map" onClick={() => go('map')}>
                   Về bản đồ
                 </button>
               </div>
+              <button className="big shop-link" data-do="home" onClick={() => go('home')}>
+                <Art svg={ico.paw} /> Mua đồ cho {hero.name}
+              </button>
             </>
           ) : (
             <button className="big" data-do="chest" onClick={openChest}>

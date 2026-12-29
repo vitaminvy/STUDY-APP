@@ -63,6 +63,10 @@ Khuôn cần thêm: `NOI_CAP`, `DIEN_DAU`, `TO_MAU`. Bảng nhân khi Ôn đang 
 
 **Phần 2 đã xong.** Ôn và Kiểm tra dùng chung 4 đề cố định mỗi trò, lưu trong `src/data/sets`. Khi thêm trò học kì 1, chạy `npm run tao-bo-de` để tạo đề còn thiếu. `core/store.js` giữ nguyên khóa lưu cũ, thêm `sets[skill_id][số đề][mode]` cho trạng thái hoàn thành và điểm cao nhất, cùng `bossPlays` cho số trận đã tính khi có giới hạn. Bản chơi thử vẫn mở hết (`free: null`). Xem [kế hoạch](KE-HOACH.md).
 
+**Phần 3 đã xong.** Rương có nút chuyển đề cùng chế độ, sau Đề 4 có thể vào Boss nếu còn lượt. Kiểm tra và Boss hỏi lại khi thoát, không lưu dở. Bản đồ hiện “Chơi tiếp” cho các đảo có đề Ôn dở được phép mở.
+
+`core/store.js` lưu `reviews` trong `toan-2:v1`, mỗi cặp kĩ năng và đề có một lượt Ôn dở. Khi hoàn thành, lượt đó được xóa cùng lúc ghi kết quả. `engine/session.js` khôi phục thứ tự câu và lựa chọn, vị trí câu, số đúng, các câu sai và vòng Phục thù. Các thao tác đang làm trong một câu nhiều bước bắt đầu lại từ đầu câu đó. Khi thêm hồ sơ bé, chuyển cả `reviews` theo bé.
+
 Xếp theo số đề có dạng đó, đếm trong 22 đề học kì 1 của 19 trường (21 đề cuối kì, 1 đề giữa kì). Đề lấy trên mạng, chưa chắc đề nào cũng đã thi thật, nên con số chỉ để xếp thứ tự.
 
 ### Đã chơi được (5 kĩ năng)

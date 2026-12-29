@@ -10,7 +10,7 @@ Cập nhật 29/12/2026. Chỗ ghi **(đề xuất)** là chủ dự án chưa c
 | ---- | --------------------------------------------------------------- | ---------------------------------- | ---------- |
 | 1    | Mọi trò đủ 40 câu khác nhau                                     |                                    | Đã xong    |
 | 2    | Bộ đề: mỗi trò 4 đề, mỗi đề 10 câu cố định                      | Phần 1                             | Đã xong    |
-| 3    | Chơi liền đề tiếp theo, chơi dở chơi tiếp                       | Phần 2                             | Chưa làm   |
+| 3    | Chơi liền đề tiếp theo, chơi dở chơi tiếp                       | Phần 2                             | Đã xong    |
 | 4    | Hồ sơ bé (BE1)                                                  |                                    | Chưa làm   |
 | 5    | Cổng phụ huynh, báo cáo (PH1, PH2)                              | Phần 4                             | Chưa làm   |
 | 6    | Giao nhiệm vụ, cài đặt, hết giờ (PH3, PH4, BE3)                 | Phần 5                             | Chưa làm   |
@@ -77,9 +77,13 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 2 trong KE-HOACH.md: chia mỗi trò học kì 1 thành 4 đề cố định, mỗi đề 10 câu, và cho chọn đề ở chế độ Ôn và Kiểm tra. Kiểm thử: 40 câu của mỗi trò không trùng nhau, chơi lại đề nào thì gặp đúng câu của đề đó, đáp án đúng. Để mở hết, nhưng làm sẵn phần khóa đề và giới hạn trận Boss, có kiểm thử cho cả lúc mở hết và lúc khóa. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh bảng chọn cỡ điện thoại và iPad, cả lúc mở hết và lúc có khóa.
 ```
 
-## Phần 3. Chơi liền đề tiếp theo, chơi dở chơi tiếp (đề xuất)
+## Phần 3. Chơi liền đề tiếp theo, chơi dở chơi tiếp
 
-- **Chơi liền:** mở rương xong thì có nút lớn **Đề tiếp theo**, cạnh nút về bản đồ. Bé muốn chơi 20, 30 hay 40 câu thì cứ bấm tiếp, và sau mỗi 10 câu luôn có chỗ nghỉ. Hết Đề 4 thì nút đổi thành "Đánh Boss". Đề tiếp theo bị khóa thì ẩn nút này.
+**Đã xong.** Mỗi trò có thể lưu riêng từng đề Ôn đang dở trên trình duyệt. Nếu một đảo có nhiều bài dở, chạm đảo sẽ gợi ý lượt gần nhất. Bé có thể chọn bài khác mà vẫn giữ tiến độ. Khi đề kế tiếp đã có bài dở, nút ở rương cũng hỏi bé muốn chơi tiếp hay chơi lại.
+
+- **Kiểm thử.** `npm test` kiểm tra khôi phục ở câu 6 cho cả 44 đề, kể cả thứ tự lựa chọn và vòng Phục thù. Chạy `npm run choi-thu -- choi-tiep` để kiểm tra riêng trên Chrome ở hai kích cỡ. Đặt `ANH_CHOI_TIEP` thành đường dẫn thư mục để lưu ảnh trước và sau khi tải lại, bản đồ, hộp thoại, Phục thù và rương.
+
+- **Chơi liền:** mở rương xong thì có nút lớn **Đề tiếp theo**, cạnh nút về bản đồ. Bé muốn chơi 20, 30 hay 40 câu thì cứ bấm tiếp, và sau mỗi 10 câu luôn có chỗ nghỉ. Hết Đề 4 thì nút đổi thành "Đánh Boss" nếu còn lượt. Đề tiếp theo bị khóa thì ẩn nút này.
 - **Chơi dở:** thoát giữa chừng khi Ôn thì lưu lại. Đảo đó có nhãn "Chơi tiếp". Chạm vào thì hỏi chơi tiếp hay chơi lại từ đầu.
 - **Kiểm tra và Boss** không lưu dở vì đang tính giờ. Bấm thoát thì hỏi lại một lần: "Bỏ bài này nhé?".
 - Lưu lượt dở trong `core/store.js`: đề nào, thứ tự câu, đang ở câu mấy, câu sai, số đúng. Phần khôi phục nằm trong `engine/session.js`, có kiểm thử.

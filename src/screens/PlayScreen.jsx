@@ -7,13 +7,14 @@ import { centerOf, confetti, fly, shake, starSvg } from '../core/fx.js';
 import { useLater } from '../core/hooks.js';
 import { sfx } from '../core/sound.js';
 import { speak } from '../core/speech.js';
-import { saveResult } from '../core/store.js';
+import { saveResult, saveReview } from '../core/store.js';
 import { toast } from '../core/toast.js';
 import { exams, landOf, rulesOf, skills } from '../data/index.js';
-import { questionsFor } from '../engine/sets.js';
-import { createSession } from '../engine/session.js';
+import { fixedSet, questionsFor } from '../engine/sets.js';
+import { createSession, restoreSession } from '../engine/session.js';
 import { templates } from '../templates/index.js';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
+import { ChoiceDialog } from '../ui/ChoiceDialog.jsx';
 import { GameContext } from '../ui/game.jsx';
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -42,10 +43,21 @@ const greeting = (mode, { list, index, redo }) => {
   return mode === 'thi' ? 'Ném sao vào Quái Quên!' : templates[question.game_template].hint;
 };
 
-export const PlayScreen = ({ go, skillId, mode, set }) => {
+export const PlayScreen = ({ go, skillId, mode, set, progress }) => {
   const exam = mode === 'thi';
   const rules = rulesOf(skillId, mode);
-  const [session] = useState(() => createSession(rules, questionsFor(skillId, mode, set)));
+  const review = mode === 'on' && set != null;
+  const [confirmExit, setConfirmExit] = useState(false);
+  const [session] = useState(() => {
+    if (review && progress) {
+      const restored = restoreSession(rules, fixedSet(skillId, set), progress);
+      if (restored) return restored;
+    }
+    return createSession(rules, questionsFor(skillId, mode, set));
+  });
+  useLayoutEffect(() => {
+    if (review) saveReview(skillId, set, session.snapshot());
+  }, [review, skillId, set, session]);
   const [view, setView] = useState(() => ({ ...session.state })); // bản chụp của lượt chơi để vẽ
   const [turn, setTurn] = useState(0); // tăng mỗi câu, kể cả câu làm lại
   const [talk, setTalk] = useState(() => ({ mood: 'vui', text: greeting(mode, session.state) }));
@@ -79,11 +91,16 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
     // Trận Boss ghi thêm kết quả riêng cho từng kĩ năng, ở mục 'boss'.
     if (exams[skillId]) for (const [id, result] of Object.entries(bySkill)) saveResult(id, 'boss', result);
     const weakSkills = [...new Set(wrong.map((x) => x.skill_id))];
-    go('win', { playedSkill: skillId, mode, coin, score: session.score, weak, weakSkills });
+    go('win', { playedSkill: skillId, mode, set, coin, score: session.score, weak, weakSkills });
   };
-  const step = () =>
+  const exit = () => {
+    if (exam) return setConfirmExit(true);
+    if (review && !session.current) return finish();
+    go('map');
+  };
+  const step = (advanced) =>
     wait(template.current.leave?.() || 0, () => {
-      const next = session.advance();
+      const next = advanced ?? session.advance();
       if (next === 'done') return finish();
       if (next === 'redo') toast('Vòng Phục thù! Sửa câu sai để mở rương.');
       setView({ ...session.state });
@@ -92,7 +109,8 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
       setTurn((n) => n + 1);
     });
   /** Đợi đọc xong rồi mới sang câu, nhưng không bắt bé chờ quá lâu. */
-  const leaveAfter = (least, talking) => after(Promise.all([pause(least), Promise.race([talking, pause(4500)])]), step);
+  const leaveAfter = (least, talking, advanced) =>
+    after(Promise.all([pause(least), Promise.race([talking, pause(4500)])]), () => step(advanced));
 
   /* ---------- Đúng, sai, mẹo ---------- */
   const hitBoss = () => {
@@ -116,7 +134,10 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
       setCheer(true);
       for (let i = 0; i < 4; i++) fly(starSvg, 30, centerOf(el), centerOf(bar.current), { delay: i * 80, ms: 700 });
     }
-    leaveAfter(2000, speak(`Đúng rồi! ${text}`));
+    // Ghi câu tiếp theo ngay cả khi bé thoát lúc Nghé còn đang khen.
+    const advanced = review ? session.advance() : undefined;
+    if (review && advanced !== 'done') saveReview(skillId, set, session.snapshot());
+    leaveAfter(2000, speak(`Đúng rồi! ${text}`), advanced);
   };
   const tip = () => {
     if (!rules.tip || busy.current) return;
@@ -131,6 +152,7 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
     sfx.no();
     shake(el);
     session.markWrong();
+    if (review) saveReview(skillId, set, session.snapshot());
     if (!exam) return tip();
     busy.current = true;
     const text = template.current.reveal();
@@ -195,7 +217,7 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
         <div className="scene" id="scene">
           <Art svg={background} />
           <div className="hud">
-            <RoundButton name="map" icon="x" label="Về bản đồ" onClick={() => go('map')} />
+            <RoundButton name="map" icon="x" label="Về bản đồ" onClick={exit} />
             <div className="steps" ref={bar}>
               <i style={{ width: `${(view.index / view.list.length) * 100}%` }} />
               <b>{exam ? clock(view.secondsLeft) : place}</b>
@@ -234,6 +256,21 @@ export const PlayScreen = ({ go, skillId, mode, set }) => {
         </div>
         <div ref={setDockHost} style={{ display: 'contents' }} />
       </section>
+      {confirmExit && (
+        <ChoiceDialog
+          title="Bỏ bài này nhé?"
+          mood="nghi"
+          detail="Bài này sẽ không được lưu."
+          onClose={() => setConfirmExit(false)}
+        >
+          <button className="big" data-do="stay" onClick={() => setConfirmExit(false)}>
+            Làm tiếp
+          </button>
+          <button className="big alt" data-do="quit" onClick={() => go('map')}>
+            Bỏ bài
+          </button>
+        </ChoiceDialog>
+      )}
     </GameContext>
   );
 };

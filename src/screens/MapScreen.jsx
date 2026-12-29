@@ -21,9 +21,11 @@ import {
   playableOn,
   setNumbers,
   setSize,
+  skills,
   titleOf,
 } from '../data/index.js';
 import { bossPlaysLeft, canPlaySet, firstOpenSet, isSetDone } from '../engine/access.js';
+import { ChoiceDialog } from '../ui/ChoiceDialog.jsx';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
 
 const isleArt = Object.fromEntries(lands.map(({ id }) => [id, S(240, 200, isle[id]())]));
@@ -111,7 +113,7 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
   const hero = useHero();
   const land = lands.find((l) => l.id === landOf(skillId));
   const exam = exams[skillId];
-  const { sets, bossPlays } = useStore();
+  const { sets, bossPlays, reviews } = useStore();
   const progress = sets[skillId] ?? {};
   const numbered = hasSets(skillId);
   const [selected, select] = useState(() => firstOpenSet(progress, config.free));
@@ -131,6 +133,8 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
     if (id === 'hoc') return `${mode.count} câu tập thử`;
     if (!numbered) return mode.place;
     if (!selected) return 'Chưa mở đề';
+    if (id === 'on' && reviews.some((r) => r.skillId === skillId && r.set === selected))
+      return `Đề ${selected} · Chơi tiếp`;
     return `Đề ${selected} · ${id === 'thi' ? mode.minutes + ' phút' : setSize + ' câu'}`;
   };
   useEffect(() => {
@@ -238,8 +242,44 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
   );
 };
 
-export const MapScreen = ({ go, skillId, setSkillId }) => {
-  const { sound } = useStore();
+const ReviewDialog = ({ review, onPlay, onChoose, onClose }) => {
+  const { skillId, set, progress } = review;
+  const total = progress.redo ? progress.wrong.length : progress.order.length;
+  const place = progress.redo ? 'Phục thù' : 'Câu';
+  return (
+    <ChoiceDialog title="Chơi tiếp nhé?" detail={skills[skillId].short} onClose={onClose}>
+      <div className="review-place">
+        <strong>
+          Đề {set} · {place} {progress.index + 1}/{total}
+        </strong>
+        <div className="review-track" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => (
+            <i key={i} className={i < progress.index ? 'passed' : i === progress.index ? 'current' : ''} />
+          ))}
+        </div>
+      </div>
+      <button className="big" data-do="resume" onClick={() => onPlay(progress)}>
+        Chơi tiếp
+      </button>
+      <button className="big alt" data-do="restart" onClick={() => onPlay()}>
+        Chơi lại từ đầu
+      </button>
+      <button className="other-lesson" data-do="choose" onClick={onChoose}>
+        Chọn bài khác
+      </button>
+    </ChoiceDialog>
+  );
+};
+
+export const MapScreen = ({ go, skillId, setSkillId, review }) => {
+  const { sound, reviews } = useStore();
+  const [pending, setPending] = useState(review);
+  const available = reviews.filter((r) => hasSets(r.skillId) && canPlaySet(r.set, config.free));
+  const latestLand = available.length ? landOf(available[0].skillId) : null;
+  const latest = useRef(null);
+  useLayoutEffect(() => {
+    latest.current?.scrollIntoView({ block: 'center' });
+  }, [latestLand]);
   const world = useRef(null);
   const size = useWorldSize(world);
   const [choosing, setChoosing] = useState(false);
@@ -249,8 +289,20 @@ export const MapScreen = ({ go, skillId, setSkillId }) => {
     sfx.tap();
     const [first] = playableOn(landId);
     if (!first) return toast('Đảo này sắp mở. Mình chơi đảo khác nhé!');
+    const saved = available.find((r) => landOf(r.skillId) === landId);
+    if (saved) {
+      setSkillId(saved.skillId);
+      setPending(saved);
+      return;
+    }
     if (landOf(skillId) !== landId) setSkillId(first);
     setChoosing(true);
+  };
+  const start = (mode, set) => {
+    const saved = mode === 'on' && available.find((r) => r.skillId === skillId && r.set === set);
+    if (!saved) return go('play', { mode, set });
+    setChoosing(false);
+    setPending(saved);
   };
   const toggleSound = () => {
     update({ sound: !sound });
@@ -281,11 +333,13 @@ export const MapScreen = ({ go, skillId, setSkillId }) => {
           </div>
           {lands.map(({ id, name, portrait, landscape }) => {
             const locked = !playableOn(id).length;
+            const paused = available.some((r) => landOf(r.skillId) === id);
             const [x, y] = size?.wide ? landscape : portrait;
             return (
               <button
                 key={id}
                 className={`isle ${locked ? 'lock' : ''}`}
+                ref={id === latestLand ? latest : null}
                 data-do="land"
                 data-arg={id}
                 style={{ left: `${x}%`, top: `${y}%` }}
@@ -298,6 +352,7 @@ export const MapScreen = ({ go, skillId, setSkillId }) => {
                 )}
                 <Art svg={isleArt[id]} />
                 <span className="name">{name}</span>
+                {paused && <span className="resume-badge">Chơi tiếp</span>}
                 {locked && (
                   <span className="badge">
                     <Art svg={ico.lock} />
@@ -308,13 +363,24 @@ export const MapScreen = ({ go, skillId, setSkillId }) => {
           })}
         </div>
       </section>
+      {pending && (
+        <ReviewDialog
+          review={pending}
+          onClose={() => setPending(null)}
+          onPlay={(progress) => go('play', { mode: 'on', set: pending.set, progress })}
+          onChoose={() => {
+            setPending(null);
+            setChoosing(true);
+          }}
+        />
+      )}
       {choosing && (
         <ModeSheet
           key={skillId}
           skillId={skillId}
           setSkillId={setSkillId}
           onClose={() => setChoosing(false)}
-          onStart={(mode, set) => go('play', { mode, set })}
+          onStart={start}
         />
       )}
     </>

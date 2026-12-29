@@ -60,6 +60,7 @@ export async function checkSheet(browser, url, viewport, size, limited, shots) {
     await shot(limited ? 'boss-con-luot' : 'boss-mo-het');
     await click('start', 'thi');
     await click('map');
+    await click('quit');
     await click('land', 'boss');
     if (limited) {
       assert.equal(await page.locator('.boss-left').innerText(), 'Còn 1 trận');

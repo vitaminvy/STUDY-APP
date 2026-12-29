@@ -2,6 +2,7 @@
    Cố ý trả lời sai câu đầu để kiểm tra mẹo, vòng Phục thù và điểm. ANH=thư-mục để lưu ảnh chụp. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { checkResume } from './choi-tiep.mjs';
 import { checkSheet } from './bang-chon.mjs';
 import { canPlaySet } from '../src/engine/access.js';
 import * as sets from '../src/data/sets/index.js';
@@ -154,7 +155,14 @@ const run = async (skillId, mode, number, sizeName) => {
     );
   }
   if (mode === 'thi') assert.match(await page.locator('#win h2').innerText(), /^9 điểm/, name);
+  assert.equal(await page.locator('[data-do=next]').count(), 0, name);
   await page.locator('#loot [data-do=chest]').click();
+  const next = page.locator('[data-do=next]');
+  if (!number) assert.equal(await next.count(), 0, name);
+  else if (number === 4) assert.equal(await next.innerText(), 'Đánh Boss', name);
+  else if (canPlaySet(number + 1, config.free))
+    assert.equal(await next.getAttribute('data-arg'), String(number + 1), name);
+  else assert.equal(await next.count(), 0, name);
   if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}${number ?? ''}-${sizeName}-ruong.png` });
   const coins = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']).coins);
   assert.equal(coins, 15 + coin, name);
@@ -196,6 +204,13 @@ if (!only || only === 'bang-chon') {
         failed++;
         console.log('✗ Bảng chọn', size, limited, e.message);
       });
+}
+if (!only || only === 'choi-tiep') {
+  for (const [size, viewport] of Object.entries(SIZES))
+    await checkResume(browser, URL, viewport, size, process.env.ANH_CHOI_TIEP ?? shots).catch((e) => {
+      failed++;
+      console.log('✗ Chơi tiếp', size, e.stack);
+    });
 }
 await browser.close();
 if (failed) process.exit(1);
