@@ -2,6 +2,8 @@
 
 Web game Toán lớp 2 cho bé đọc chậm, ngại đọc chữ, sợ kiểm tra. Sẽ bán tài khoản cho phụ huynh.
 
+**Đang ưu tiên: game ôn học kì 1 (Bài 1 đến 36).** Chưa làm thêm nội dung học kì 2 cho tới khi chủ dự án bảo.
+
 Đọc trước khi làm:
 
 - `README.md`: cách chạy, cấu trúc thư mục, cách thêm bài.
