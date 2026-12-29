@@ -23,7 +23,11 @@ export const buildQuestions = (skillId, modeId, count, rng = makeRng()) => {
   // Chế độ Học luôn dùng số tự sinh dễ; Ôn và Kiểm tra lấy tối đa một nửa từ kho tĩnh.
   const fixed = modeId === 'hoc' ? [] : rng.mix(staticOf(skillId)).slice(0, Math.floor(count / 2));
   const made = generators[rule.generator](rule.params, count - fixed.length, { mode: modeId, rng });
-  return rng
-    .mix([...fixed.map(fromStatic), ...made.map((q) => ({ game_template: rule.game_template, ...q }))])
-    .map((q) => ({ ...q, skill_id: skillId, quick_tip: skills[skillId].quick_tip }));
+  const all = [...fixed.map(fromStatic), ...made.map((q) => ({ game_template: rule.game_template, ...q }))];
+  // Chế độ Học giữ nguyên thứ tự, vì mỗi câu đi với một lời dạy.
+  return (modeId === 'hoc' ? all : rng.mix(all)).map((q) => ({
+    ...q,
+    skill_id: skillId,
+    quick_tip: skills[skillId].quick_tip,
+  }));
 };

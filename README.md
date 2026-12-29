@@ -13,21 +13,22 @@ npm run dev
 
 Mở địa chỉ hiện ra (thường là http://localhost:5173). Điện thoại hoặc iPad cùng mạng Wi-Fi mở được bằng địa chỉ ở dòng `Network`.
 
-| Lệnh                     | Để làm gì                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| `npm run build`          | Tạo thư mục `dist` để đưa lên hosting                                            |
-| `npm run build:mot-file` | Gói cả game vào một file HTML để gửi chơi thử                                    |
-| `npm test`               | Kiểm tra dữ liệu, bộ sinh số, luật chơi (vài giây)                               |
-| `npm run choi-thu`       | Máy tự chơi hết mọi trò trên Chrome (khoảng 1 phút, cần `npm run dev` đang chạy) |
+| Lệnh                     | Để làm gì                                                                   |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `npm run build`          | Tạo thư mục `dist` để đưa lên hosting                                       |
+| `npm run build:mot-file` | Gói cả game vào một file HTML để gửi chơi thử                               |
+| `npm test`               | Kiểm tra dữ liệu, bộ sinh số, luật chơi (vài giây)                          |
+| `npm run choi-thu`       | Máy tự chơi hết mọi trò trên Chrome (vài phút, cần `npm run dev` đang chạy) |
 
 ## Đang chơi được
 
-| Kĩ năng                            | Bài    | Đảo                |
-| ---------------------------------- | ------ | ------------------ |
-| Bảng nhân 2, bảng nhân 5           | 39, 40 | Đảo Nhân Chia      |
-| 3 điểm thẳng hàng                  | 25     | Xưởng Hình Khối    |
-| Xem lịch; đổi dm và cm             | 30, 55 | Trạm Đo & Siêu Thị |
-| Đặt tính có nhớ; nhiều hơn, ít hơn | 20, 13 | Pháo Đài Cộng Trừ  |
+| Kĩ năng                                            | Bài            | Đảo                |
+| -------------------------------------------------- | -------------- | ------------------ |
+| Bảng nhân 2, bảng nhân 5                           | 39, 40         | Đảo Nhân Chia      |
+| 3 điểm thẳng hàng; đếm hình                        | 25, 26         | Xưởng Hình Khối    |
+| Số đến 100                                         | 1              | Vương Quốc 1000    |
+| Kg và lít; xem giờ; xem lịch; đổi dm và cm         | 15, 29, 30, 55 | Trạm Đo & Siêu Thị |
+| Cộng, trừ có nhớ; tính hai bước; nhiều hơn, ít hơn | 20, 22, 60, 13 | Pháo Đài Cộng Trừ  |
 
 Danh mục `skills.json` có đủ 57 kĩ năng. Kĩ năng chưa có dòng trong `dynamic_rules.json` là phần còn phải làm. Đảo nào chưa có kĩ năng chơi được thì tự khóa.
 

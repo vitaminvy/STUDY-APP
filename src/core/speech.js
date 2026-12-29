@@ -8,6 +8,10 @@ const WORDS = [
   [/=/g, ' bằng '],
   [/\bcm\b/g, 'xăng ti mét'],
   [/\bdm\b/g, 'đề xi mét'],
+  [/\bkg\b/g, 'ki lô gam'],
+  [/(\d) l\b/g, '$1 lít'],
+  [/</g, ' bé hơn '],
+  [/>/g, ' lớn hơn '],
 ];
 /** Đổi kí hiệu toán sang chữ để máy đọc đúng. */
 export const toSpeech = (text) =>

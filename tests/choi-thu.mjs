@@ -45,6 +45,47 @@ const play = {
     await tapValue(page, 'answer', q.answer);
   },
   CAU_THUOC: (page, { q }, wrong) => tapValue(page, 'answer', wrong ? q.options.find((o) => o !== q.answer) : q.answer),
+  TRAC_NGHIEM: (page, { q }, wrong) =>
+    tapValue(page, 'answer', wrong ? q.options.find((o) => o !== q.answer) : q.answer),
+  async XEP_THU_TU(page, { q }, wrong) {
+    for (const n of wrong ? q.answer.slice(-1) : q.answer) await tapValue(page, 'card', n);
+  },
+  async MUI_TEN(page, { q }, wrong) {
+    const [first] = q.data.steps;
+    if (wrong)
+      return tapValue(
+        page,
+        'answer',
+        first.options.find((o) => o !== first.result),
+      );
+    for (const { result } of q.data.steps) await tapValue(page, 'answer', result);
+  },
+  async DONG_HO(page, { q }, wrong) {
+    if (!q.data.set) return play.TRAC_NGHIEM(page, { q }, wrong);
+    const { hour, minute } = q.data;
+    if (wrong) return tapValue(page, 'number', (hour % 12) + 1);
+    await tapValue(page, 'number', hour);
+    await tapValue(page, 'number', minute / 5 || 12);
+  },
+  async CAN_DIA(page, { q, mode }, wrong) {
+    // Quá tay ở quả cuối là sai; phần đã đặt đúng vẫn còn trên đĩa.
+    const list = [];
+    let left = q.answer;
+    for (const kg of [10, 5, 2, 1]) while (kg <= left && list.push(kg)) left -= kg;
+    if (wrong) for (const kg of q.answer < 10 ? [10] : [10, 10]) await tapValue(page, 'weight', kg);
+    else {
+      left = await page.evaluate(() => window.__left ?? null);
+      if (left && q.answer >= 10) list.shift();
+      for (const kg of list) await tapValue(page, 'weight', kg);
+    }
+    await page.evaluate((x) => (window.__left = x), wrong && mode !== 'thi');
+  },
+  async DEM_HINH(page, { q }, wrong) {
+    if (!q.data.items) return play.TRAC_NGHIEM(page, { q }, wrong);
+    const { items, target } = q.data;
+    const mine = items.flatMap((x, i) => ((x.kind === target) !== wrong ? [i] : []));
+    for (const i of wrong ? mine.slice(0, 1) : mine) await tapValue(page, 'shape', i);
+  },
 };
 
 const run = async (skillId, mode, sizeName) => {

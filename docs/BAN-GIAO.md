@@ -6,13 +6,13 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ### Đã có
 
-| Màn                         | File                     | Ghi chú                                        |
-| --------------------------- | ------------------------ | ---------------------------------------------- |
-| Bản đồ 7 đảo                | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                    |
-| Bảng chọn kĩ năng và chế độ | `screens/MapScreen.jsx`  | Mở trên bản đồ                                 |
-| Màn chơi                    | `screens/PlayScreen.jsx` | 6 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
-| Rương thưởng và điểm        | `screens/WinScreen.jsx`  |                                                |
-| Đảo Thú Cưng (cửa hàng)     | `screens/HomeScreen.jsx` | 4 phụ kiện                                     |
+| Màn                         | File                     | Ghi chú                                         |
+| --------------------------- | ------------------------ | ----------------------------------------------- |
+| Bản đồ 7 đảo                | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                     |
+| Bảng chọn kĩ năng và chế độ | `screens/MapScreen.jsx`  | Mở trên bản đồ                                  |
+| Màn chơi                    | `screens/PlayScreen.jsx` | 12 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
+| Rương thưởng và điểm        | `screens/WinScreen.jsx`  |                                                 |
+| Đảo Thú Cưng (cửa hàng)     | `screens/HomeScreen.jsx` | 4 phụ kiện                                      |
 
 ### Còn thiếu
 
@@ -69,18 +69,22 @@ Xếp theo số đề có dạng đó, đếm trong 22 đề học kì 1 của 1
 | `T2_XEM_LICH`             | Xem lịch                                   | 5        |
 | `T2_DOI_DON_VI_DO_DAI`    | Đổi dm và cm                               | 3        |
 
-### Nhóm A: làm trước (6 kĩ năng)
+### Nhóm A (6 kĩ năng, đã xong ngày 29/12/2026)
 
-Xong nhóm này thì các dạng đã có trò chiếm khoảng 81% số câu trong 22 đề (hiện là 28%).
+Cùng 5 kĩ năng trên, các dạng đã có trò chiếm khoảng 81% số câu trong 22 đề.
 
-| Kĩ năng             | Trò (đề xuất)                                        | Khuôn                                   | Số đề có |
-| ------------------- | ---------------------------------------------------- | --------------------------------------- | -------- |
-| `T2_TRU_CO_NHO_100` | Đặt tính trừ, chạm để nhớ 1 (đã xong)                | `DAT_TINH_DOC`                          | 21       |
-| `T2_SO_DEN_100`     | Xếp các toa số từ bé đến lớn; chọn số theo điều kiện | Mới: `XEP_THU_TU`, `TRAC_NGHIEM`        | 20       |
-| `T2_TINH_HAI_BUOC`  | Nghé nhảy qua đá, mỗi bước cộng hoặc trừ             | Mới: `MUI_TEN`                          | 16       |
-| `T2_XEM_GIO`        | Xoay kim đồng hồ; 16 giờ là 4 giờ chiều              | Mới: `DONG_HO`                          | 12       |
-| `T2_KG_LIT`         | Cân đĩa và rót nước; tính kèm kg, l                  | Mới: `CAN_DIA`, dùng thêm `TRAC_NGHIEM` | 12       |
-| `T2_DEM_HINH_PHANG` | Chạm từng tam giác, tứ giác để đếm                   | Mới: `DEM_HINH`                         | 12       |
+| Kĩ năng             | Trò                                                         | Khuôn                       | Số đề có |
+| ------------------- | ----------------------------------------------------------- | --------------------------- | -------- |
+| `T2_TRU_CO_NHO_100` | Đặt tính trừ, chạm để nhớ 1                                 | `DAT_TINH_DOC`              | 21       |
+| `T2_SO_DEN_100`     | Xếp thẻ số lên toa tàu; đếm bó chục; chọn số theo điều kiện | `XEP_THU_TU`, `TRAC_NGHIEM` | 20       |
+| `T2_TINH_HAI_BUOC`  | Nhảy qua đá, mỗi bước cộng hoặc trừ                         | `MUI_TEN`                   | 16       |
+| `T2_XEM_GIO`        | Đọc giờ; chỉnh kim; 16 giờ là 4 giờ chiều                   | `DONG_HO`, `TRAC_NGHIEM`    | 12       |
+| `T2_KG_LIT`         | Đặt quả cân cho thăng bằng; đọc cân; tính kèm kg, l         | `CAN_DIA`, `TRAC_NGHIEM`    | 12       |
+| `T2_DEM_HINH_PHANG` | Chạm từng hình; đếm hình trong hình ghép                    | `DEM_HINH`                  | 12       |
+
+- `TRAC_NGHIEM` dùng lại được cho nhiều dạng: bộ sinh câu đưa `data.picture` (vẽ ở `art/pictures.js`) và `tip`.
+- Hình ghép nằm trong `data/exercises/figures.json`. Chỉ khai báo điểm và đoạn thẳng, `engine/figures.js` tự đếm. Thêm hình thì đếm tay rồi ghi số vào `tests/questions.test.js`.
+- Mỗi chế độ có độ khó riêng, chỉnh bằng `params` trong `dynamic_rules.json`.
 
 ### Nhóm B (7 kĩ năng)
 
@@ -108,7 +112,7 @@ Màn chơi đã chọn khuôn theo từng câu, nên trộn được nhiều d�
 
 ### Bản đồ học kì 1 (đề xuất)
 
-Bản đồ đang chia theo học kì 2. Thêm `semester` vào `config.json` để chọn học kì, và cho mỗi học kì một bộ đảo:
+Bản đồ đang chia theo học kì 2. `config.json` đã có `semester`, hiện mới dùng để ẩn số bài của học kì khác. Việc còn lại là cho mỗi học kì một bộ đảo:
 
 | Đảo               | Kĩ năng                                     |
 | ----------------- | ------------------------------------------- |
@@ -123,7 +127,7 @@ Bảng nhân 2 và 5 thuộc học kì 2 nên ẩn khỏi bản đồ học kì 
 
 Lưu ý khi làm:
 
-- `T2_TINH_HAI_BUOC` và `T2_DOI_DON_VI_DO_DAI` đang gắn với bài của học kì 2, nên màn hình sẽ hiện "Bài 60", "Bài 55". Ở học kì 1 chỉ hiện tên dạng, không hiện số bài, cho tới khi có sách tập một để đối chiếu.
+- `T2_TINH_HAI_BUOC` và `T2_DOI_DON_VI_DO_DAI` đang gắn với bài của học kì 2, nên nút chọn chỉ hiện tên dạng, không hiện số bài.
 - Mọi số trong học kì 1 không quá 100.
 - Nguồn câu: chỉ lấy dạng và mức độ từ kho đề, rồi soạn câu mới.
 
@@ -196,6 +200,6 @@ Bật phân quyền từng dòng (RLS) cho mọi bảng: phụ huynh chỉ thấ
 
 Giao từng mục một, xong mục này mới sang mục sau. Ví dụ:
 
-> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm kĩ năng T2_TRU_CO_NHO_100 trong Nhóm A của game ôn học kì 1, chơi được cả 3 chế độ, bằng cách mở rộng khuôn DAT_TINH_DOC. Thêm kiểm thử cho bộ sinh số, chạy npm test, npm run choi-thu và npm run build, rồi báo lại kèm ảnh.
+> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm kĩ năng T2_LOI_VAN_THEM_BOT trong Nhóm B của game ôn học kì 1, chơi được cả 3 chế độ, bằng cách mở rộng khuôn SO_DO_DOAN_THANG. Thêm kiểm thử cho bộ sinh số, chạy npm test, npm run choi-thu và npm run build, rồi báo lại kèm ảnh.
 
 > Đọc AGENTS.md và docs/BAN-GIAO.md. Làm màn PH1 và PH2 của Đợt 2. Chưa làm PH3, PH4. Có kiểm thử cho hàm tính đèn giao thông, chạy npm test và npm run build, chụp màn hình cỡ điện thoại và iPad rồi báo lại.

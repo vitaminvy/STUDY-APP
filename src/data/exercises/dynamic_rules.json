@@ -6,5 +6,10 @@
   {"skill_id": "T2_DOI_DON_VI_DO_DAI", "game_template": "CAU_THUOC", "generator": "doi_dm_cm", "params": {"n": [1, 5]}},
   {"skill_id": "T2_CONG_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "cong_co_nho_100", "params": {}},
   {"skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "generator": "nhieu_it_hon", "params": {"a": [21, 60], "d": [5, 19], "names": [["Minh", "Lan"], ["Bình", "Mai"], ["Nam", "Hoa"]], "things": ["viên bi", "cái kẹo", "bông hoa"]}},
-  {"skill_id": "T2_TRU_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "tru_co_nho_100", "params": {}}
+  {"skill_id": "T2_TRU_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "tru_co_nho_100", "params": {}},
+  {"skill_id": "T2_SO_DEN_100", "game_template": "XEP_THU_TU", "generator": "so_den_100", "params": {"cards": {"hoc": 3, "on": 4, "thi": 5}}},
+  {"skill_id": "T2_TINH_HAI_BUOC", "game_template": "MUI_TEN", "generator": "hai_buoc", "params": {"carry": {"hoc": [0, 0], "on": [0, 1], "thi": [1, 2]}}},
+  {"skill_id": "T2_XEM_GIO", "game_template": "DONG_HO", "generator": "xem_gio", "params": {"minutes": [0, 15, 30]}},
+  {"skill_id": "T2_KG_LIT", "game_template": "CAN_DIA", "generator": "kg_lit", "params": {"kg": {"hoc": [6, 9], "on": [6, 16], "thi": [11, 19]}}},
+  {"skill_id": "T2_DEM_HINH_PHANG", "game_template": "DEM_HINH", "generator": "dem_hinh", "params": {"easy": [{"figure": "tam_giac_chia_2", "ask": "tam_giac"}, {"figure": "chu_nhat_2", "ask": "tu_giac"}, {"figure": "tam_giac_cat_ngang", "ask": "tam_giac"}, {"figure": "hinh_thang_2", "ask": "tu_giac"}, {"figure": "chu_nhat_cheo", "ask": "tam_giac"}], "hard": [{"figure": "tam_giac_chia_3", "ask": "tam_giac"}, {"figure": "chu_nhat_3", "ask": "tu_giac"}, {"figure": "tam_giac_4_phan", "ask": "tam_giac"}, {"figure": "tam_giac_4_phan", "ask": "tu_giac"}, {"figure": "hinh_thang_3", "ask": "tu_giac"}, {"figure": "chu_nhat_4_o", "ask": "tu_giac"}]}}
 ]

@@ -19,6 +19,12 @@ import { XemLich } from './XemLich.jsx';
 import { DiemThangHang } from './DiemThangHang.jsx';
 import { SoDoDoanThang } from './SoDoDoanThang.jsx';
 import { CauThuoc } from './CauThuoc.jsx';
+import { TracNghiem } from './TracNghiem.jsx';
+import { XepThuTu } from './XepThuTu.jsx';
+import { MuiTen } from './MuiTen.jsx';
+import { DongHo } from './DongHo.jsx';
+import { CanDia } from './CanDia.jsx';
+import { DemHinh } from './DemHinh.jsx';
 
 const DOAN_TAU = { Component: DoanTau, layout: 'track', hint: 'Đếm quả trên các toa nhé.' };
 const DAT_TINH_DOC = { Component: DatTinhDoc, layout: 'stage', hint: 'Tính cột đơn vị trước.' };
@@ -26,5 +32,24 @@ const XEM_LICH = { Component: XemLich, layout: 'stage', hint: 'Chạm thẳng v�
 const DIEM_THANG_HANG = { Component: DiemThangHang, layout: 'stage', hint: 'Chạm lần lượt 3 điểm.' };
 const SO_DO_DOAN_THANG = { Component: SoDoDoanThang, layout: 'stage', hint: 'Chọn phép tính trước.' };
 const CAU_THUOC = { Component: CauThuoc, layout: 'stage', hint: 'Trả lời đúng để qua cầu!' };
+const TRAC_NGHIEM = { Component: TracNghiem, layout: 'stage', hint: 'Nhìn tranh rồi chọn nhé.' };
+const XEP_THU_TU = { Component: XepThuTu, layout: 'stage', hint: 'So hàng chục trước.' };
+const MUI_TEN = { Component: MuiTen, layout: 'stage', hint: 'Làm từ trái sang phải.' };
+const DONG_HO = { Component: DongHo, layout: 'stage', hint: 'Kim ngắn chỉ giờ, kim dài chỉ phút.' };
+const CAN_DIA = { Component: CanDia, layout: 'stage', hint: 'Đặt quả cân lên đĩa nhé.' };
+const DEM_HINH = { Component: DemHinh, layout: 'stage', hint: 'Đếm số cạnh của hình.' };
 
-export const templates = { DOAN_TAU, DAT_TINH_DOC, XEM_LICH, DIEM_THANG_HANG, SO_DO_DOAN_THANG, CAU_THUOC };
+export const templates = {
+  DOAN_TAU,
+  DAT_TINH_DOC,
+  XEM_LICH,
+  DIEM_THANG_HANG,
+  SO_DO_DOAN_THANG,
+  CAU_THUOC,
+  TRAC_NGHIEM,
+  XEP_THU_TU,
+  MUI_TEN,
+  DONG_HO,
+  CAN_DIA,
+  DEM_HINH,
+};

@@ -11,7 +11,7 @@ import { sfx } from '../core/sound.js';
 import { hush } from '../core/speech.js';
 import { update } from '../core/store.js';
 import { toast } from '../core/toast.js';
-import { landOf, lands, lessonOf, modes, playableOn, skills } from '../data/index.js';
+import { landOf, lands, modes, playableOn, titleOf } from '../data/index.js';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
 
 const isleArt = Object.fromEntries(lands.map(({ id }) => [id, S(240, 200, isle[id]())]));
@@ -120,7 +120,7 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
                 setSkillId(id);
               }}
             >
-              Bài {lessonOf(id)}: {skills[id].short}
+              {titleOf(id)}
             </button>
           ))}
         </div>

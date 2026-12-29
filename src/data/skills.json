@@ -1,7 +1,19 @@
 {
   "T2_SO_DEN_100": {
     "topic": "so",
-    "name": "Đọc, viết, so sánh, tách số đến 100"
+    "name": "Đọc, viết, so sánh, tách số đến 100",
+    "short": "Số đến 100",
+    "quick_tip": "So hàng chục trước, rồi tới đơn vị",
+    "quick_tip_audio": "So hàng chục trước, rồi mới so hàng đơn vị",
+    "allowed_games": [
+      "XEP_THU_TU",
+      "TRAC_NGHIEM"
+    ],
+    "lesson_script": [
+      "Một bó là 1 chục. Đếm bó trước, que lẻ sau.",
+      "Số ở giữa là số đếm liền sau.",
+      "So hàng chục trước. Chục bé hơn thì số bé hơn."
+    ]
   },
   "T2_LIEN_TRUOC_LIEN_SAU": {
     "topic": "so",
@@ -63,7 +75,7 @@
     "topic": "cong_tru",
     "name": "Cộng có nhớ trong 100",
     "lesson": 20,
-    "short": "Đặt tính có nhớ",
+    "short": "Cộng có nhớ",
     "quick_tip": "Đơn vị đủ 10 thì nhớ 1 sang cột chục",
     "quick_tip_audio": "Hàng đơn vị đủ mười thì nhớ một sang hàng chục",
     "allowed_games": [
@@ -112,7 +124,18 @@
   },
   "T2_TINH_HAI_BUOC": {
     "topic": "cong_tru",
-    "name": "Dãy tính hoặc dãy mũi tên chỉ có cộng, trừ"
+    "name": "Dãy tính hoặc dãy mũi tên chỉ có cộng, trừ",
+    "short": "Tính hai bước",
+    "quick_tip": "Làm từ trái sang phải, từng bước một",
+    "quick_tip_audio": "Làm từ trái sang phải, từng bước một",
+    "allowed_games": [
+      "MUI_TEN"
+    ],
+    "lesson_script": [
+      "Làm phép tính bên trái trước.",
+      "Lấy kết quả đó làm tiếp bước sau.",
+      "Nhìn kĩ dấu cộng, dấu trừ."
+    ]
   },
   "T2_TIM_CHU_SO": {
     "topic": "cong_tru",
@@ -217,11 +240,35 @@
   },
   "T2_KG_LIT": {
     "topic": "do_luong",
-    "name": "Cân nặng, dung tích, tính kèm kg, l"
+    "name": "Cân nặng, dung tích, tính kèm kg, l",
+    "short": "Kg và lít",
+    "quick_tip": "Tính số trước, rồi viết thêm kg hoặc l",
+    "quick_tip_audio": "Tính số trước, rồi viết thêm ki lô gam hoặc lít",
+    "allowed_games": [
+      "CAN_DIA",
+      "TRAC_NGHIEM"
+    ],
+    "lesson_script": [
+      "Hai bên nặng bằng nhau thì cân thăng bằng.",
+      "Lít đo nước. Tính số rồi viết thêm l.",
+      "Cộng các quả cân là ra cân nặng."
+    ]
   },
   "T2_XEM_GIO": {
     "topic": "do_luong",
-    "name": "Xem đồng hồ, giờ vào học, sớm muộn"
+    "name": "Xem đồng hồ, giờ vào học, sớm muộn",
+    "short": "Xem giờ",
+    "quick_tip": "Kim ngắn chỉ giờ, kim dài chỉ phút",
+    "quick_tip_audio": "Kim ngắn chỉ giờ, kim dài chỉ phút",
+    "allowed_games": [
+      "DONG_HO",
+      "TRAC_NGHIEM"
+    ],
+    "lesson_script": [
+      "Kim ngắn chỉ giờ. Kim dài chỉ số 12 là giờ đúng.",
+      "Kim dài chỉ số 3 là 15 phút, số 6 là 30 phút.",
+      "Chỉnh kim ngắn trước, kim dài sau."
+    ]
   },
   "T2_XEM_LICH": {
     "topic": "do_luong",
@@ -286,7 +333,18 @@
   },
   "T2_DEM_HINH_PHANG": {
     "topic": "hinh_hoc",
-    "name": "Nhận dạng, đếm tam giác, tứ giác..."
+    "name": "Nhận dạng, đếm tam giác, tứ giác...",
+    "short": "Đếm hình",
+    "quick_tip": "Đếm hình nhỏ trước, rồi hình ghép lại",
+    "quick_tip_audio": "Đếm hình nhỏ trước, rồi đếm hình ghép lại",
+    "allowed_games": [
+      "DEM_HINH"
+    ],
+    "lesson_script": [
+      "Hình tam giác có 3 cạnh.",
+      "Hình tứ giác có 4 cạnh.",
+      "Đếm hình nhỏ trước, rồi hình ghép lại."
+    ]
   },
   "T2_VE_GHEP_HINH": {
     "topic": "hinh_hoc",

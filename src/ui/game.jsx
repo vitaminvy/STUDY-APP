@@ -34,7 +34,7 @@ export const Tap = ({ name, value, label, onPick, enabled = true, children, ...p
   );
 };
 
-/** Khu nút ở cuối màn hình. kind: '' (4 nút), 'two', 'pad', 'low'. */
+/** Khu nút ở cuối màn hình. kind: '' (4 nút), 'two', 'pairs' (2 x 2), 'pad', 'low'. */
 export const Dock = ({ kind = '', children }) => {
   const { dockHost } = useGame();
   return (
@@ -60,8 +60,10 @@ export const Choices = ({ name = 'answer', items, answer, onRight, kind }) => {
   const [wrong, setWrong] = useState([]);
   const [right, setRight] = useState(false);
   const small = typeof answer === 'string' && answer.length > 1;
+  // Đáp án dài (7 giờ 15 phút) thì xếp 2 cột cho đủ chỗ.
+  const long = items.some((item) => typeof item === 'string' && item.length > 5);
   return (
-    <Dock kind={kind}>
+    <Dock kind={kind || (long ? 'pairs' : '')}>
       {items.map((item) => {
         const { value, content } = typeof item === 'object' ? item : { value: item, content: item };
         const state = wrong.includes(value) ? 'no' : right && value === answer ? 'yes' : '';

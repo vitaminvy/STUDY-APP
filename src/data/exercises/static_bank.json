@@ -1,8 +1,249 @@
 [
-  {"id": "NIH-001", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Tú có 24 quyển truyện. Vy ít hơn 8. Vy có mấy?", "audio_text": "Tú có 24 quyển truyện. Vy có ít hơn Tú 8 quyển truyện. Hỏi Vy có mấy quyển truyện?", "keywords_highlight": ["ít hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 16, "options": [6, 16, 26, 32], "a": 24, "d": 8, "less": true, "who": ["Tú", "Vy"], "thing": "quyển truyện"}},
-  {"id": "NIH-002", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Khoa có 35 nhãn dán. My nhiều hơn 12. My có mấy?", "audio_text": "Khoa có 35 nhãn dán. My có nhiều hơn Khoa 12 nhãn dán. Hỏi My có mấy nhãn dán?", "keywords_highlight": ["nhiều hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 47, "options": [23, 57, 37, 47], "a": 35, "d": 12, "less": false, "who": ["Khoa", "My"], "thing": "nhãn dán"}},
-  {"id": "NIH-003", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Sơn có 42 vỏ ốc. Hà ít hơn 15. Hà có mấy?", "audio_text": "Sơn có 42 vỏ ốc. Hà có ít hơn Sơn 15 vỏ ốc. Hỏi Hà có mấy vỏ ốc?", "keywords_highlight": ["ít hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 27, "options": [17, 27, 37, 57], "a": 42, "d": 15, "less": true, "who": ["Sơn", "Hà"], "thing": "vỏ ốc"}},
-  {"id": "NIH-004", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Đức có 28 lá cờ. Ngân nhiều hơn 14. Ngân có mấy?", "audio_text": "Đức có 28 lá cờ. Ngân có nhiều hơn Đức 14 lá cờ. Hỏi Ngân có mấy lá cờ?", "keywords_highlight": ["nhiều hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 42, "options": [52, 42, 32, 14], "a": 28, "d": 14, "less": false, "who": ["Đức", "Ngân"], "thing": "lá cờ"}},
-  {"id": "NIH-005", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Phúc có 51 con tem. Thảo ít hơn 6. Thảo có mấy?", "audio_text": "Phúc có 51 con tem. Thảo có ít hơn Phúc 6 con tem. Hỏi Thảo có mấy con tem?", "keywords_highlight": ["ít hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 45, "options": [45, 57, 35, 55], "a": 51, "d": 6, "less": true, "who": ["Phúc", "Thảo"], "thing": "con tem"}},
-  {"id": "NIH-006", "skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "question_text": "Huy có 37 quả bóng. Trang nhiều hơn 9. Trang có mấy?", "audio_text": "Huy có 37 quả bóng. Trang có nhiều hơn Huy 9 quả bóng. Hỏi Trang có mấy quả bóng?", "keywords_highlight": ["nhiều hơn"], "visual_asset": "so_do_doan_thang", "answer_data": {"answer": 46, "options": [36, 56, 28, 46], "a": 37, "d": 9, "less": false, "who": ["Huy", "Trang"], "thing": "quả bóng"}}
+  {
+    "id": "NIH-001",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Tú có 24 quyển truyện. Vy ít hơn 8. Vy có mấy?",
+    "audio_text": "Tú có 24 quyển truyện. Vy có ít hơn Tú 8 quyển truyện. Hỏi Vy có mấy quyển truyện?",
+    "keywords_highlight": [
+      "ít hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 16,
+      "options": [
+        6,
+        16,
+        26,
+        32
+      ],
+      "a": 24,
+      "d": 8,
+      "less": true,
+      "who": [
+        "Tú",
+        "Vy"
+      ],
+      "thing": "quyển truyện"
+    }
+  },
+  {
+    "id": "NIH-002",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Khoa có 35 nhãn dán. My nhiều hơn 12. My có mấy?",
+    "audio_text": "Khoa có 35 nhãn dán. My có nhiều hơn Khoa 12 nhãn dán. Hỏi My có mấy nhãn dán?",
+    "keywords_highlight": [
+      "nhiều hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 47,
+      "options": [
+        23,
+        57,
+        37,
+        47
+      ],
+      "a": 35,
+      "d": 12,
+      "less": false,
+      "who": [
+        "Khoa",
+        "My"
+      ],
+      "thing": "nhãn dán"
+    }
+  },
+  {
+    "id": "NIH-003",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Sơn có 42 vỏ ốc. Hà ít hơn 15. Hà có mấy?",
+    "audio_text": "Sơn có 42 vỏ ốc. Hà có ít hơn Sơn 15 vỏ ốc. Hỏi Hà có mấy vỏ ốc?",
+    "keywords_highlight": [
+      "ít hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 27,
+      "options": [
+        17,
+        27,
+        37,
+        57
+      ],
+      "a": 42,
+      "d": 15,
+      "less": true,
+      "who": [
+        "Sơn",
+        "Hà"
+      ],
+      "thing": "vỏ ốc"
+    }
+  },
+  {
+    "id": "NIH-004",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Đức có 28 lá cờ. Ngân nhiều hơn 14. Ngân có mấy?",
+    "audio_text": "Đức có 28 lá cờ. Ngân có nhiều hơn Đức 14 lá cờ. Hỏi Ngân có mấy lá cờ?",
+    "keywords_highlight": [
+      "nhiều hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 42,
+      "options": [
+        52,
+        42,
+        32,
+        14
+      ],
+      "a": 28,
+      "d": 14,
+      "less": false,
+      "who": [
+        "Đức",
+        "Ngân"
+      ],
+      "thing": "lá cờ"
+    }
+  },
+  {
+    "id": "NIH-005",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Phúc có 51 con tem. Thảo ít hơn 6. Thảo có mấy?",
+    "audio_text": "Phúc có 51 con tem. Thảo có ít hơn Phúc 6 con tem. Hỏi Thảo có mấy con tem?",
+    "keywords_highlight": [
+      "ít hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 45,
+      "options": [
+        45,
+        57,
+        35,
+        55
+      ],
+      "a": 51,
+      "d": 6,
+      "less": true,
+      "who": [
+        "Phúc",
+        "Thảo"
+      ],
+      "thing": "con tem"
+    }
+  },
+  {
+    "id": "NIH-006",
+    "skill_id": "T2_LOI_VAN_NHIEU_IT_HON",
+    "game_template": "SO_DO_DOAN_THANG",
+    "question_text": "Huy có 37 quả bóng. Trang nhiều hơn 9. Trang có mấy?",
+    "audio_text": "Huy có 37 quả bóng. Trang có nhiều hơn Huy 9 quả bóng. Hỏi Trang có mấy quả bóng?",
+    "keywords_highlight": [
+      "nhiều hơn"
+    ],
+    "visual_asset": "so_do_doan_thang",
+    "answer_data": {
+      "answer": 46,
+      "options": [
+        36,
+        56,
+        28,
+        46
+      ],
+      "a": 37,
+      "d": 9,
+      "less": false,
+      "who": [
+        "Huy",
+        "Trang"
+      ],
+      "thing": "quả bóng"
+    }
+  },
+  {
+    "id": "GIO-001",
+    "skill_id": "T2_XEM_GIO",
+    "game_template": "TRAC_NGHIEM",
+    "question_text": "1 giờ có mấy phút?",
+    "audio_text": "Một giờ có bao nhiêu phút?",
+    "keywords_highlight": [
+      "phút"
+    ],
+    "visual_asset": "the_chu",
+    "label": "1 giờ = 60 phút",
+    "answer_data": {
+      "answer": 60,
+      "options": [
+        60,
+        24,
+        30,
+        100
+      ],
+      "picture": {
+        "type": "the_chu",
+        "cards": [
+          "1 giờ = ? phút"
+        ]
+      }
+    }
+  },
+  {
+    "id": "GIO-002",
+    "skill_id": "T2_XEM_GIO",
+    "game_template": "TRAC_NGHIEM",
+    "question_text": "1 ngày có mấy giờ?",
+    "audio_text": "Một ngày có bao nhiêu giờ?",
+    "keywords_highlight": [
+      "giờ"
+    ],
+    "visual_asset": "the_chu",
+    "label": "1 ngày = 24 giờ",
+    "answer_data": {
+      "answer": 24,
+      "options": [
+        24,
+        12,
+        60,
+        20
+      ],
+      "picture": {
+        "type": "the_chu",
+        "cards": [
+          "1 ngày = ? giờ"
+        ]
+      }
+    }
+  },
+  {
+    "id": "KGL-001",
+    "skill_id": "T2_KG_LIT",
+    "game_template": "TRAC_NGHIEM",
+    "question_text": "Con gà nặng khoảng mấy kg?",
+    "audio_text": "Một con gà nặng khoảng mấy ki lô gam?",
+    "keywords_highlight": [],
+    "visual_asset": "the_chu",
+    "label": "Con gà nặng khoảng 2 kg",
+    "answer_data": {
+      "answer": "2 kg",
+      "options": [
+        "2 kg",
+        "20 kg",
+        "50 kg",
+        "90 kg"
+      ],
+      "picture": {
+        "type": "the_chu",
+        "cards": [
+          "Con gà: ? kg"
+        ]
+      }
+    }
+  }
 ]

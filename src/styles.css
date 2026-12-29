@@ -278,11 +278,12 @@ dialog::backdrop {
 }
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 16px;
 }
 .tabs button {
-  flex: 1;
+  flex: 1 1 40%;
   min-height: 52px;
   padding: 4px 10px;
   border-radius: 18px;
@@ -926,4 +927,34 @@ dialog::backdrop {
 /* Vỏ bọc tranh vẽ sẵn (art/Art.jsx): không chiếm chỗ, tranh nằm như thể không có vỏ */
 tranh-svg {
   display: contents;
+}
+/* Trò học kì 1 */
+.dock.pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pairs .ans {
+  height: clamp(58px, 8.5vh, 76px);
+  font-size: clamp(20px, 2.9vh, 32px);
+}
+.landed {
+  animation: land 0.35s ease-out;
+}
+@keyframes land {
+  from {
+    transform: translateY(-70px);
+  }
+}
+.hopper {
+  transition: transform 0.6s ease-in-out;
+}
+.hopping {
+  animation: hop-over 0.6s ease-in-out;
+}
+@keyframes hop-over {
+  50% {
+    transform: translateY(-46px);
+  }
+}
+.hand {
+  transition: transform 0.5s ease-out;
 }
