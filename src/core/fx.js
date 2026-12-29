@@ -1,4 +1,5 @@
-/* Hiệu ứng: pháo giấy, sao bay, thông báo ngắn. Tự tắt khi máy bật chế độ giảm chuyển động. */
+/* Hiệu ứng: pháo giấy, sao bay, rung. Tự tắt khi máy bật chế độ giảm chuyển động.
+   Các hạt bay sống dưới một giây và không thuộc giao diện, nên đây là chỗ duy nhất tự thêm phần tử vào trang. */
 import { star } from '../art/icons.js';
 import { S } from '../art/svg.js';
 
@@ -51,12 +52,3 @@ export const shake = (el) =>
     ['none', 'translateX(-8px)', 'translateX(8px)', 'none'].map((transform) => ({ transform })),
     300,
   );
-
-let hide;
-export const toast = (text) => {
-  const el = document.getElementById('toast');
-  el.textContent = text;
-  el.classList.add('on');
-  clearTimeout(hide);
-  hide = setTimeout(() => el.classList.remove('on'), 2400);
-};

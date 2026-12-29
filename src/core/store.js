@@ -26,11 +26,20 @@ const persist = (state) => {
   }
 };
 
-export const state = load();
+/** Bản hiện tại. Không sửa trực tiếp, luôn đổi qua update(). */
+export let state = load();
+
+const listeners = new Set();
+/** Báo cho giao diện mỗi khi tiến độ đổi. Trả về hàm để thôi nghe. */
+export const subscribe = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
 
 export const update = (change) => {
-  Object.assign(state, change);
+  state = { ...state, ...change };
   persist(state);
+  listeners.forEach((listener) => listener());
 };
 
 /** Ghi kết quả một lượt chơi. Đây là nguồn số liệu cho báo cáo trong Góc Phụ Huynh. */

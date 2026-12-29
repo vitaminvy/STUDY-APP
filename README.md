@@ -47,7 +47,9 @@ src/
   engine/      luật của lượt chơi: Phục thù, điểm, đồng hồ
   screens/     bản đồ, màn chơi, rương thưởng, Đảo Thú Cưng
   art/         tranh SVG, nhân vật
-  core/        lưu tiến độ, đọc đề, âm thanh, hiệu ứng
+  core/        lưu tiến độ, đọc đề, âm thanh, hiệu ứng, hook dùng chung
+  ui/          nút và mảnh giao diện dùng ở nhiều nơi
+  App.jsx      khung ứng dụng, chuyển màn
 ```
 
 ## Thêm nội dung
@@ -61,7 +63,7 @@ src/
 1. Trong `skills.json`, thêm `short`, `quick_tip`, `quick_tip_audio`, `allowed_games` và 3 câu `lesson_script` cho kĩ năng đó.
 2. Thêm một dòng vào `dynamic_rules.json`. Cần cách sinh số mới thì viết thêm một hàm trong `generators/`.
 
-**Thêm khuôn game:** tạo file trong `templates/` và khai báo ở `templates/index.js`. Đầu file đó ghi khuôn cần những hàm gì.
+**Thêm khuôn game:** tạo một component trong `templates/` và khai báo ở `templates/index.js`. Đầu file đó ghi khuôn cần những gì.
 
 **Đổi hoặc thêm nhân vật:** vẽ một file như `art/characters/nghe.js`, khai báo ở `art/characters/index.js`, rồi đổi `character` trong `config.json`.
 

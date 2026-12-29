@@ -6,13 +6,13 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ### Đã có
 
-| Màn                         | File              | Ghi chú                                        |
-| --------------------------- | ----------------- | ---------------------------------------------- |
-| Bản đồ 7 đảo                | `screens/map.js`  | Đảo chưa có trò thì tự khóa                    |
-| Bảng chọn kĩ năng và chế độ | `screens/map.js`  | Mở trên bản đồ                                 |
-| Màn chơi                    | `screens/play.js` | 6 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
-| Rương thưởng và điểm        | `screens/win.js`  |                                                |
-| Đảo Thú Cưng (cửa hàng)     | `screens/home.js` | 4 phụ kiện                                     |
+| Màn                         | File                     | Ghi chú                                        |
+| --------------------------- | ------------------------ | ---------------------------------------------- |
+| Bản đồ 7 đảo                | `screens/MapScreen.jsx`  | Đảo chưa có trò thì tự khóa                    |
+| Bảng chọn kĩ năng và chế độ | `screens/MapScreen.jsx`  | Mở trên bản đồ                                 |
+| Màn chơi                    | `screens/PlayScreen.jsx` | 6 khuôn game, 3 chế độ, vòng Phục thù, đồng hồ |
+| Rương thưởng và điểm        | `screens/WinScreen.jsx`  |                                                |
+| Đảo Thú Cưng (cửa hàng)     | `screens/HomeScreen.jsx` | 4 phụ kiện                                     |
 
 ### Còn thiếu
 
@@ -37,7 +37,7 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 
 ## 2. Thứ tự làm
 
-**Đợt 0. Chuyển giao diện sang React.** Làm trước mọi màn mới, để không phải viết hai lần. Chỉ đổi cách viết, chưa đổi hình ảnh hay thêm tính năng. Chi tiết ở mục 5.
+**Đợt 0. Chuyển giao diện sang React.** Đã xong ngày 29/12/2026. Cách code được chia ở mục 5.
 
 **Đợt 1. Game ôn học kì 1 (Bài 1 đến 36).** Chủ dự án muốn làm phần này trước. Danh sách trò ở mục 3.
 
@@ -104,7 +104,7 @@ Hai dạng cuối ít khi được hỏi riêng, nhưng bé phải vững thì m
 
 Làm sau Nhóm A. 10 câu, 15 phút (đề xuất): 1 đặt tính cộng, 1 đặt tính trừ, 2 số đến 100, 1 nhiều hơn ít hơn, 1 tính hai bước, 1 xem giờ, 1 kg và lít, 1 đếm hình, 1 xem lịch.
 
-Hiện `screens/play.js` chọn một khuôn cho cả lượt theo câu đầu tiên. Boss trộn nhiều dạng nên phải chọn khuôn theo từng câu, và ghi kết quả riêng cho từng kĩ năng.
+Màn chơi đã chọn khuôn theo từng câu, nên trộn được nhiều dạng. Còn thiếu: bộ câu trộn, và ghi kết quả riêng cho từng kĩ năng.
 
 ### Bản đồ học kì 1 (đề xuất)
 
@@ -144,30 +144,22 @@ Lưu ý khi làm:
 
 ## 5. Ghi chú kĩ thuật
 
-### Đợt 0: chuyển sang React
+### Giao diện React (Đợt 0, đã xong)
 
-| Phần                                        | Làm gì                                                                                              |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `data/`, `engine/`, `generators/`, `tests/` | Giữ nguyên                                                                                          |
-| `core/speech.js`, `sound.js`, `store.js`    | Giữ, chỉ thêm `subscribe` cho store                                                                 |
-| `art/`                                      | Giữ các hàm trả về chuỗi SVG, bọc trong một component `<Art svg={...} />`. Chưa cần vẽ lại bằng JSX |
-| `styles.css`                                | Giữ tên class và hình thức                                                                          |
-| `screens/`                                  | Viết lại thành component                                                                            |
-| `templates/`                                | Viết lại thành component. Đây là phần nhiều việc nhất, vì khuôn đang sửa thẳng vào trang            |
-| `core/nav.js`, `core/ui.js`                 | Thay bằng React Router và component                                                                 |
+| Phần                | Ở đâu                        | Ghi nhớ                                                                |
+| ------------------- | ---------------------------- | ---------------------------------------------------------------------- |
+| Chuyển màn          | `App.jsx`                    | Mỗi lúc chỉ một màn được vẽ. Thêm React Router khi có trang ngoài game |
+| Đọc tiến độ         | `useStore()`                 | Ghi thì vẫn gọi `update()` và `saveResult()` trong `core/store.js`     |
+| Hẹn giờ             | `useLater()`                 | Tự bỏ khi component biến mất                                           |
+| Tranh vẽ sẵn        | `<Art svg>`, `<Strokes svg>` | `Art` cho cả bức, `Strokes` cho nét vẽ nằm trong một `<svg>` khác      |
+| Mảnh của khuôn game | `ui/game.jsx`                | `useGame()`, `Board`, `Tap`, `Choices`, `Keypad`, `Ask`                |
 
-Khuôn game trong React nhận câu hỏi và báo kết quả, không tự chuyển câu:
+Màn chơi giữ luật đúng, sai, mẹo, đồng hồ. Khuôn game chỉ vẽ, nhận thao tác rồi gọi `good()` hoặc `bad()`. Cách viết một khuôn ghi ở đầu `templates/index.js`; xem `CauThuoc.jsx` làm mẫu vì nó ngắn nhất.
 
-```jsx
-<DatTinhDoc q={q} mode={mode} tipOn={tipOn} revealed={revealed} onRight={(text) => {}} onWrong={() => {}} />
-```
-
-- Mỗi câu là một component mới (`key` theo số thứ tự câu) để trạng thái câu trước tự mất.
-- Hẹn giờ, đọc đề, đồng hồ phải được dọn trong hàm dọn dẹp của `useEffect`. React StrictMode chạy effect hai lần khi `npm run dev`, nên cộng xu và `saveResult` phải nằm trong hàm xử lí sự kiện, không nằm trong effect.
+- Mỗi câu là một component mới nên trạng thái câu trước tự mất.
+- React StrictMode chạy effect hai lần khi `npm run dev`, nên cộng xu và `saveResult` phải nằm trong hàm xử lí sự kiện hoặc hẹn giờ.
 - Giữ khóa `toan-2:v1` để bé không mất tiến độ.
-- Giữ các `id`, class, thuộc tính `data-do`, `data-arg`, `data-tap`, `data-value` và hàm `window.__game()` khi chạy dev, vì `npm run choi-thu` dựa vào chúng.
-
-**Xong khi:** `npm test` và toàn bộ `npm run choi-thu` đạt mà không phải nới lỏng bài kiểm thử, ảnh trước và sau giống nhau trên điện thoại và iPad.
+- `window.__game()` chỉ có khi chạy dev, để máy tự chơi biết đáp án.
 
 ### Các đợt sau
 
@@ -203,10 +195,6 @@ Bật phân quyền từng dòng (RLS) cho mọi bảng: phụ huynh chỉ thấ
 ## 7. Câu lệnh mẫu cho Codex
 
 Giao từng mục một, xong mục này mới sang mục sau. Ví dụ:
-
-> Đọc AGENTS.md và docs/BAN-GIAO.md. Làm Đợt 0: chuyển giao diện sang React, giữ nguyên hình ảnh, dữ liệu và luật chơi. Trước khi sửa, chụp lại các màn để so sánh. Bắt đầu bằng khung ứng dụng, bản đồ và khuôn DOAN_TAU, rồi mới tới 5 khuôn còn lại. Xong thì chạy npm test, npm run choi-thu và npm run build, rồi báo lại kết quả kèm ảnh trước và sau.
-
-Xong Đợt 0 thì tới:
 
 > Đọc AGENTS.md và docs/BAN-GIAO.md. Làm kĩ năng T2_TRU_CO_NHO_100 trong Nhóm A của game ôn học kì 1, chơi được cả 3 chế độ, bằng cách mở rộng khuôn DAT_TINH_DOC. Thêm kiểm thử cho bộ sinh số, chạy npm test, npm run choi-thu và npm run build, rồi báo lại kèm ảnh.
 

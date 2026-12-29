@@ -139,6 +139,7 @@ p {
   height: 1580px;
   overflow: hidden;
 }
+.world > tranh-svg > svg,
 .world > svg {
   position: absolute;
   inset: 0;
@@ -150,10 +151,10 @@ p {
   width: min(56vw, 270px);
   transform: translate(-50%, -50%);
 }
-.isle > svg {
+.isle > tranh-svg > svg {
   width: 100%;
 }
-.isle:hover > svg {
+.isle:hover > tranh-svg > svg {
   transform: scale(1.04);
 }
 .isle .name {
@@ -170,7 +171,7 @@ p {
   line-height: 1.15;
   position: relative;
 }
-.isle.lock > svg {
+.isle.lock > tranh-svg > svg {
   filter: saturate(0.72) brightness(0.93);
 }
 .isle.lock .name {
@@ -364,7 +365,7 @@ dialog::backdrop {
   position: relative;
   overflow: hidden;
 }
-.scene > .bg {
+.scene > tranh-svg > .bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -609,11 +610,11 @@ dialog::backdrop {
   width: min(43vh, 62vw, 390px);
   transform: translateX(-50%);
 }
-.boss > svg {
+.boss .body svg {
   animation: breathe 2s infinite ease-in-out;
   transform-origin: 50% 100%;
 }
-.boss.hit > svg {
+.boss.hit .body svg {
   animation: hit 0.5s;
 }
 @keyframes breathe {
@@ -921,4 +922,8 @@ dialog::backdrop {
 }
 #play.on ~ .toast {
   bottom: 44%;
+}
+/* Vỏ bọc tranh vẽ sẵn (art/Art.jsx): không chiếm chỗ, tranh nằm như thể không có vỏ */
+tranh-svg {
+  display: contents;
 }
