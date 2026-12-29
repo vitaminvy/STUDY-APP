@@ -10,12 +10,13 @@ Web game Toán lớp 2 cho bé đọc chậm, ngại đọc chữ, sợ kiểm t
 ## Quy tắc code
 
 - Trả lời và viết chú thích bằng tiếng Việt.
-- Giữ Vite và JavaScript thuần (ES modules). Không chuyển sang React hay TypeScript, không thêm thư viện lớn, trừ khi chủ dự án đồng ý.
+- Giao diện viết bằng React, chạy trên Vite. Code hiện còn là JavaScript thuần: làm **Đợt 0** trong `docs/BAN-GIAO.md` để chuyển sang React trước khi thêm màn mới.
+- Dùng JavaScript và JSX. Không đổi sang Next.js, không thêm thư viện lớn ngoài danh sách trong `docs/BAN-GIAO.md`, trừ khi chủ dự án đồng ý.
 - Giữ tách lớp: khuôn game (`src/templates`) không chứa số hay câu chữ của riêng bài nào; dữ liệu nằm trong `src/data`. Không gắn cứng bài học vào code.
-- `src/engine` và `src/generators` không được đụng tới DOM, để `npm test` chạy bằng Node.
-- Màn hình mới: một file trong `src/screens`, đăng ký bằng `screen()` và `action()` trong `core/nav.js`, thêm một `<section>` cùng `id` vào `index.html`, import trong `main.js`.
+- `src/engine`, `src/generators` và `src/data` không được dùng React hay đụng tới DOM, để `npm test` chạy bằng Node.
+- Sau Đợt 0, mỗi màn hình là một component trong `src/screens`, mỗi khuôn game là một component trong `src/templates`. Không dùng `document.querySelector` hay `innerHTML` để đổi giao diện; mọi thay đổi đi qua state.
 - Chỉ đọc và ghi tiến độ qua `core/store.js`. Đổi cấu trúc dữ liệu đã lưu thì phải chuyển được dữ liệu cũ, không làm mất xu và kết quả của bé.
-- Chữ từ người dùng nhập (tên bé, email) phải qua `esc()` trước khi đưa vào HTML.
+- Chữ từ người dùng nhập (tên bé, email) luôn đặt trong JSX bình thường. `dangerouslySetInnerHTML` chỉ dùng cho tranh SVG có sẵn trong `src/art`.
 - Không đưa khóa bí mật vào code hay vào biến `VITE_*`, vì biến đó lộ ra trình duyệt.
 
 ## Quy tắc sản phẩm
