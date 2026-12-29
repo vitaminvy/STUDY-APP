@@ -1,0 +1,28 @@
+{
+  "hoc": {
+    "name": "Học",
+    "place": "Trạm Huấn Luyện",
+    "count": 3,
+    "coin": 10,
+    "color": "#1f9bf0",
+    "tip": true
+  },
+  "on": {
+    "name": "Ôn",
+    "place": "Đảo Kho Báu",
+    "count": 5,
+    "coin": 20,
+    "color": "#f07b1d",
+    "tip": true,
+    "redo_wrong": true
+  },
+  "thi": {
+    "name": "Kiểm tra",
+    "place": "Đánh Quái Quên",
+    "count": 10,
+    "coin": 50,
+    "color": "#7b3fc4",
+    "tip": false,
+    "minutes": 15
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "toan-2-nghe-con",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "build:mot-file": "vite build --mode mot-file",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "choi-thu": "node tests/choi-thu.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.1"
+  }
+}

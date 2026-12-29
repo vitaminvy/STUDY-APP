@@ -1,0 +1,308 @@
+{
+  "T2_SO_DEN_100": {
+    "topic": "so",
+    "name": "Đọc, viết, so sánh, tách số đến 100"
+  },
+  "T2_LIEN_TRUOC_LIEN_SAU": {
+    "topic": "so",
+    "name": "Tia số, dãy số, số liền trước, liền sau"
+  },
+  "T2_TRAM_CHUC_DON_VI": {
+    "topic": "so",
+    "name": "Số gồm mấy trăm, chục, đơn vị; đóng gói 100, 10"
+  },
+  "T2_SO_TRON_TRAM_CHUC": {
+    "topic": "so",
+    "name": "Nhận biết, viết số tròn trăm, tròn chục"
+  },
+  "T2_SO_SANH_TRON_TRAM_CHUC": {
+    "topic": "so",
+    "name": "So sánh số tròn trăm, tròn chục"
+  },
+  "T2_DOC_VIET_SO_1000": {
+    "topic": "so",
+    "name": "Đọc, viết số có ba chữ số"
+  },
+  "T2_LAP_SO": {
+    "topic": "so",
+    "name": "Lập số từ thẻ chữ số, que tính; số bé nhất, lớn nhất theo điều kiện"
+  },
+  "T2_TACH_TONG_1000": {
+    "topic": "so",
+    "name": "Viết số thành tổng trăm, chục, đơn vị"
+  },
+  "T2_SO_SANH_1000": {
+    "topic": "so",
+    "name": "So sánh hai số có ba chữ số, điền dấu"
+  },
+  "T2_SAP_XEP_SO_1000": {
+    "topic": "so",
+    "name": "Xếp thứ tự, tìm số lớn nhất, bé nhất"
+  },
+  "T2_THANH_PHAN_CONG_TRU": {
+    "topic": "cong_tru",
+    "name": "Số hạng, tổng, số bị trừ, số trừ, hiệu"
+  },
+  "T2_CONG_QUA_10_20": {
+    "topic": "cong_tru",
+    "name": "Cộng trong phạm vi 20"
+  },
+  "T2_TRU_QUA_10_20": {
+    "topic": "cong_tru",
+    "name": "Trừ trong phạm vi 20"
+  },
+  "T2_CONG_KHONG_NHO_100": {
+    "topic": "cong_tru",
+    "name": "Cộng không nhớ trong 100"
+  },
+  "T2_TRU_KHONG_NHO_100": {
+    "topic": "cong_tru",
+    "name": "Trừ không nhớ trong 100"
+  },
+  "T2_CONG_CO_NHO_100": {
+    "topic": "cong_tru",
+    "name": "Cộng có nhớ trong 100",
+    "lesson": 20,
+    "short": "Đặt tính có nhớ",
+    "quick_tip": "Đơn vị đủ 10 thì nhớ 1 sang cột chục",
+    "quick_tip_audio": "Hàng đơn vị đủ mười thì nhớ một sang hàng chục",
+    "allowed_games": [
+      "DAT_TINH_DOC"
+    ],
+    "lesson_script": [
+      "Cộng cột đơn vị trước.",
+      "Đủ 10 thì nhớ 1 sang cột chục.",
+      "Cộng cột chục rồi thêm 1 nhớ."
+    ]
+  },
+  "T2_TRU_CO_NHO_100": {
+    "topic": "cong_tru",
+    "name": "Trừ có nhớ trong 100"
+  },
+  "T2_CONG_KHONG_NHO_1000": {
+    "topic": "cong_tru",
+    "name": "Cộng không nhớ trong 1000"
+  },
+  "T2_CONG_CO_NHO_1000": {
+    "topic": "cong_tru",
+    "name": "Cộng có nhớ trong 1000"
+  },
+  "T2_TRU_KHONG_NHO_1000": {
+    "topic": "cong_tru",
+    "name": "Trừ không nhớ trong 1000"
+  },
+  "T2_TRU_CO_NHO_1000": {
+    "topic": "cong_tru",
+    "name": "Trừ có nhớ trong 1000"
+  },
+  "T2_NHAM_TRON_TRAM_CHUC": {
+    "topic": "cong_tru",
+    "name": "Tính nhẩm số tròn chục, tròn trăm"
+  },
+  "T2_TINH_HAI_BUOC": {
+    "topic": "cong_tru",
+    "name": "Dãy tính hoặc dãy mũi tên chỉ có cộng, trừ"
+  },
+  "T2_TIM_CHU_SO": {
+    "topic": "cong_tru",
+    "name": "Điền chữ số còn thiếu trong phép tính, phép so sánh"
+  },
+  "T2_DIEN_DAU_PHEP_TINH": {
+    "topic": "cong_tru",
+    "name": "Điền dấu + hoặc − để phép tính đúng (45 … 7 … 8 = 46)"
+  },
+  "T2_TIM_SO_HANG": {
+    "topic": "cong_tru",
+    "name": "Tìm số hạng chưa biết trong phép cộng (… + 17 = 35)"
+  },
+  "T2_NHAN_Y_NGHIA": {
+    "topic": "nhan_chia",
+    "name": "Phép nhân là tổng các số hạng bằng nhau"
+  },
+  "T2_THUA_SO_TICH": {
+    "topic": "nhan_chia",
+    "name": "Gọi tên thừa số, tích"
+  },
+  "T2_BANG_NHAN_2": {
+    "topic": "nhan_chia",
+    "name": "Bảng nhân 2, đếm thêm 2",
+    "short": "Bảng nhân 2",
+    "quick_tip": "Bảng nhân 2: đếm thêm 2",
+    "quick_tip_audio": "Bảng nhân hai: cứ đếm thêm hai",
+    "allowed_games": [
+      "DOAN_TAU"
+    ],
+    "lesson_script": [
+      "Chạm từng toa để xếp 2 quả.",
+      "Thêm một toa là thêm 2 quả.",
+      "Đếm thêm 2 cho tới toa cuối."
+    ]
+  },
+  "T2_BANG_NHAN_5": {
+    "topic": "nhan_chia",
+    "name": "Bảng nhân 5, đếm thêm 5",
+    "short": "Bảng nhân 5",
+    "quick_tip": "Bảng nhân 5: đếm thêm 5",
+    "quick_tip_audio": "Bảng nhân năm: cứ đếm thêm năm",
+    "allowed_games": [
+      "DOAN_TAU"
+    ],
+    "lesson_script": [
+      "Chạm từng toa để xếp 5 quả.",
+      "Thêm một toa là thêm 5 quả.",
+      "Đếm thêm 5 cho tới toa cuối."
+    ]
+  },
+  "T2_CHIA_Y_NGHIA": {
+    "topic": "nhan_chia",
+    "name": "Chia đều, chia nhóm; từ phép nhân viết phép chia"
+  },
+  "T2_SO_BI_CHIA_THUONG": {
+    "topic": "nhan_chia",
+    "name": "Gọi tên số bị chia, số chia, thương"
+  },
+  "T2_BANG_CHIA_2": {
+    "topic": "nhan_chia",
+    "name": "Bảng chia 2"
+  },
+  "T2_BANG_CHIA_5": {
+    "topic": "nhan_chia",
+    "name": "Bảng chia 5"
+  },
+  "T2_NHAN_CHIA_HON_HOP": {
+    "topic": "nhan_chia",
+    "name": "Trộn các bảng, tính nhiều bước có nhân chia, tìm số chưa biết"
+  },
+  "T2_LOI_VAN_THEM_BOT": {
+    "topic": "loi_van",
+    "name": "Lời văn: gộp, thêm, bớt, còn lại"
+  },
+  "T2_LOI_VAN_NHIEU_IT_HON": {
+    "topic": "loi_van",
+    "name": "Lời văn: nhiều hơn, ít hơn một số đơn vị",
+    "short": "Nhiều hơn, ít hơn",
+    "quick_tip": "Nhiều hơn thì cộng, ít hơn thì trừ",
+    "quick_tip_audio": "Tìm số nhiều hơn thì cộng, tìm số ít hơn thì trừ",
+    "allowed_games": [
+      "SO_DO_DOAN_THANG"
+    ],
+    "lesson_script": [
+      "Nhìn hai thanh màu: thanh nào dài hơn?",
+      "Tìm chữ màu đỏ trong đề nhé.",
+      "Chọn phép tính trước, rồi mới tính."
+    ]
+  },
+  "T2_LOI_VAN_HON_KEM": {
+    "topic": "loi_van",
+    "name": "Lời văn: hơn, kém nhau bao nhiêu"
+  },
+  "T2_LOI_VAN_NHAN": {
+    "topic": "loi_van",
+    "name": "Lời văn: mỗi nhóm có mấy, hỏi tất cả"
+  },
+  "T2_LOI_VAN_CHIA": {
+    "topic": "loi_van",
+    "name": "Lời văn: chia đều hoặc chia thành nhóm"
+  },
+  "T2_KG_LIT": {
+    "topic": "do_luong",
+    "name": "Cân nặng, dung tích, tính kèm kg, l"
+  },
+  "T2_XEM_GIO": {
+    "topic": "do_luong",
+    "name": "Xem đồng hồ, giờ vào học, sớm muộn"
+  },
+  "T2_XEM_LICH": {
+    "topic": "do_luong",
+    "name": "Ngày, tháng, thứ trong tuần",
+    "short": "Xem lịch",
+    "quick_tip": "Một tuần có 7 ngày: xuống 1 ô là tuần sau",
+    "quick_tip_audio": "Một tuần có bảy ngày. Xuống một ô là tuần sau, lên một ô là tuần trước",
+    "allowed_games": [
+      "XEM_LICH"
+    ],
+    "lesson_script": [
+      "Ô vàng là hôm nay.",
+      "Xuống 1 ô là thêm 7 ngày.",
+      "Sang phải 1 ô là thêm 1 ngày."
+    ]
+  },
+  "T2_DOI_DON_VI_DO_DAI": {
+    "topic": "do_luong",
+    "name": "Đổi cm, dm, m, km",
+    "short": "Đổi dm và cm",
+    "quick_tip": "1 dm = 10 cm",
+    "quick_tip_audio": "Một đề xi mét bằng mười xăng ti mét",
+    "allowed_games": [
+      "CAU_THUOC"
+    ],
+    "lesson_script": [
+      "Mỗi nhịp cầu dài 1 dm.",
+      "1 dm là 10 cm, đếm thêm 10.",
+      "Đếm số nhịp cầu là ra số dm."
+    ]
+  },
+  "T2_TINH_DO_DAI": {
+    "topic": "do_luong",
+    "name": "Tính, so sánh số đo độ dài, quãng đường"
+  },
+  "T2_UOC_LUONG_DO_DAI": {
+    "topic": "do_luong",
+    "name": "Chọn đơn vị hợp lí, ước lượng, đo thật"
+  },
+  "T2_TIEN_VIET_NAM": {
+    "topic": "do_luong",
+    "name": "Nhận biết, đếm, đổi tờ tiền"
+  },
+  "T2_DIEM_DOAN_THANG": {
+    "topic": "hinh_hoc",
+    "name": "Điểm, đoạn thẳng, đường cong, ba điểm thẳng hàng",
+    "short": "3 điểm thẳng hàng",
+    "quick_tip": "Đặt thước: 3 điểm sát mép là thẳng hàng",
+    "quick_tip_audio": "Đặt thước lên, ba điểm nằm sát mép thước là thẳng hàng",
+    "allowed_games": [
+      "DIEM_THANG_HANG"
+    ],
+    "lesson_script": [
+      "Nhìn mép thước, rồi chạm 3 ngôi sao.",
+      "Thước nghiêng cũng được nhé.",
+      "Ngôi sao nằm ngoài thước là không thẳng hàng."
+    ]
+  },
+  "T2_DUONG_GAP_KHUC": {
+    "topic": "hinh_hoc",
+    "name": "Đường gấp khúc và độ dài của nó"
+  },
+  "T2_DEM_HINH_PHANG": {
+    "topic": "hinh_hoc",
+    "name": "Nhận dạng, đếm tam giác, tứ giác..."
+  },
+  "T2_VE_GHEP_HINH": {
+    "topic": "hinh_hoc",
+    "name": "Vẽ, gấp, cắt, ghép hình phẳng"
+  },
+  "T2_NHAN_DANG_KHOI": {
+    "topic": "hinh_hoc",
+    "name": "Nhận dạng, đếm khối trụ, cầu, lập phương, hộp chữ nhật"
+  },
+  "T2_GHEP_XEP_KHOI": {
+    "topic": "hinh_hoc",
+    "name": "Ghép nửa khối, xếp tháp, đếm khối trong hình xếp"
+  },
+  "T2_QUY_LUAT_HINH": {
+    "topic": "hinh_hoc",
+    "name": "Tìm hình tiếp theo trong dãy"
+  },
+  "T2_KIEM_DEM": {
+    "topic": "du_lieu",
+    "name": "Thu thập, phân loại, kiểm đếm"
+  },
+  "T2_BIEU_DO_TRANH": {
+    "topic": "du_lieu",
+    "name": "Đọc, vẽ thêm biểu đồ tranh"
+  },
+  "T2_KHA_NANG": {
+    "topic": "du_lieu",
+    "name": "Chắc chắn, có thể, không thể"
+  }
+}

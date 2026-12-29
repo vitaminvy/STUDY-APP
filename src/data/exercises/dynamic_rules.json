@@ -1,0 +1,9 @@
+[
+  {"skill_id": "T2_BANG_NHAN_2", "game_template": "DOAN_TAU", "generator": "bang_nhan", "params": {"base": 2, "n": [2, 5], "n_exam": [1, 10], "fruit": "dua"}},
+  {"skill_id": "T2_BANG_NHAN_5", "game_template": "DOAN_TAU", "generator": "bang_nhan", "params": {"base": 5, "n": [2, 5], "n_exam": [1, 10], "fruit": "cam"}},
+  {"skill_id": "T2_DIEM_DOAN_THANG", "game_template": "DIEM_THANG_HANG", "generator": "ba_diem", "params": {"min_gap": 55}},
+  {"skill_id": "T2_XEM_LICH", "game_template": "XEM_LICH", "generator": "lich", "params": {"moves": [7, -7, 1, -1], "month": "Tháng 12"}},
+  {"skill_id": "T2_DOI_DON_VI_DO_DAI", "game_template": "CAU_THUOC", "generator": "doi_dm_cm", "params": {"n": [1, 5]}},
+  {"skill_id": "T2_CONG_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "cong_co_nho_100", "params": {}},
+  {"skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "generator": "nhieu_it_hon", "params": {"a": [21, 60], "d": [5, 19], "names": [["Minh", "Lan"], ["Bình", "Mai"], ["Nam", "Hoa"]], "things": ["viên bi", "cái kẹo", "bông hoa"]}}
+]

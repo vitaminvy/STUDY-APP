@@ -1,0 +1,9 @@
+[
+  {"id": "nhan", "name": "Đảo Nhân Chia", "portrait": [33, 11], "landscape": [14, 72]},
+  {"id": "hinh", "name": "Xưởng Hình Khối", "portrait": [68, 24], "landscape": [38, 68]},
+  {"id": "so", "name": "Vương Quốc 1000", "portrait": [32, 37], "landscape": [62, 73]},
+  {"id": "do", "name": "Trạm Đo & Siêu Thị", "portrait": [68, 50], "landscape": [86, 63]},
+  {"id": "cong", "name": "Pháo Đài Cộng Trừ", "portrait": [32, 63], "landscape": [74, 29]},
+  {"id": "dl", "name": "Thung Lũng Dữ Liệu", "portrait": [68, 76], "landscape": [49, 30]},
+  {"id": "boss", "name": "Đấu Trường Boss", "portrait": [48, 90], "landscape": [22, 28]}
+]

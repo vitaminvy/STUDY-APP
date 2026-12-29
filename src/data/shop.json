@@ -1,0 +1,6 @@
+[
+  {"id": "non", "name": "Nón lá", "cost": 20},
+  {"id": "khan", "name": "Khăn siêu nhân", "cost": 30},
+  {"id": "kinh", "name": "Kính ngầu", "cost": 45},
+  {"id": "vua", "name": "Vương miện", "cost": 80}
+]

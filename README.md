@@ -1,0 +1,93 @@
+# Nghé Con phiêu lưu: web game Toán 2
+
+Game học Toán lớp 2 cho bé ngại đọc chữ. Bám theo sách Kết nối tri thức. Có 3 chế độ: Học, Ôn, Kiểm tra.
+
+## Chạy trên máy
+
+Cần [Node.js](https://nodejs.org) bản 22 trở lên.
+
+```bash
+npm install
+npm run dev
+```
+
+Mở địa chỉ hiện ra (thường là http://localhost:5173). Điện thoại hoặc iPad cùng mạng Wi-Fi mở được bằng địa chỉ ở dòng `Network`.
+
+| Lệnh                     | Để làm gì                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `npm run build`          | Tạo thư mục `dist` để đưa lên hosting                                            |
+| `npm run build:mot-file` | Gói cả game vào một file HTML để gửi chơi thử                                    |
+| `npm test`               | Kiểm tra dữ liệu, bộ sinh số, luật chơi (vài giây)                               |
+| `npm run choi-thu`       | Máy tự chơi hết mọi trò trên Chrome (khoảng 1 phút, cần `npm run dev` đang chạy) |
+
+## Đang chơi được
+
+| Kĩ năng                            | Bài    | Đảo                |
+| ---------------------------------- | ------ | ------------------ |
+| Bảng nhân 2, bảng nhân 5           | 39, 40 | Đảo Nhân Chia      |
+| 3 điểm thẳng hàng                  | 25     | Xưởng Hình Khối    |
+| Xem lịch; đổi dm và cm             | 30, 55 | Trạm Đo & Siêu Thị |
+| Đặt tính có nhớ; nhiều hơn, ít hơn | 20, 13 | Pháo Đài Cộng Trừ  |
+
+Danh mục `skills.json` có đủ 57 kĩ năng. Kĩ năng chưa có dòng trong `dynamic_rules.json` là phần còn phải làm. Đảo nào chưa có kĩ năng chơi được thì tự khóa.
+
+## Code nằm ở đâu
+
+```
+src/
+  data/        LỚP 2: dữ liệu JSON
+    book_curriculum.json   sách, bài học, bài nào dạy skill_id nào
+    topics.json            mạch kiến thức, thuộc đảo nào
+    skills.json            tên, mẹo nhớ, lời dạy ở chế độ Học
+    exercises/dynamic_rules.json   tham số để tự sinh số
+    exercises/static_bank.json     câu soạn sẵn
+    lands, modes, shop, config     bản đồ, 3 chế độ, cửa hàng, nhân vật
+  templates/   LỚP 1: khuôn game (chỉ vẽ và nhận thao tác)
+  generators/  bộ sinh câu hỏi (chỉ tính số và viết chữ)
+  engine/      luật của lượt chơi: Phục thù, điểm, đồng hồ
+  screens/     bản đồ, màn chơi, rương thưởng, Đảo Thú Cưng
+  art/         tranh SVG, nhân vật
+  core/        lưu tiến độ, đọc đề, âm thanh, hiệu ứng
+```
+
+## Thêm nội dung
+
+**Đổi số, đổi độ khó:** sửa `params` trong `dynamic_rules.json`. Ví dụ `"n": [2, 5]` của bảng nhân là số toa tàu.
+
+**Thêm câu soạn sẵn:** thêm một mục vào `static_bank.json` theo mẫu các câu `NIH-...`. Ôn và Kiểm tra lấy tối đa một nửa số câu từ đây.
+
+**Thêm kĩ năng dùng khuôn có sẵn:**
+
+1. Trong `skills.json`, thêm `short`, `quick_tip`, `quick_tip_audio`, `allowed_games` và 3 câu `lesson_script` cho kĩ năng đó.
+2. Thêm một dòng vào `dynamic_rules.json`. Cần cách sinh số mới thì viết thêm một hàm trong `generators/`.
+
+**Thêm khuôn game:** tạo file trong `templates/` và khai báo ở `templates/index.js`. Đầu file đó ghi khuôn cần những hàm gì.
+
+**Đổi hoặc thêm nhân vật:** vẽ một file như `art/characters/nghe.js`, khai báo ở `art/characters/index.js`, rồi đổi `character` trong `config.json`.
+
+### Một câu hỏi trông thế nào
+
+Câu tự sinh và câu soạn sẵn đều ra cùng một dạng trước khi vào khuôn game:
+
+```js
+{
+  skill_id, game_template,
+  question_text,        // chữ trên bảng gỗ
+  audio_text,           // chữ để máy đọc, viết "nhân", "xăng ti mét" thay cho kí hiệu
+  keywords_highlight,   // từ được tô nổi trong đề
+  label,                // tên ngắn để báo cho phụ huynh
+  answer, options,      // đáp án và 4 lựa chọn (nếu khuôn dùng nút chọn)
+  data,                 // số liệu riêng của khuôn game
+}
+```
+
+## Luật chung của game
+
+- Đề nào cũng có nút 🔊. Có nút 💡, trừ khi Kiểm tra.
+- Sai không trừ điểm: rung nhẹ, hiện mẹo, cho chọn lại. Câu sai khi Ôn được làm lại ở vòng Phục thù.
+- Kiểm tra 10 câu, 15 phút, mỗi câu trả lời một lần, chấm thang 10.
+- Không chép nguyên văn đề hay sách. Câu mới phải tự soạn.
+
+## Chưa làm
+
+Góc Phụ Huynh, chuỗi ngày học, trang giới thiệu, tạo hồ sơ, tài khoản và thanh toán. Kết quả từng lượt chơi đã được lưu theo kĩ năng (`saveResult` trong `core/store.js`) để làm báo cáo đèn giao thông. Tiến độ hiện chỉ lưu trên trình duyệt của máy đang chơi.

@@ -1,0 +1,118 @@
+/* Tự chơi hết mọi kĩ năng ở cả 3 chế độ trên trình duyệt thật. Cần `npm run dev` đang chạy.
+   Cố ý trả lời sai câu đầu để kiểm tra mẹo, vòng Phục thù và điểm. ANH=thư-mục để lưu ảnh chụp. */
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { dynamicRules, landOf, modes } from '../src/data/index.js';
+
+const URL = process.env.URL || 'http://localhost:5173';
+const shots = process.env.ANH;
+const SIZES = { 'dien-thoai': { width: 390, height: 780 }, 'ipad-ngang': { width: 1180, height: 820 } };
+
+const browser = await chromium.launch(
+  process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' },
+);
+
+const tapValue = (page, tap, value) =>
+  page.locator(`[data-tap="${tap}"][data-value="${value}"]`).click({ force: true });
+const read = (page) => page.evaluate(() => (({ q, busy, mode }) => ({ q, busy, mode }))(window.__game()));
+
+/** Cách trả lời đúng (hoặc sai) cho từng khuôn game. */
+const play = {
+  async DOAN_TAU(page, { q, mode }, wrong) {
+    if (mode !== 'thi') await page.locator('#train:not(.move)').waitFor();
+    if (mode === 'hoc')
+      while (await page.locator('.wag.empty').count()) await page.locator('.wag.empty').first().click({ force: true });
+    await page.locator('.dock [data-tap=answer]').first().waitFor();
+    await tapValue(page, 'answer', wrong ? q.options.find((o) => o !== q.answer) : q.answer);
+  },
+  async DAT_TINH_DOC(page, { q }, wrong) {
+    const units = q.answer % 10;
+    if (wrong) return tapValue(page, 'digit', (units + 1) % 10);
+    await tapValue(page, 'digit', units);
+    await page.locator('#cell-carry').click({ force: true });
+    await tapValue(page, 'digit', Math.floor(q.answer / 10));
+  },
+  XEM_LICH: (page, { q }, wrong) => tapValue(page, 'day', wrong ? 1 : q.answer),
+  async DIEM_THANG_HANG(page, { q }, wrong) {
+    const odd = [0, 1, 2, 3].find((i) => !q.answer.includes(i));
+    for (const i of wrong ? [odd, ...q.answer.slice(0, 2)] : q.answer) await tapValue(page, 'point', i);
+    if (wrong) await page.waitForTimeout(1000);
+  },
+  async SO_DO_DOAN_THANG(page, { q }, wrong) {
+    const sign = q.data.less ? '−' : '+';
+    if (wrong) return tapValue(page, 'operation', q.data.less ? '+' : '−');
+    await tapValue(page, 'operation', sign);
+    await tapValue(page, 'answer', q.answer);
+  },
+  CAU_THUOC: (page, { q }, wrong) => tapValue(page, 'answer', wrong ? q.options.find((o) => o !== q.answer) : q.answer),
+};
+
+const run = async (skillId, mode, sizeName) => {
+  const name = `${skillId} ${mode} ${sizeName}`;
+  const context = await browser.newContext({ viewport: SIZES[sizeName], deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.addInitScript(() => localStorage['toan-2:v1'] || localStorage.setItem('toan-2:v1', '{"sound":false}'));
+  await page.goto(URL);
+  await page.locator(`[data-do=land][data-arg=${landOf(skillId)}]`).click();
+  await page.locator(`[data-do=skill][data-arg=${skillId}]`).click();
+  await page.locator(`[data-do=start][data-arg=${mode}]`).click();
+
+  const { count } = modes[mode];
+  const turns = count + (modes[mode].redo_wrong ? 1 : 0);
+  for (let i = 0; i < turns; i++) {
+    await page.waitForFunction(
+      (last) => window.__game().q !== last.q && !window.__game().busy,
+      await page.evaluateHandle(() => window.__last || {}),
+    );
+    await page.evaluate(() => (window.__last = { q: window.__game().q }));
+    const game = await read(page);
+    const solve = play[game.q.game_template];
+    if (i === 0) {
+      if (shots) {
+        await page.waitForTimeout(1100);
+        await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}.png` });
+      }
+      const spill = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(spill <= 0, `${name}: trang bị tràn ngang ${spill}px`);
+      await solve(page, game, true);
+      if (mode === 'thi') continue;
+      if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}-sai.png` });
+    }
+    await solve(page, game, false);
+  }
+  await page.locator('#win.on .chest').waitFor({ timeout: 15000 });
+  const saved = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']));
+  const result = saved.results[skillId][mode];
+  assert.deepEqual([result.plays, result.right, result.total], [1, count - 1, count], name);
+  if (mode === 'thi') assert.match(await page.locator('#win h2').innerText(), /^9 điểm/, name);
+  await page.locator('#loot [data-do=chest]').click();
+  if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}-ruong.png` });
+  const coins = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']).coins);
+  assert.equal(coins, 15 + modes[mode].coin, name);
+  await page.locator('#loot [data-do=home]').click();
+  await page.locator('[data-do=buy][data-arg=non]').click();
+  await page.locator('[data-do=map]').click();
+  await page.locator('#map.on .isle').first().waitFor();
+  assert.deepEqual(errors, [], name);
+  await context.close();
+  console.log('✓', name);
+};
+
+const only = process.argv[2];
+const jobs = dynamicRules
+  .flatMap(({ skill_id }) => Object.keys(modes).flatMap((m) => Object.keys(SIZES).map((s) => [skill_id, m, s])))
+  .filter((job) => !only || job.join(' ').includes(only));
+let failed = 0;
+const worker = async () => {
+  for (let job; (job = jobs.shift());)
+    await run(...job).catch((e) => {
+      failed++;
+      console.log('✗', job.join(' '), '\n ', e.message);
+    });
+};
+await Promise.all(Array.from({ length: Number(process.env.LUONG) || 14 }, worker));
+await browser.close();
+if (failed) process.exit(1);
