@@ -23,7 +23,7 @@ Cập nhật 29/12/2026. Phần ghi **(đề xuất)** là chủ dự án chưa 
 | PH2 | Báo cáo đèn giao thông         | Từng kĩ năng Xanh, Vàng, Đỏ, câu hay sai, nút "Giao bé ôn phần Đỏ ngay" | 2   |
 | PH3 | Giao nhiệm vụ                  | Chọn bài và chế độ; bản đồ chỉ mở phần được giao, xong mới mở cửa hàng  | 2   |
 | PH4 | Cài đặt cho bé                 | Tự đọc đề, bật tắt đồng hồ, giới hạn 15 hoặc 20 phút, đổi PIN           | 2   |
-| BE1 | Tạo và chọn hồ sơ bé           | Tên gọi, chọn nhân vật; nhiều bé trên một máy                           | 2   |
+| BE1 | Tạo và chọn hồ sơ bé           | Tên gọi; nhiều bé trên một máy; nhân vật chỉ có Nghé Con                | 2   |
 | BE2 | Nhiệm vụ hôm nay và chuỗi ngày | Dải nhỏ trên bản đồ, không cần màn riêng                                | 2   |
 | BE3 | Hết giờ chơi                   | Nghé chào tạm biệt, phụ huynh nhập PIN để chơi thêm                     | 2   |
 | TK1 | Giới thiệu (trang bán hàng)    | Game làm được gì, nút Chơi thử, giá                                     | 3   |

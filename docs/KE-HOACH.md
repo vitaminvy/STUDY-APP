@@ -7,9 +7,9 @@ Cập nhật 29/12/2026. Chỗ ghi **(đề xuất)** là chủ dự án chưa c
 | Phần | Làm gì                                                          | Cần gì trước                       | Trạng thái |
 | ---- | --------------------------------------------------------------- | ---------------------------------- | ---------- |
 | 1    | Mọi trò đủ 40 câu khác nhau                                     |                                    | Chưa làm   |
-| 2    | Chọn mốc 10, 20, 30, 40 câu                                     | Phần 1                             | Chưa làm   |
-| 3    | Trạm nghỉ sau mỗi 10 câu, chơi dở chơi tiếp                     | Phần 2                             | Chưa làm   |
-| 4    | Hồ sơ bé (BE1)                                                  | Chốt nhân vật                      | Chưa làm   |
+| 2    | Bộ đề: mỗi trò 4 đề, mỗi đề 10 câu cố định                      | Phần 1                             | Chưa làm   |
+| 3    | Chơi liền đề tiếp theo, chơi dở chơi tiếp                       | Phần 2                             | Chưa làm   |
+| 4    | Hồ sơ bé (BE1)                                                  |                                    | Chưa làm   |
 | 5    | Cổng phụ huynh, báo cáo (PH1, PH2)                              | Phần 4                             | Chưa làm   |
 | 6    | Giao nhiệm vụ, cài đặt, hết giờ (PH3, PH4, BE3)                 | Phần 5                             | Chưa làm   |
 | 7    | Nhiệm vụ hôm nay, chuỗi ngày (BE2)                              | Phần 6                             | Chưa làm   |
@@ -41,60 +41,64 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 1 trong KE-HOACH.md: mọi trò học kì 1 sinh đủ 40 câu khác nhau. Sửa trò đổi dm và cm, thêm hình ghép cho trò đếm hình. Thêm kiểm thử cho 4 mốc 10, 20, 30, 40. Chạy npm test, npm run choi-thu cho hai trò vừa sửa, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh chụp cỡ điện thoại và iPad.
 ```
 
-## Phần 2. Chọn mốc 10, 20, 30, 40 câu
+## Phần 2. Bộ đề
 
-**Mốc dùng cho chế độ nào (đề xuất):**
+Chủ dự án muốn chia câu thành bộ đề. Cách chia (đề xuất): mỗi trò 4 đề, mỗi đề 10 câu, thành các mốc 10, 20, 30, 40. Các đề không trùng câu. Chơi lại đề nào thì gặp đúng câu của đề đó, chỉ đổi thứ tự câu và thứ tự đáp án.
 
-| Chế độ   | Số câu               | Thời gian           | Xu                   |
-| -------- | -------------------- | ------------------- | -------------------- |
-| Học      | Giữ 3 câu có lời dạy | Không tính giờ      | Giữ 10 xu            |
-| Ôn       | 10, 20, 30, 40       | Không tính giờ      | 20 xu cho mỗi 10 câu |
-| Kiểm tra | 10, 20, 30, 40       | 15, 25, 35, 45 phút | 50 xu cho mỗi 10 câu |
-| Boss     | Giữ 10 câu           | Giữ 15 phút         | Giữ 100 xu           |
+**Quy tắc (đề xuất):**
 
-Ôn hiện có 5 câu, sau phần này ít nhất là 10.
+| Chế độ   | Chơi gì                           | Thời gian      | Xu                                    |
+| -------- | --------------------------------- | -------------- | ------------------------------------- |
+| Học      | 3 câu có lời dạy, như bây giờ     | Không tính giờ | 10 xu                                 |
+| Ôn       | Chọn Đề 1, 2, 3 hoặc 4            | Không tính giờ | 20 xu lần đầu xong đề, chơi lại 5 xu  |
+| Kiểm tra | Cùng 4 đề đó, tắt mẹo             | 15 phút        | 50 xu lần đầu xong đề, chơi lại 10 xu |
+| Boss     | 10 câu trộn, tự sinh mới mỗi trận | 15 phút        | 100 xu                                |
 
-**Trên màn hình:** trong bảng chọn chế độ (`ModeSheet` ở `MapScreen.jsx`), thêm một hàng 4 nút tròn to `10 20 30 40` có chữ "Mấy câu?", nằm giữa hàng chọn kĩ năng và 3 thẻ chế độ. Nút đang chọn thì đậm màu. Nhớ mốc bé chọn lần trước, lần đầu là 10. Đảo Boss không hiện hàng này.
+Ôn và Kiểm tra dùng chung đề, nên mỗi trò có đúng 40 câu khác nhau. Đề 1 và 2 lấy độ khó của Ôn, Đề 3 và 4 lấy độ khó của Kiểm tra.
 
-**Khóa mốc cho bản miễn phí (chủ dự án đã chốt: miễn phí 10 và 20, khóa 30 và 40). Làm sẵn nhưng để mở hết:**
+**Trên màn hình:** trong bảng chọn (`ModeSheet` ở `MapScreen.jsx`), giữa hàng kĩ năng và 3 thẻ chế độ, thêm 4 ô: `Đề 1`, `Đề 2`, `Đề 3`, `Đề 4`, dưới mỗi ô ghi nhỏ `câu 1-10`, `câu 11-20`, `câu 21-30`, `câu 31-40`. Đề đã xong có ngôi sao. Mở bảng thì chọn sẵn đề đầu tiên chưa xong. Đảo Boss không có hàng này. Thẻ Học không theo đề, nên ghi "3 câu tập thử".
 
-- `modes.json`: thêm `counts`, số phút theo mốc, xu cho mỗi 10 câu.
-- `config.json`: thêm `"free_counts": null`. `null` là mở hết như bây giờ. Sau này đổi thành `[10, 20]` là khóa 30 và 40.
-- Hàm thuần `canPlay(count, { freeCounts, unlocked })` trong `src/engine/access.js`, có kiểm thử. Mọi chỗ hỏi quyền đều gọi hàm này.
-- Mốc bị khóa vẫn hiện, có hình ổ khóa. Chạm vào thì Nghé nói "Nhờ bố mẹ mở nhé!", không vào chơi.
+**Cách làm:**
 
-**Lưu ý:**
+- Đề nằm trong file, không sinh lúc chơi. Viết `npm run tao-bo-de`: gọi bộ sinh câu, tách 4 đề không trùng, ghi ra `src/data/sets/<skill_id>.json`. Nhờ vậy sau này sửa bộ sinh câu thì đề cũ không đổi.
+- Lệnh này không ghi đè file đã có, trừ khi thêm `--ghi-de <skill_id>`.
+- Mỗi câu có mã riêng, ví dụ `T2_XEM_GIO-D2-07`, để sau này báo cáo được câu nào hay sai.
+- Câu soạn sẵn trong `static_bank.json` cũng được xếp vào đề.
+- Kết quả từng đề lưu qua `core/store.js`: đã xong chưa, điểm cao nhất, ở Ôn và ở Kiểm tra. Xu và kết quả cũ của bé phải còn nguyên.
+- Trò của học kì 2 đang ẩn thì chưa tạo đề, vẫn chơi bằng câu tự sinh như cũ.
 
-- Thanh máu Boss đang vẽ mỗi câu một vạch, 40 vạch sẽ quá nhỏ trên điện thoại. Vẽ tối đa 10 vạch, máu tụt theo phần trăm.
-- `saveResult` ghi thêm số câu của lượt chơi.
-- `npm run choi-thu` chạy mọi trò ở mốc 10, và chỉ một trò ở mốc 40, để không quá lâu.
+**Khóa cho bản miễn phí, làm sẵn nhưng để mở hết:**
 
-```
-Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 2 trong KE-HOACH.md: cho chọn 10, 20, 30, 40 câu ở chế độ Ôn và Kiểm tra. Mở hết các mốc, nhưng làm sẵn free_counts và canPlay để sau này khóa. Có kiểm thử cho canPlay ở cả hai trường hợp mở hết và chỉ mở 10, 20. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh bảng chọn cỡ điện thoại và iPad, cả lúc mở hết và lúc có khóa.
-```
+- `config.json`: thêm `"free": null`. `null` là mở hết, dùng trong lúc chơi thử. Sau này đổi thành `{ "sets": 3, "boss_plays": 3 }`: mỗi trò mở 3 đề (30 câu khác nhau), Boss chơi được 3 trận.
+- Số 3 trận Boss là **đề xuất**, đổi trong config là xong. Tính tổng số trận của mỗi bé, đánh xong hoặc hết giờ thì tính 1 trận. Trận đã chơi lúc còn mở hết thì không tính, nên lưu bộ đếm riêng, không lấy từ `results`.
+- Hai hàm thuần `canPlaySet(number, access)` và `bossPlaysLeft(used, access)` trong `src/engine/access.js`, có kiểm thử. Mọi chỗ hỏi quyền đều gọi hai hàm này.
+- Đề bị khóa vẫn hiện, có hình ổ khóa. Boss còn mấy trận thì ghi trên thẻ. Chạm vào phần bị khóa thì Nghé nói "Nhờ bố mẹ mở nhé!", không vào chơi.
 
-## Phần 3. Trạm nghỉ và chơi tiếp (đề xuất)
-
-40 câu là dài với bé ngại học, nên chia thành chặng 10 câu.
-
-- **Trạm nghỉ (chỉ khi Ôn):** cứ hết 10 câu thì sửa ngay các câu sai của chặng đó (vòng Phục thù), rồi hiện màn nhỏ: Nghé vẫy tay, "Xong 10 câu rồi!", số xu của chặng, hai nút **Chơi tiếp** và **Nghỉ chút**. Không để dồn câu sai tới cuối.
-- **Nghỉ chút:** lưu lượt đang chơi, về bản đồ. Đảo đó có nhãn "Chơi tiếp". Chạm vào thì hỏi chơi tiếp hay chơi lượt mới.
-- **Xu** cộng theo từng chặng đã xong, nên nghỉ giữa chừng không mất xu. Rương cuối lượt không cộng lại phần đã trả.
-- **Kiểm tra** không có trạm nghỉ vì đang tính giờ. Bấm thoát giữa chừng thì hỏi lại một lần: "Bỏ bài này nhé?".
-- Lưu lượt dở trong `core/store.js`: danh sách câu, đang ở câu mấy, câu sai, số đúng. Luật chia chặng nằm trong `engine/session.js`, có kiểm thử.
+`npm run choi-thu` chạy mọi trò ở Đề 1, và chỉ một trò chạy đủ 4 đề, để không quá lâu.
 
 ```
-Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 3 trong KE-HOACH.md: trạm nghỉ sau mỗi 10 câu khi Ôn, và lưu lượt chơi dở để chơi tiếp. Kiểm thử: nghỉ ở câu 10 rồi tải lại trang vẫn chơi tiếp đúng câu 11, xu không bị cộng hai lần. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh.
+Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 2 trong KE-HOACH.md: chia mỗi trò học kì 1 thành 4 đề cố định, mỗi đề 10 câu, và cho chọn đề ở chế độ Ôn và Kiểm tra. Kiểm thử: 40 câu của mỗi trò không trùng nhau, chơi lại đề nào thì gặp đúng câu của đề đó, đáp án đúng. Để mở hết, nhưng làm sẵn phần khóa đề và giới hạn trận Boss, có kiểm thử cho cả lúc mở hết và lúc khóa. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh bảng chọn cỡ điện thoại và iPad, cả lúc mở hết và lúc có khóa.
+```
+
+## Phần 3. Chơi liền đề tiếp theo, chơi dở chơi tiếp (đề xuất)
+
+- **Chơi liền:** mở rương xong thì có nút lớn **Đề tiếp theo**, cạnh nút về bản đồ. Bé muốn chơi 20, 30 hay 40 câu thì cứ bấm tiếp, và sau mỗi 10 câu luôn có chỗ nghỉ. Hết Đề 4 thì nút đổi thành "Đánh Boss". Đề tiếp theo bị khóa thì ẩn nút này.
+- **Chơi dở:** thoát giữa chừng khi Ôn thì lưu lại. Đảo đó có nhãn "Chơi tiếp". Chạm vào thì hỏi chơi tiếp hay chơi lại từ đầu.
+- **Kiểm tra và Boss** không lưu dở vì đang tính giờ. Bấm thoát thì hỏi lại một lần: "Bỏ bài này nhé?".
+- Lưu lượt dở trong `core/store.js`: đề nào, thứ tự câu, đang ở câu mấy, câu sai, số đúng. Phần khôi phục nằm trong `engine/session.js`, có kiểm thử.
+
+```
+Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 3 trong KE-HOACH.md: nút Đề tiếp theo sau khi mở rương, và lưu đề đang ôn dở để chơi tiếp. Kiểm thử: thoát ở câu 6 rồi tải lại trang vẫn chơi tiếp đúng câu đó, câu sai trước đó vẫn được làm lại, xu không bị cộng hai lần. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh.
 ```
 
 ## Phần 4. Hồ sơ bé (BE1)
 
-- **Màn "Ai chơi đây?"** hiện khi mở game nếu có từ 2 bé: mỗi bé một thẻ tròn lớn có nhân vật và tên, thêm thẻ dấu cộng. Có một bé thì vào thẳng bản đồ.
-- **Màn tạo hồ sơ:** ô "Con tên gì?" (tên gọi ở nhà, tối đa 12 chữ), hàng chọn nhân vật, nút "Bắt đầu". Không hỏi họ tên đầy đủ, trường, ngày sinh, ảnh.
-- Tối đa 3 bé trên một máy (đề xuất). Đổi bé bằng nút nhân vật ở góc bản đồ.
-- **Dữ liệu:** giữ khóa `toan-2:v1`. Đổi bên trong thành `{ active, children: [...] }`, mỗi bé có riêng `coins`, `owned`, `wear`, `character`, `results`, `history` và lượt chơi dở. Mở game lần đầu sau khi cập nhật thì dữ liệu cũ thành hồ sơ đầu tiên, đủ xu và đồ đã mua.
-- `history` giữ 100 lượt gần nhất: `{ skill_id, mode, count, right, total, wrong, at }`. Báo cáo ở Phần 5 cần cái này.
-- Chưa chốt nhân vật thì chỉ để Nghé Con, hàng chọn tự hiện khi có thêm nhân vật trong `art/characters/index.js`.
+- **Màn "Ai chơi đây?"** hiện khi mở game nếu có từ 2 bé: mỗi bé một thẻ tròn lớn có Nghé Con (đeo đồ của bé đó) và tên, thêm thẻ dấu cộng. Có một bé thì vào thẳng bản đồ.
+- **Màn tạo hồ sơ:** ô "Con tên gì?" (tên gọi ở nhà, tối đa 12 chữ), nút "Bắt đầu". Không hỏi họ tên đầy đủ, trường, ngày sinh, ảnh.
+- Tối đa 3 bé trên một máy (đề xuất). Đổi bé bằng nút hình Nghé ở góc bản đồ.
+- **Dữ liệu:** giữ khóa `toan-2:v1`. Đổi bên trong thành `{ active, children: [...] }`, mỗi bé có riêng `coins`, `owned`, `wear`, `character`, `results`, `history`, kết quả từng đề, số trận Boss đã tính và đề đang chơi dở. Mở game lần đầu sau khi cập nhật thì dữ liệu cũ thành hồ sơ đầu tiên, đủ xu và đồ đã mua.
+- `history` giữ 100 lượt gần nhất: `{ skill_id, mode, set, right, total, wrong, at }`. Báo cáo ở Phần 5 cần cái này.
+- Nhân vật chỉ có Nghé Con (đã chốt), nên không có bước chọn nhân vật. Giữ nguyên trường `character` để sau này thêm được.
 
 ```
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 4 trong KE-HOACH.md: tạo, chọn và đổi hồ sơ bé, thêm history. Kiểm thử việc chuyển dữ liệu cũ: xu, đồ đã mua và kết quả phải còn nguyên. Chạy npm test, npm run choi-thu, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh cỡ điện thoại và iPad.
@@ -107,7 +111,7 @@ Các trò Nhóm B xen vào lúc nào cũng được từ sau Phần 2, xem cuố
 **PH2. Báo cáo.** Đọc trong 10 giây là hiểu, từ trên xuống:
 
 1. Một câu tóm tắt: "Tuần này Bông chơi 4 ngày, làm 80 câu, đúng 72 câu".
-2. Thẻ "Cần ôn ngay": tối đa 3 kĩ năng đỏ, mỗi kĩ năng có một câu hay sai và nút "Cho bé ôn ngay" (vào thẳng chế độ Ôn, 10 câu).
+2. Thẻ "Cần ôn ngay": tối đa 3 kĩ năng đỏ, mỗi kĩ năng có một câu hay sai và nút "Cho bé ôn ngay" (vào thẳng chế độ Ôn, đề đầu tiên chưa xong hoặc đề có điểm thấp nhất).
 3. Danh sách mọi kĩ năng theo đảo, mỗi dòng có đèn màu kèm chữ (Vững, Khá, Cần ôn, Chưa đủ dữ liệu), để người mù màu vẫn đọc được.
 
 **Cách tính đèn (đề xuất):** gộp các lượt Ôn, Kiểm tra, Boss gần nhất cho tới khi đủ 20 câu. Dưới 5 câu: xám. Từ 85% đúng ngay lần đầu: xanh. Từ 60% đến dưới 85%: vàng. Dưới 60%: đỏ. Không tính lượt Học. Viết thành hàm thuần trong `src/engine/report.js`.
@@ -120,7 +124,7 @@ Kiểu dáng: nền sáng, thẻ gọn, ít hoạt hình, cùng font và bảng 
 
 ## Phần 6. Giao nhiệm vụ, cài đặt, hết giờ (PH3, PH4, BE3)
 
-- **PH3. Giao nhiệm vụ:** phụ huynh chọn tối đa 3 việc, mỗi việc gồm kĩ năng, chế độ, số câu. Nút "Lấy theo báo cáo" tự điền các kĩ năng đỏ. Khi có nhiệm vụ, bản đồ làm nổi đảo được giao, các đảo khác mờ và cửa hàng khóa cho tới khi xong. Phụ huynh hủy được bất cứ lúc nào.
+- **PH3. Giao nhiệm vụ:** phụ huynh chọn tối đa 3 việc, mỗi việc gồm kĩ năng, chế độ và đề số mấy. Nút "Lấy theo báo cáo" tự điền các kĩ năng đỏ. Khi có nhiệm vụ, bản đồ làm nổi đảo được giao, các đảo khác mờ và cửa hàng khóa cho tới khi xong. Phụ huynh hủy được bất cứ lúc nào.
 - **PH4. Cài đặt cho bé:** tự đọc đề (bật, tắt), hiện đồng hồ khi Kiểm tra (tắt thì vẫn không giới hạn giờ), thời gian chơi mỗi ngày (không giới hạn, 15, 20, 30 phút), đổi PIN, xóa hồ sơ bé (hỏi lại một lần).
 - **BE3. Hết giờ chơi:** đợi bé làm xong câu đang làm, lưu lượt dở, rồi hiện Nghé đi ngủ và chữ "Mai mình chơi tiếp nhé!". Nút nhỏ "Bố mẹ" để nhập PIN và cho thêm 10 phút. Sang ngày mới tính lại từ đầu.
 
@@ -131,7 +135,7 @@ Kiểu dáng: nền sáng, thẻ gọn, ít hoạt hình, cùng font và bảng 
 ## Phần 7. Nhiệm vụ hôm nay và chuỗi ngày (BE2)
 
 - Dải nhỏ trên bản đồ: hình ngọn lửa và số ngày liền, bên cạnh là 3 ô nhiệm vụ. Không làm màn riêng.
-- Phụ huynh có giao việc thì hiện việc đó. Không giao thì game tự chọn 1 việc: 10 câu của kĩ năng đang yếu nhất, hoặc kĩ năng chưa chơi.
+- Phụ huynh có giao việc thì hiện việc đó. Không giao thì game tự chọn 1 việc: một đề của kĩ năng đang yếu nhất, hoặc kĩ năng chưa chơi.
 - Chơi xong ít nhất 10 câu trong ngày thì chuỗi tăng 1. Xong nhiệm vụ thưởng 30 xu, một lần mỗi ngày.
 - Nghỉ một ngày thì chuỗi tạm dừng, không về 0. Nghỉ từ 2 ngày liền thì bắt đầu lại, Nghé nói "Mình bắt đầu chuỗi mới nhé!". Không dùng lời trách bé.
 - Ngày tính theo giờ trên máy. Hàm tính chuỗi là hàm thuần trong `src/engine/streak.js`.
@@ -147,7 +151,7 @@ Thêm React Router: `/` giới thiệu, `/choi` game, `/phu-huynh`, `/mo-khoa`, 
 - **TK1. Giới thiệu:** một câu nói rõ game làm được gì, nút lớn "Chơi thử miễn phí" vào thẳng game, 3 hình chụp thật từ game, phần báo cáo cho bố mẹ, giá, câu hỏi thường gặp. Không bịa lời khen, số người dùng hay chứng nhận.
 - **TT1. Kiểm tra đầu vào:** 7 câu dễ dần khó từ 7 kĩ năng, không đồng hồ, không gọi là "kiểm tra" với bé mà là "Chơi thử xem nào". Kết quả nói với bố mẹ nên bắt đầu ở đảo nào. Dùng lại cách trộn câu của trận Boss (`data/exams.json`).
 - **TK3. Mở khóa:** chỉ vào được sau cổng phụ huynh. So sánh bản miễn phí và bản đầy đủ thành hai cột, giá, nút "Mở khóa". Khi chưa có Phần 10 thì nút hiện "Sắp có".
-- Bé chạm mốc bị khóa thì chỉ thấy "Nhờ bố mẹ mở nhé!", không thấy giá.
+- Bé chạm đề bị khóa hoặc hết lượt Boss thì chỉ thấy "Nhờ bố mẹ mở nhé!", không thấy giá.
 
 ```
 Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 8 trong KE-HOACH.md: React Router, trang giới thiệu, lượt chơi thử đầu vào, màn mở khóa. Chưa làm đăng nhập và thanh toán. Giá và phần miễn phí lấy theo mục "Chủ dự án cần chốt"; mục nào chưa chốt thì để trong config.json và báo lại cho tôi. Chạy npm test, npm run choi-thu, npm run build, npm run build:mot-file, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại kèm ảnh.
@@ -175,10 +179,10 @@ Thêm React Router: `/` giới thiệu, `/choi` game, `/phu-huynh`, `/mo-khoa`, 
 - **TK4:** mã VietQR có sẵn số tiền và nội dung chuyển khoản, đồng hồ đếm ngược, nút sao chép nội dung, dòng "Đang chờ tiền về". Tiền tới thì tự sang màn "Đã mở khóa".
 - Số tiền do máy chủ quyết định. Chỉ mở khóa khi máy chủ nhận webhook có chữ ký đúng, đúng đơn, đủ tiền. Webhook tới hai lần không được cộng thời hạn hai lần.
 - Chuyển thiếu, sai nội dung, hoặc quá hạn: hiện cách liên hệ, và ghi lại để bạn xử lí tay.
-- `canPlay` lấy quyền từ bảng `entitlements`. Đổi `free_counts` thành `[10, 20]` là bước cuối cùng, chỉ làm khi bạn nói "bật khóa".
+- `canPlaySet` và `bossPlaysLeft` lấy quyền từ bảng `entitlements`. Có tài khoản rồi thì số trận Boss đã dùng lưu trên máy chủ. Đổi `free` trong config từ `null` thành `{ "sets": 3, "boss_plays": 3 }` là bước cuối cùng, chỉ làm khi bạn nói "bật khóa".
 
 ```
-Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 10 trong KE-HOACH.md: thanh toán VietQR qua [payOS hoặc SePay]. Đọc tài liệu mới nhất của dịch vụ đó trước khi viết. Kiểm thử webhook: chữ ký sai, thiếu tiền, gửi hai lần, đơn quá hạn. Chỉ dùng môi trường thử, chưa bật khóa mốc 30 và 40. Chạy npm test, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại các bước tôi phải tự làm.
+Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm Phần 10 trong KE-HOACH.md: thanh toán VietQR qua [payOS hoặc SePay]. Đọc tài liệu mới nhất của dịch vụ đó trước khi viết. Kiểm thử webhook: chữ ký sai, thiếu tiền, gửi hai lần, đơn quá hạn. Chỉ dùng môi trường thử, chưa bật khóa đề và giới hạn Boss. Chạy npm test, npm run build, npm run format. Cập nhật trạng thái trong KE-HOACH.md rồi báo lại các bước tôi phải tự làm.
 ```
 
 ## Phần 11. Đưa lên mạng, cài lên iPad
@@ -199,13 +203,19 @@ Thêm React Router: `/` giới thiệu, `/choi` game, `/phu-huynh`, `/mo-khoa`, 
 Danh sách ở mục 3 của `BAN-GIAO.md`. Mỗi lần giao một trò, đổi mã trong câu lệnh. Thứ tự: `T2_LOI_VAN_THEM_BOT`, `T2_LIEN_TRUOC_LIEN_SAU`, `T2_DUONG_GAP_KHUC`, `T2_THANH_PHAN_CONG_TRU`, `T2_TIM_SO_HANG`, `T2_CONG_QUA_10_20`, `T2_TRU_QUA_10_20`.
 
 ```
-Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm kĩ năng T2_LOI_VAN_THEM_BOT trong Nhóm B, theo khuôn ghi ở mục 3 của BAN-GIAO.md. Chơi được cả 3 chế độ, sinh đủ 40 câu khác nhau, có mẹo và lời đọc. Thêm kiểm thử cho bộ sinh câu và cách chơi trong tests/choi-thu.mjs. Chạy npm test, npm run choi-thu cho trò này, npm run build, npm run format, rồi báo lại kèm ảnh cỡ điện thoại và iPad.
+Đọc AGENTS.md, docs/BAN-GIAO.md và docs/KE-HOACH.md. Chỉ làm kĩ năng T2_LOI_VAN_THEM_BOT trong Nhóm B, theo khuôn ghi ở mục 3 của BAN-GIAO.md. Chơi được cả 3 chế độ, sinh đủ 40 câu khác nhau và tạo 4 đề bằng npm run tao-bo-de, có mẹo và lời đọc. Thêm kiểm thử cho bộ sinh câu và cách chơi trong tests/choi-thu.mjs. Chạy npm test, npm run choi-thu cho trò này, npm run build, npm run format, rồi báo lại kèm ảnh cỡ điện thoại và iPad.
 ```
+
+## Đã chốt (29/12/2026)
+
+- Mỗi trò chia thành bộ đề. Bản miễn phí có 30 câu khác nhau mỗi trò.
+- Boss bản miễn phí chỉ chơi được một số trận.
+- Đang chơi thử thì mở hết.
+- Nhân vật: chỉ Nghé Con.
 
 ## Chủ dự án cần chốt
 
-1. **Đã chốt 29/12/2026:** miễn phí mốc 10 và 20, mốc 30 và 40 cần mở khóa. Hiện vẫn mở hết.
-   **Còn phải chốt trước Phần 8: bản trả phí có thêm gì nữa?** Chỉ khóa mốc 30 và 40 thì chưa đủ để bán: câu tự sinh nên bé chơi mốc 10 ba lần là được 30 câu. Đề xuất trả phí mở thêm trận Boss, chi tiết câu hay sai, giao nhiệm vụ và nhiều hồ sơ bé. Đèn báo cáo thì để miễn phí.
-2. **Giá 149.000đ** (lấy từ bản Stitch) là mua một lần hay theo năm? Cần trước Phần 8.
-3. **Nhân vật:** chỉ Nghé Con, hay thêm Sư Tử, Mèo Mướp, Sóc Nâu? Cần trước Phần 4, chưa chốt thì làm Nghé Con trước.
+1. **Boss miễn phí mấy trận?** Đề xuất 3 trận cho mỗi bé. Không gấp, đổi trong config lúc nào cũng được.
+2. **Bản trả phí có gì?** Cần trước Phần 8. Hiện mỗi trò có 4 đề mà miễn phí đã được 3, nên phần trả phí mới hơn 1 đề. Đề xuất trả phí có thêm: Boss không giới hạn, nút "Đề mới" tự sinh 10 câu mới mỗi lần, chi tiết câu hay sai, giao nhiệm vụ. Đèn báo cáo thì để miễn phí.
+3. **Giá 149.000đ** (lấy từ bản Stitch) là mua một lần hay theo năm? Cần trước Phần 8.
 4. **Nhận tiền** bằng tài khoản cá nhân, hộ kinh doanh hay công ty? Cần trước Phần 10.
