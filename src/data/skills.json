@@ -135,7 +135,8 @@
       "Làm phép tính bên trái trước.",
       "Lấy kết quả đó làm tiếp bước sau.",
       "Nhìn kĩ dấu cộng, dấu trừ."
-    ]
+    ],
+    "also_semester": 1
   },
   "T2_TIM_CHU_SO": {
     "topic": "cong_tru",
@@ -298,7 +299,8 @@
       "Mỗi nhịp cầu dài 1 dm.",
       "1 dm là 10 cm, đếm thêm 10.",
       "Đếm số nhịp cầu là ra số dm."
-    ]
+    ],
+    "also_semester": 1
   },
   "T2_TINH_DO_DAI": {
     "topic": "do_luong",

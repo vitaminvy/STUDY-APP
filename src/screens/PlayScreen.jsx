@@ -9,7 +9,7 @@ import { sfx } from '../core/sound.js';
 import { speak } from '../core/speech.js';
 import { saveResult } from '../core/store.js';
 import { toast } from '../core/toast.js';
-import { landOf, modes, skills } from '../data/index.js';
+import { exams, landOf, rulesOf, skills } from '../data/index.js';
 import { buildQuestions } from '../engine/questions.js';
 import { createSession } from '../engine/session.js';
 import { templates } from '../templates/index.js';
@@ -44,7 +44,8 @@ const greeting = (mode, { list, index, redo }) => {
 
 export const PlayScreen = ({ go, skillId, mode }) => {
   const exam = mode === 'thi';
-  const [session] = useState(() => createSession(modes[mode], buildQuestions(skillId, mode, modes[mode].count)));
+  const rules = rulesOf(skillId, mode);
+  const [session] = useState(() => createSession(rules, buildQuestions(skillId, mode, rules.count)));
   const [view, setView] = useState(() => ({ ...session.state })); // bản chụp của lượt chơi để vẽ
   const [turn, setTurn] = useState(0); // tăng mỗi câu, kể cả câu làm lại
   const [talk, setTalk] = useState(() => ({ mood: 'vui', text: greeting(mode, session.state) }));
@@ -68,10 +69,13 @@ export const PlayScreen = ({ go, skillId, mode }) => {
 
   /* ---------- Sang câu và kết thúc ---------- */
   const finish = () => {
-    const { right, total, wrong } = session.state;
+    const { right, total, wrong, bySkill } = session.state;
     const weak = [...new Set(wrong.map((x) => x.label))];
     saveResult(skillId, mode, { right, total, wrong: weak });
-    go('win', { playedSkill: skillId, mode, score: session.score, weak });
+    // Trận Boss ghi thêm kết quả riêng cho từng kĩ năng, ở mục 'boss'.
+    if (exams[skillId]) for (const [id, result] of Object.entries(bySkill)) saveResult(id, 'boss', result);
+    const weakSkills = [...new Set(wrong.map((x) => x.skill_id))];
+    go('win', { playedSkill: skillId, mode, score: session.score, weak, weakSkills });
   };
   const step = () =>
     wait(template.current.leave?.() || 0, () => {
@@ -111,7 +115,7 @@ export const PlayScreen = ({ go, skillId, mode }) => {
     leaveAfter(2000, speak(`Đúng rồi! ${text}`));
   };
   const tip = () => {
-    if (!modes[mode].tip || busy.current) return;
+    if (!rules.tip || busy.current) return;
     const answer = template.current.tip();
     if (!answer) return; // mẹo đang chạy dở
     const { text, audio } = typeof answer === 'string' ? { text: answer, audio: answer } : answer;

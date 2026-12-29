@@ -7,6 +7,7 @@ const looks = {
   do: ['#1fc0c9', '#d8fbe9', '#7be08a', '#279a6b'],
   so: ['#4aa8ff', '#ffeec2', '#7ed957', '#3f9d4f'],
   dl: ['#2f8fd8', '#d3f5ff', '#46c9a8', '#23806a'],
+  van: ['#7db8ff', '#ffe3f0', '#8fdc6a', '#46a052'],
   cong: ['#ff9a56', '#ffe9a8', '#a5dc52', '#5d9f35'],
 };
 export const jungle = (k = 'nhan') =>

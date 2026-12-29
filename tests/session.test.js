@@ -35,3 +35,20 @@ test('kí hiệu toán được đổi sang chữ trước khi đọc', () => {
   assert.equal(toSpeech('3 dm = 30 cm'), '3 đề xi mét bằng 30 xăng ti mét');
   assert.equal(toSpeech('25 − 8'), '25 trừ 8');
 });
+
+test('kết quả tách theo từng kĩ năng, không tính câu chưa trả lời và vòng Phục thù', () => {
+  const list = ['A', 'B', 'A', 'B'].map((skill_id, i) => ({ skill_id, label: `câu ${i}` }));
+  const session = createSession({ redo_wrong: true }, list);
+  session.markRight();
+  session.advance();
+  session.markWrong();
+  session.markWrong();
+  session.markRight();
+  session.advance();
+  session.markRight();
+  session.advance();
+  assert.deepEqual(session.state.bySkill, {
+    A: { right: 2, total: 2, wrong: [] },
+    B: { right: 0, total: 1, wrong: ['câu 1'] },
+  });
+});

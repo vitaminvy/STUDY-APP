@@ -6,9 +6,17 @@ export const createSession = (mode, questions) => {
     total: questions.length,
     right: 0,
     wrong: [],
+    bySkill: {}, // kết quả riêng của từng kĩ năng, chỉ tính câu đã trả lời
     redo: false,
     missed: false,
     secondsLeft: (mode.minutes || 0) * 60,
+  };
+  const tally = (right) => {
+    const { skill_id, label } = s.list[s.index];
+    const mine = (s.bySkill[skill_id] ??= { right: 0, total: 0, wrong: [] });
+    mine.total++;
+    if (right) mine.right++;
+    else mine.wrong.push(label);
   };
   return {
     state: s,
@@ -17,12 +25,18 @@ export const createSession = (mode, questions) => {
     },
     /** Sai không trừ điểm: chỉ ghi lại câu để làm lại và để báo phụ huynh. */
     markWrong() {
-      if (!s.missed && !s.redo) s.wrong.push(s.list[s.index]);
+      if (!s.missed && !s.redo) {
+        s.wrong.push(s.list[s.index]);
+        tally(false);
+      }
       s.missed = true;
     },
     /** Chỉ tính là đúng khi đúng ngay lần đầu, không tính vòng Phục thù. */
     markRight() {
-      if (!s.missed && !s.redo) s.right++;
+      if (!s.missed && !s.redo) {
+        s.right++;
+        tally(true);
+      }
     },
     /** Sang câu sau. Trả về 'next', 'redo' (vào vòng Phục thù) hoặc 'done'. */
     advance() {

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { hush, whenVoiceMissing } from './core/speech.js';
 import { toast } from './core/toast.js';
-import { config } from './data/index.js';
+import { firstSkill } from './data/index.js';
 import { HomeScreen } from './screens/HomeScreen.jsx';
 import { MapScreen } from './screens/MapScreen.jsx';
 import { PlayScreen } from './screens/PlayScreen.jsx';
@@ -13,7 +13,7 @@ const screens = { map: MapScreen, play: PlayScreen, win: WinScreen, home: HomeSc
 
 export const App = () => {
   const [{ name, args }, setPlace] = useState({ name: 'map' });
-  const [skillId, setSkillId] = useState(config.first_skill);
+  const [skillId, setSkillId] = useState(firstSkill);
 
   useEffect(() => {
     let warned = false;

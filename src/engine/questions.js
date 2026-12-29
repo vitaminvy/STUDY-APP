@@ -1,5 +1,5 @@
 /* Ghép kho tĩnh và câu tự sinh thành một lượt chơi. Mọi câu ra khỏi đây có cùng một dạng, xem README. */
-import { ruleOf, staticOf, skills } from '../data/index.js';
+import { exams, ruleOf, staticOf, skills } from '../data/index.js';
 import { generators } from '../generators/index.js';
 import { makeRng } from './random.js';
 
@@ -17,7 +17,16 @@ const fromStatic = (item) => {
   };
 };
 
+/** Trận Boss: trộn câu của nhiều kĩ năng. Sinh dư rồi chọn, để mỗi trận gặp một kiểu câu khác nhau. */
+const buildExam = ({ parts }, modeId, rng) =>
+  rng.mix(
+    Object.entries(parts).flatMap(([skillId, count]) =>
+      rng.mix(buildQuestions(skillId, modeId, Math.max(count, 6), rng)).slice(0, count),
+    ),
+  );
+
 export const buildQuestions = (skillId, modeId, count, rng = makeRng()) => {
+  if (exams[skillId]) return buildExam(exams[skillId], modeId, rng);
   const rule = ruleOf(skillId);
   if (!rule) throw new Error(`Chưa có câu hỏi cho ${skillId}`);
   // Chế độ Học luôn dùng số tự sinh dễ; Ôn và Kiểm tra lấy tối đa một nửa từ kho tĩnh.

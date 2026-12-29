@@ -23,12 +23,12 @@ test('đủ Bài 37 đến 75 và bài nào cũng có tên', () => {
   assert.ok(lessons.every((l) => l.title));
 });
 
-test('kĩ năng nào cũng thuộc một mạch, mạch nào cũng thuộc một đảo', () => {
+test('kĩ năng nào cũng thuộc một mạch, mạch nào cũng thuộc một đảo học kì 2', () => {
   for (const [id, s] of Object.entries(data.skills)) {
     const topic = data.topics.find((t) => t.id === s.topic);
     assert.ok(topic, id);
     assert.ok(
-      data.lands.some((l) => l.id === topic.land),
+      data.maps[2].some((l) => l.topics.includes(topic.id)),
       topic.id,
     );
   }
@@ -63,4 +63,23 @@ test('câu trong kho tĩnh đủ trường, id không trùng, đáp án nằm tr
 test('câu lời văn nhiều hơn, ít hơn trong kho tĩnh tính đúng', () => {
   for (const { id, answer_data: d } of data.staticBank.filter((q) => q.game_template === 'SO_DO_DOAN_THANG'))
     assert.equal(d.answer, d.less ? d.a - d.d : d.a + d.d, id);
+});
+
+test('bản đồ học kì 1: có đủ kĩ năng học kì 1, ẩn bảng nhân, đảo nào cũng chơi được', () => {
+  for (const land of data.maps[1]) assert.ok(data.playableOn(land.id, 1).length, land.id);
+  const shown = data.maps[1].flatMap((land) => data.playableOn(land.id, 1)).filter((id) => data.skills[id]);
+  const hidden = data.dynamicRules.map((r) => r.skill_id).filter((id) => !shown.includes(id));
+  assert.deepEqual(hidden, ['T2_BANG_NHAN_2', 'T2_BANG_NHAN_5']);
+  for (const [of, id] of Object.entries(data.config.first_skill)) assert.ok(data.landOf(id, Number(of)), id);
+});
+
+test('trận Boss: tổng số câu khớp, kĩ năng nào cũng chơi được', () => {
+  for (const [id, exam] of Object.entries(data.exams)) {
+    assert.equal(
+      Object.values(exam.parts).reduce((a, b) => a + b),
+      exam.count,
+      id,
+    );
+    for (const skillId of Object.keys(exam.parts)) assert.ok(data.isPlayable(skillId), skillId);
+  }
 });

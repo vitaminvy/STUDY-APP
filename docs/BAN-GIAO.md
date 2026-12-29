@@ -104,26 +104,16 @@ Hai dạng cuối ít khi được hỏi riêng, nhưng bé phải vững thì m
 
 `T2_CONG_KHONG_NHO_100`, `T2_TRU_KHONG_NHO_100` (dùng lại `DAT_TINH_DOC`, bỏ ô nhớ), `T2_LOI_VAN_HON_KEM`, `T2_TINH_DO_DAI`, `T2_NHAM_TRON_TRAM_CHUC`, `T2_DIEN_DAU_PHEP_TINH`, `T2_VE_GHEP_HINH`.
 
-### Đấu Trường Boss học kì 1 (BO1)
+### Đấu Trường Boss học kì 1 (BO1, đã xong)
 
-Làm sau Nhóm A. 10 câu, 15 phút (đề xuất): 1 đặt tính cộng, 1 đặt tính trừ, 2 số đến 100, 1 nhiều hơn ít hơn, 1 tính hai bước, 1 xem giờ, 1 kg và lít, 1 đếm hình, 1 xem lịch.
+10 câu trộn từ 9 kĩ năng, 15 phút, thưởng 100 xu. Khai báo trong `data/exams.json`: `parts` ghi mỗi kĩ năng mấy câu, đổi số ở đây là đổi trận. Điểm chung lưu ở `results.BO1.thi`, điểm riêng từng kĩ năng lưu ở `results[skill_id].boss`, không lẫn với bài Kiểm tra của kĩ năng đó.
 
-Màn chơi đã chọn khuôn theo từng câu, nên trộn được nhiều dạng. Còn thiếu: bộ câu trộn, và ghi kết quả riêng cho từng kĩ năng.
+### Bản đồ học kì 1 (đã xong)
 
-### Bản đồ học kì 1 (đề xuất)
+`data/lands.json` có một bộ đảo cho mỗi học kì, `semester` trong `config.json` chọn bộ nào. Bản đồ học kì 1 có 6 đảo: Vương Quốc Số 100, Pháo Đài Cộng Trừ, Làng Lời Văn, Trạm Đo Lường, Xưởng Hình, Đấu Trường Boss.
 
-Bản đồ đang chia theo học kì 2. `config.json` đã có `semester`, hiện mới dùng để ẩn số bài của học kì khác. Việc còn lại là cho mỗi học kì một bộ đảo:
-
-| Đảo               | Kĩ năng                                     |
-| ----------------- | ------------------------------------------- |
-| Vương Quốc Số 100 | Số đến 100, liền trước liền sau             |
-| Pháo Đài Cộng Trừ | Các dạng cộng, trừ, tính hai bước, tìm số   |
-| Làng Lời Văn      | Nhiều hơn ít hơn, thêm bớt, hơn kém         |
-| Trạm Đo Lường     | Kg và lít, xem giờ, xem lịch, đổi dm và cm  |
-| Xưởng Hình        | 3 điểm thẳng hàng, đường gấp khúc, đếm hình |
-| Đấu Trường Boss   | BO1                                         |
-
-Bảng nhân 2 và 5 thuộc học kì 2 nên ẩn khỏi bản đồ học kì 1, không xóa.
+- Kĩ năng tự hiện trên bản đồ học kì 1 khi có trong bài của học kì 1, hoặc có `"also_semester": 1` trong `skills.json`.
+- Bảng nhân 2 và 5 đang ẩn, không xóa. Thêm `?hoc-ki=2` vào địa chỉ để xem bản đồ học kì 2.
 
 Lưu ý khi làm:
 

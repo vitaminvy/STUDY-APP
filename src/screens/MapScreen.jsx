@@ -11,7 +11,7 @@ import { sfx } from '../core/sound.js';
 import { hush } from '../core/speech.js';
 import { update } from '../core/store.js';
 import { toast } from '../core/toast.js';
-import { landOf, lands, modes, playableOn, titleOf } from '../data/index.js';
+import { exams, landOf, lands, modes, playableOn, rulesOf, titleOf } from '../data/index.js';
 import { Purse, RoundButton, useHero } from '../ui/Controls.jsx';
 
 const isleArt = Object.fromEntries(lands.map(({ id }) => [id, S(240, 200, isle[id]())]));
@@ -95,6 +95,7 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
   const ref = useRef(null);
   const hero = useHero();
   const land = lands.find((l) => l.id === landOf(skillId));
+  const exam = exams[skillId];
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
@@ -108,40 +109,46 @@ const ModeSheet = ({ skillId, setSkillId, onClose, onStart }) => {
           <h2>{land.name}</h2>
           <RoundButton name="close" icon="x" label="Đóng" onClick={onClose} />
         </header>
-        <div className="tabs">
-          {playableOn(land.id).map((id) => (
-            <button
-              key={id}
-              data-do="skill"
-              data-arg={id}
-              aria-pressed={id === skillId}
-              onClick={() => {
-                sfx.tap();
-                setSkillId(id);
-              }}
-            >
-              {titleOf(id)}
-            </button>
-          ))}
-        </div>
-        <div className="modes">
-          {Object.entries(modes).map(([id, mode]) => (
-            <button
-              key={id}
-              className="mode"
-              data-do="start"
-              data-arg={id}
-              style={{ background: mode.color }}
-              onClick={() => {
-                sfx.tap();
-                onStart(id);
-              }}
-            >
-              <Art svg={modeArt[id](hero)} />
-              <b>{mode.name}</b>
-              <span>{mode.place}</span>
-            </button>
-          ))}
+        {!exam && (
+          <div className="tabs">
+            {playableOn(land.id).map((id) => (
+              <button
+                key={id}
+                data-do="skill"
+                data-arg={id}
+                aria-pressed={id === skillId}
+                onClick={() => {
+                  sfx.tap();
+                  setSkillId(id);
+                }}
+              >
+                {titleOf(id)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className={`modes ${exam ? 'one' : ''}`}>
+          {Object.entries(modes)
+            .filter(([id]) => !exam || id === 'thi')
+            .map(([id, mode]) => (
+              <button
+                key={id}
+                className="mode"
+                data-do="start"
+                data-arg={id}
+                style={{ background: mode.color }}
+                onClick={() => {
+                  sfx.tap();
+                  onStart(id);
+                }}
+              >
+                <Art svg={modeArt[id](hero)} />
+                <b>{exam ? exam.short : mode.name}</b>
+                <span>
+                  {exam ? `${rulesOf(skillId, id).count} câu trộn, ${rulesOf(skillId, id).minutes} phút` : mode.place}
+                </span>
+              </button>
+            ))}
         </div>
       </div>
     </dialog>

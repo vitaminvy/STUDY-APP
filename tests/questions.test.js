@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dynamicRules, modes } from '../src/data/index.js';
+import { dynamicRules, exams, modes } from '../src/data/index.js';
 import { buildQuestions } from '../src/engine/questions.js';
 import { generators } from '../src/generators/index.js';
 import { shapesIn } from '../src/engine/figures.js';
@@ -177,4 +177,15 @@ test('đếm hình: số hình ghép đúng như đếm tay, hình rời đúng 
       assert.equal(answer, items ? items.filter((x) => x.kind === target).length : shapes.length),
     ALL,
   );
+});
+
+test('trận Boss: đúng số câu của từng kĩ năng, không lặp câu', () => {
+  for (const [id, { count, parts }] of Object.entries(exams))
+    for (let i = 0; i < ROUNDS; i++) {
+      const list = buildQuestions(id, 'thi', count);
+      assert.equal(list.length, count);
+      for (const [skillId, n] of Object.entries(parts))
+        assert.equal(list.filter((q) => q.skill_id === skillId).length, n);
+      assert.equal(new Set(list.map((q) => q.question_text + q.label + JSON.stringify(q.data))).size, count);
+    }
 });

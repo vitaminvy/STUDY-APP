@@ -1,0 +1,19 @@
+{
+  "BO1": {
+    "short": "Boss học kì 1",
+    "count": 10,
+    "minutes": 15,
+    "coin": 100,
+    "parts": {
+      "T2_CONG_CO_NHO_100": 1,
+      "T2_TRU_CO_NHO_100": 1,
+      "T2_SO_DEN_100": 2,
+      "T2_LOI_VAN_NHIEU_IT_HON": 1,
+      "T2_TINH_HAI_BUOC": 1,
+      "T2_XEM_GIO": 1,
+      "T2_KG_LIT": 1,
+      "T2_DEM_HINH_PHANG": 1,
+      "T2_XEM_LICH": 1
+    }
+  }
+}

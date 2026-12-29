@@ -2,7 +2,7 @@
    Cố ý trả lời sai câu đầu để kiểm tra mẹo, vòng Phục thù và điểm. ANH=thư-mục để lưu ảnh chụp. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
-import { dynamicRules, landOf, modes } from '../src/data/index.js';
+import { dynamicRules, exams, landOf, modes, rulesOf } from '../src/data/index.js';
 
 const URL = process.env.URL || 'http://localhost:5173';
 const shots = process.env.ANH;
@@ -96,12 +96,14 @@ const run = async (skillId, mode, sizeName) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.addInitScript(() => localStorage['toan-2:v1'] || localStorage.setItem('toan-2:v1', '{"sound":false}'));
-  await page.goto(URL);
-  await page.locator(`[data-do=land][data-arg=${landOf(skillId)}]`).click();
-  await page.locator(`[data-do=skill][data-arg=${skillId}]`).click();
+  // Kĩ năng đang ẩn ở học kì 1 thì chơi trên bản đồ học kì 2.
+  const semester = landOf(skillId, 1) ? 1 : 2;
+  await page.goto(`${URL}/?hoc-ki=${semester}`);
+  await page.locator(`[data-do=land][data-arg=${landOf(skillId, semester)}]`).click();
+  if (!exams[skillId]) await page.locator(`[data-do=skill][data-arg=${skillId}]`).click();
   await page.locator(`[data-do=start][data-arg=${mode}]`).click();
 
-  const { count } = modes[mode];
+  const { count, coin } = rulesOf(skillId, mode);
   const turns = count + (modes[mode].redo_wrong ? 1 : 0);
   for (let i = 0; i < turns; i++) {
     await page.waitForFunction(
@@ -128,11 +130,19 @@ const run = async (skillId, mode, sizeName) => {
   const saved = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']));
   const result = saved.results[skillId][mode];
   assert.deepEqual([result.plays, result.right, result.total], [1, count - 1, count], name);
+  if (exams[skillId]) {
+    const parts = Object.entries(exams[skillId].parts).map(([id, n]) => [id, n, saved.results[id].boss]);
+    for (const [id, n, result] of parts) assert.equal(result.total, n, id);
+    assert.equal(
+      parts.reduce((sum, [, , result]) => sum + result.right, 0),
+      count - 1,
+    );
+  }
   if (mode === 'thi') assert.match(await page.locator('#win h2').innerText(), /^9 điểm/, name);
   await page.locator('#loot [data-do=chest]').click();
   if (shots) await page.screenshot({ path: `${shots}/${skillId}-${mode}-${sizeName}-ruong.png` });
   const coins = await page.evaluate(() => JSON.parse(localStorage['toan-2:v1']).coins);
-  assert.equal(coins, 15 + modes[mode].coin, name);
+  assert.equal(coins, 15 + coin, name);
   await page.locator('#loot [data-do=home]').click();
   await page.locator('[data-do=buy][data-arg=non]').click();
   await page.locator('[data-do=map]').click();
@@ -143,8 +153,12 @@ const run = async (skillId, mode, sizeName) => {
 };
 
 const only = process.argv[2];
-const jobs = dynamicRules
-  .flatMap(({ skill_id }) => Object.keys(modes).flatMap((m) => Object.keys(SIZES).map((s) => [skill_id, m, s])))
+const plays = [
+  ...dynamicRules.flatMap(({ skill_id }) => Object.keys(modes).map((m) => [skill_id, m])),
+  ...Object.keys(exams).map((id) => [id, 'thi']),
+];
+const jobs = plays
+  .flatMap((job) => Object.keys(SIZES).map((s) => [...job, s]))
   .filter((job) => !only || job.join(' ').includes(only));
 let failed = 0;
 const worker = async () => {

@@ -1,9 +1,1 @@
-[
-  {"id": "so", "name": "Số và cấu tạo số", "land": "so"},
-  {"id": "cong_tru", "name": "Cộng, trừ", "land": "cong"},
-  {"id": "nhan_chia", "name": "Nhân, chia", "land": "nhan"},
-  {"id": "loi_van", "name": "Lời văn", "land": "cong"},
-  {"id": "do_luong", "name": "Đo lường", "land": "do"},
-  {"id": "hinh_hoc", "name": "Hình học", "land": "hinh"},
-  {"id": "du_lieu", "name": "Dữ liệu, khả năng", "land": "dl"}
-]
+[{"id": "so", "name": "Số và cấu tạo số"}, {"id": "cong_tru", "name": "Cộng, trừ"}, {"id": "nhan_chia", "name": "Nhân, chia"}, {"id": "loi_van", "name": "Lời văn"}, {"id": "do_luong", "name": "Đo lường"}, {"id": "hinh_hoc", "name": "Hình học"}, {"id": "du_lieu", "name": "Dữ liệu, khả năng"}]

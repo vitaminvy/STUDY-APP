@@ -22,13 +22,15 @@ Mở địa chỉ hiện ra (thường là http://localhost:5173). Điện tho�
 
 ## Đang chơi được
 
-| Kĩ năng                                            | Bài            | Đảo                |
-| -------------------------------------------------- | -------------- | ------------------ |
-| Bảng nhân 2, bảng nhân 5                           | 39, 40         | Đảo Nhân Chia      |
-| 3 điểm thẳng hàng; đếm hình                        | 25, 26         | Xưởng Hình Khối    |
-| Số đến 100                                         | 1              | Vương Quốc 1000    |
-| Kg và lít; xem giờ; xem lịch; đổi dm và cm         | 15, 29, 30, 55 | Trạm Đo & Siêu Thị |
-| Cộng, trừ có nhớ; tính hai bước; nhiều hơn, ít hơn | 20, 22, 60, 13 | Pháo Đài Cộng Trừ  |
+| Kĩ năng                                    | Bài            | Đảo                                     |
+| ------------------------------------------ | -------------- | --------------------------------------- |
+| Bảng nhân 2, bảng nhân 5                   | 39, 40         | Đảo Nhân Chia (đang ẩn, thuộc học kì 2) |
+| 3 điểm thẳng hàng; đếm hình                | 25, 26         | Xưởng Hình                              |
+| Số đến 100                                 | 1              | Vương Quốc Số 100                       |
+| Kg và lít; xem giờ; xem lịch; đổi dm và cm | 15, 29, 30, 55 | Trạm Đo Lường                           |
+| Cộng, trừ có nhớ; tính hai bước            | 20, 22, 60     | Pháo Đài Cộng Trừ                       |
+| Nhiều hơn, ít hơn                          | 13             | Làng Lời Văn                            |
+| Trận Boss trộn 10 câu                      |                | Đấu Trường Boss                         |
 
 Danh mục `skills.json` có đủ 57 kĩ năng. Kĩ năng chưa có dòng trong `dynamic_rules.json` là phần còn phải làm. Đảo nào chưa có kĩ năng chơi được thì tự khóa.
 
@@ -42,7 +44,7 @@ src/
     skills.json            tên, mẹo nhớ, lời dạy ở chế độ Học
     exercises/dynamic_rules.json   tham số để tự sinh số
     exercises/static_bank.json     câu soạn sẵn
-    lands, modes, shop, config     bản đồ, 3 chế độ, cửa hàng, nhân vật
+    lands, modes, exams, shop, config   bản đồ, trận Boss, 3 chế độ, cửa hàng, nhân vật
   templates/   LỚP 1: khuôn game (chỉ vẽ và nhận thao tác)
   generators/  bộ sinh câu hỏi (chỉ tính số và viết chữ)
   engine/      luật của lượt chơi: Phục thù, điểm, đồng hồ

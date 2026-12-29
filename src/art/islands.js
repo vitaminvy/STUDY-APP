@@ -78,7 +78,25 @@ decor.cong =
   L('M55 38v-28M185 38v-28', '#2b2350', 3) +
   P('M55 8l24 8-24 8z', '#1f9bf0') +
   P('M185 8l24 8-24 8z', '#ffc928');
+const house = (x, y, wall, roof, shade) =>
+  G(
+    x,
+    y,
+    1,
+    R(6, 34, 56, 44, 3, wall) +
+      R(42, 34, 20, 44, 3, '#0001') +
+      P('M-2 38L34 4L70 38z', roof) +
+      P('M34 4L70 38H44z', shade) +
+      R(16, 50, 16, 28, 3, '#8a4d22') +
+      R(40, 48, 14, 13, 3, '#7fdcff'),
+  );
+decor.van =
+  house(38, 60, '#fff4db', '#ff5a4e', '#c22f2c') +
+  house(134, 60, '#ffe9c2', '#1f9bf0', '#1270b8') +
+  P('M84 14H154q12 0 12 12v24q0 12 -12 12H126l-12 14l-2 -14H84q-12 0 -12 -12V26q0 -12 12 -12z', '#fff') +
+  L('M88 30h62M88 45h40', '#a457e8', 6);
 export const isle = {
+  van: () => base('#8fdc6a', '#c98a4b', '#9a5f2e') + decor.van,
   nhan: () =>
     base('#4ccb62') +
     palm(44, 138, 0.95) +
