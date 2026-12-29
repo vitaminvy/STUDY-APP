@@ -75,7 +75,7 @@ Xong nhóm này thì các dạng đã có trò chiếm khoảng 81% số câu tr
 
 | Kĩ năng             | Trò (đề xuất)                                        | Khuôn                                   | Số đề có |
 | ------------------- | ---------------------------------------------------- | --------------------------------------- | -------- |
-| `T2_TRU_CO_NHO_100` | Đặt tính trừ, chạm để mượn 1 chục                    | Mở rộng `DAT_TINH_DOC`                  | 21       |
+| `T2_TRU_CO_NHO_100` | Đặt tính trừ, chạm để nhớ 1 (đã xong)                | `DAT_TINH_DOC`                          | 21       |
 | `T2_SO_DEN_100`     | Xếp các toa số từ bé đến lớn; chọn số theo điều kiện | Mới: `XEP_THU_TU`, `TRAC_NGHIEM`        | 20       |
 | `T2_TINH_HAI_BUOC`  | Nghé nhảy qua đá, mỗi bước cộng hoặc trừ             | Mới: `MUI_TEN`                          | 16       |
 | `T2_XEM_GIO`        | Xoay kim đồng hồ; 16 giờ là 4 giờ chiều              | Mới: `DONG_HO`                          | 12       |

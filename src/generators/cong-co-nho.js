@@ -17,7 +17,7 @@ export const cong_co_nho_100 = (_params, count, { rng }) =>
         keywords_highlight: [],
         label: `${a} + ${b}`,
         answer: a + b,
-        data: { a, b },
+        data: { a, b, sign: '+' },
       };
     },
     (q) => q.label,

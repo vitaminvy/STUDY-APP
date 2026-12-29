@@ -37,6 +37,12 @@ test('cộng có nhớ: đơn vị luôn đủ 10, tổng không quá 99', () =>
     assert.equal(answer, a + b);
   }));
 
+test('trừ có nhớ: đơn vị luôn phải mượn, hiệu còn hàng chục', () =>
+  many('tru_co_nho_100', ({ data: { a, b }, answer }) => {
+    assert.ok(a % 10 < b % 10 && a < 100 && b > 9 && answer > 9);
+    assert.equal(answer, a - b);
+  }));
+
 test('lịch: đáp án nằm trong tháng, hôm qua và ngày mai cùng hàng với hôm nay', () =>
   many('lich', ({ data: { day, move, offset }, answer }) => {
     assert.ok(answer >= 1 && answer <= 31);

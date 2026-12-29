@@ -5,5 +5,6 @@
   {"skill_id": "T2_XEM_LICH", "game_template": "XEM_LICH", "generator": "lich", "params": {"moves": [7, -7, 1, -1], "month": "Tháng 12"}},
   {"skill_id": "T2_DOI_DON_VI_DO_DAI", "game_template": "CAU_THUOC", "generator": "doi_dm_cm", "params": {"n": [1, 5]}},
   {"skill_id": "T2_CONG_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "cong_co_nho_100", "params": {}},
-  {"skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "generator": "nhieu_it_hon", "params": {"a": [21, 60], "d": [5, 19], "names": [["Minh", "Lan"], ["Bình", "Mai"], ["Nam", "Hoa"]], "things": ["viên bi", "cái kẹo", "bông hoa"]}}
+  {"skill_id": "T2_LOI_VAN_NHIEU_IT_HON", "game_template": "SO_DO_DOAN_THANG", "generator": "nhieu_it_hon", "params": {"a": [21, 60], "d": [5, 19], "names": [["Minh", "Lan"], ["Bình", "Mai"], ["Nam", "Hoa"]], "things": ["viên bi", "cái kẹo", "bông hoa"]}},
+  {"skill_id": "T2_TRU_CO_NHO_100", "game_template": "DAT_TINH_DOC", "generator": "tru_co_nho_100", "params": {}}
 ]

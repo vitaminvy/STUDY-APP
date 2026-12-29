@@ -77,7 +77,18 @@
   },
   "T2_TRU_CO_NHO_100": {
     "topic": "cong_tru",
-    "name": "Trừ có nhớ trong 100"
+    "name": "Trừ có nhớ trong 100",
+    "short": "Trừ có nhớ",
+    "quick_tip": "Đơn vị không đủ trừ thì mượn 10, nhớ 1",
+    "quick_tip_audio": "Hàng đơn vị không đủ trừ thì mượn mười, rồi nhớ một sang hàng chục",
+    "allowed_games": [
+      "DAT_TINH_DOC"
+    ],
+    "lesson_script": [
+      "Trừ cột đơn vị trước.",
+      "Không đủ trừ thì mượn 10, nhớ 1.",
+      "Thêm 1 nhớ vào số chục ở dưới, rồi trừ."
+    ]
   },
   "T2_CONG_KHONG_NHO_1000": {
     "topic": "cong_tru",

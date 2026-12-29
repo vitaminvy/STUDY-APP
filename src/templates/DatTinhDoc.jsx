@@ -1,4 +1,5 @@
-/* Đặt tính dọc: cộng cột đơn vị, chạm ô nhớ 1, rồi cộng cột chục. */
+/* Đặt tính dọc, cộng hoặc trừ có nhớ: tính cột đơn vị, chạm ô nhớ 1, rồi tính cột chục.
+   Phép trừ làm theo cách trong sách: 1 nhớ được thêm vào số chục ở dưới, nên ô nhớ nằm cạnh số đó. */
 import { useImperativeHandle, useState } from 'react';
 import { Strokes } from '../art/Art.jsx';
 import { L, R, T, board } from '../art/svg.js';
@@ -16,8 +17,10 @@ const frame =
   R(236, 28, 104, 286, 16, '#fff') +
   T(168, 50, 18, 'Chục') +
   T(288, 50, 18, 'Đơn vị') +
-  L('M58 172h34M75 155v34', '#ff5a4e', 9) +
   L('M52 234H344', '#2b2350', 7);
+
+const SIGNS = { '+': 'M58 172h34M75 155v34', '−': 'M58 172h34' };
+const CARRY = { '+': { x: 146, y: 58 }, '−': { x: 190, y: 176 } };
 
 const AnswerCell = ({ id, x, active, children }) => (
   <g id={`cell-${id}`}>
@@ -30,11 +33,13 @@ const AnswerCell = ({ id, x, active, children }) => (
 
 export const DatTinhDoc = ({ ref }) => {
   const { q, good, bad, say } = useGame();
-  const { a, b } = q.data;
+  const { a, b, sign } = q.data;
+  const adding = sign === '+';
+  const carry = CARRY[sign];
   const [at, setAt] = useState('units'); // ô đang chờ bé điền: units, carry, tens, rồi hết
   const [filled, setFilled] = useState({});
-  const want = { units: units(a + b), carry: 1, tens: tens(a + b) };
-  const whole = `${a} + ${b} = ${a + b}`;
+  const want = { units: units(q.answer), carry: 1, tens: tens(q.answer) };
+  const whole = `${a} ${sign} ${b} = ${q.answer}`;
 
   const enter = (value, el) => {
     if (value !== want[at]) return bad(el);
@@ -46,7 +51,7 @@ export const DatTinhDoc = ({ ref }) => {
       speak('Nhớ một');
     } else if (at === 'carry') {
       setAt('tens');
-      say('Giờ cộng cột chục, thêm 1 nhớ.');
+      say(adding ? 'Giờ cộng cột chục, thêm 1 nhớ.' : `Giờ cột chục: ${tens(b)} thêm 1 nhớ, rồi trừ.`);
     } else {
       setAt('');
       good(whole);
@@ -55,10 +60,16 @@ export const DatTinhDoc = ({ ref }) => {
 
   useImperativeHandle(ref, () => ({
     tip() {
-      const sum = units(a) + units(b);
-      if (at === 'units') return `${units(a)} + ${units(b)} = ${sum}, viết ${units(sum)}`;
       if (at === 'carry') return 'Chạm ô nháy để nhớ 1';
-      return `${tens(a)} + ${tens(b)}, thêm 1 nhớ`;
+      if (adding) {
+        const sum = units(a) + units(b);
+        return at === 'units'
+          ? `${units(a)} + ${units(b)} = ${sum}, viết ${units(sum)}`
+          : `${tens(a)} + ${tens(b)}, thêm 1 nhớ`;
+      }
+      return at === 'units'
+        ? `${units(a)} không trừ được ${units(b)}. Lấy ${10 + units(a)}\u00a0−\u00a0${units(b)}`
+        : `${tens(b)} thêm 1 là ${tens(b) + 1}. Lấy ${tens(a)}\u00a0−\u00a0${tens(b) + 1}`;
     },
     reveal() {
       setFilled(want);
@@ -70,13 +81,13 @@ export const DatTinhDoc = ({ ref }) => {
   return (
     <>
       <Board width={400} height={330}>
-        <Strokes svg={frame} />
+        <Strokes svg={frame + L(SIGNS[sign], '#ff5a4e', 9)} />
         <Tap name="carry" id="cell-carry" label="Ô nhớ 1" enabled={at === 'carry'} onPick={(el) => enter(1, el)}>
           <rect
             className={`cell ${at === 'carry' ? 'now' : ''}`}
-            x="144"
-            y="58"
-            width="48"
+            x={carry.x}
+            y={carry.y}
+            width="44"
             height="42"
             rx="10"
             fill="#fff6cc"
@@ -84,7 +95,7 @@ export const DatTinhDoc = ({ ref }) => {
             strokeWidth="3"
             strokeDasharray="6 5"
           />
-          <text x="168" y="90" fontSize="32">
+          <text x={carry.x + 22} y={carry.y + 32} fontSize="32">
             {filled.carry}
           </text>
         </Tap>

@@ -21,7 +21,7 @@ import { SoDoDoanThang } from './SoDoDoanThang.jsx';
 import { CauThuoc } from './CauThuoc.jsx';
 
 const DOAN_TAU = { Component: DoanTau, layout: 'track', hint: 'Đếm quả trên các toa nhé.' };
-const DAT_TINH_DOC = { Component: DatTinhDoc, layout: 'stage', hint: 'Cộng cột đơn vị trước.' };
+const DAT_TINH_DOC = { Component: DatTinhDoc, layout: 'stage', hint: 'Tính cột đơn vị trước.' };
 const XEM_LICH = { Component: XemLich, layout: 'stage', hint: 'Chạm thẳng vào ô ngày.' };
 const DIEM_THANG_HANG = { Component: DiemThangHang, layout: 'stage', hint: 'Chạm lần lượt 3 điểm.' };
 const SO_DO_DOAN_THANG = { Component: SoDoDoanThang, layout: 'stage', hint: 'Chọn phép tính trước.' };
